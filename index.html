@@ -61,7 +61,10 @@ body.locked{overflow:hidden}
    THE DESK
    ========================================================= */
 .desk{position:fixed;inset:0;overflow:hidden;background:var(--floor)}
-.stage{position:absolute;transform-origin:50% 50%;animation:settle 2.6s var(--out) both}
+.stage{position:absolute;transform-origin:50% 50%;animation:settle 2.6s var(--out) both;transition:scale .85s cubic-bezier(.65,0,.25,1)}
+.desk::after{content:"";position:absolute;inset:0;background:#140b06;opacity:0;pointer-events:none;transition:opacity .85s cubic-bezier(.65,0,.25,1)}
+.desk.zoom .stage{scale:1.2}
+.desk.zoom::after{opacity:.6}
 @keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
 .stage img.photo{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .breathe{position:absolute;inset:0;animation:breathe 24s ease-in-out 2.6s infinite alternate}
@@ -84,6 +87,7 @@ body.locked{overflow:hidden}
 .lift img{position:absolute;max-width:none;display:block;pointer-events:none}
 .lift:hover,.lift:focus-visible,.lift.nudge{transform:translate(-4px,-7px) rotate(-.6deg);filter:drop-shadow(6px 14px 12px rgba(20,10,5,.5))}
 .lift:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.lift.picked{transform:translate(-7px,-13px) rotate(-1deg) scale(1.03);filter:drop-shadow(12px 24px 18px rgba(20,10,5,.55));transition-duration:.2s}
 .lift-shadow{position:absolute;z-index:2;pointer-events:none;border-radius:4px;background:rgba(20,10,5,.0);transition:background .5s var(--out)}
 .lift:hover+.lift-shadow,.lift.nudge+.lift-shadow{background:rgba(20,10,5,.18)}
 
@@ -139,6 +143,8 @@ body.locked{overflow:hidden}
 .page.dark::after{mix-blend-mode:screen;opacity:.18}
 .files.idx .page{cursor:pointer}
 .files.idx .page:hover{--nudge:10px;filter:brightness(1.05)}
+.files.pre .page{--nudge:calc(40px + var(--k,0)*7px)}
+.files.settle .page{transition:transform .7s var(--ease) var(--dl,0s),translate .8s cubic-bezier(.22,1,.36,1) calc(var(--k,0)*40ms),filter .22s var(--out)}
 .files.idx .page:active{--nudge:4px}
 .files.opn .page:not(.cur){cursor:pointer}
 .files.opn .page:not(.cur):hover{--nudge:-6px;filter:brightness(1.05)}
@@ -283,7 +289,8 @@ body.locked{overflow:hidden}
 .cover::before{content:"";position:absolute;inset:0;background-image:var(--grain);mix-blend-mode:soft-light;opacity:.8;border-radius:inherit}
 .cover::after{content:"";position:absolute;inset:0;background-image:var(--fibers);mix-blend-mode:screen;opacity:.12;border-radius:inherit}
 .cover .lab{position:relative;background:#f7f1e6;color:var(--ink);padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.files.opened .cover{transform:rotateY(-104deg)}
+.cover{transition:transform .6s cubic-bezier(.6,0,.3,1),filter .6s cubic-bezier(.6,0,.3,1)}
+.files.opened .cover{transform:rotateY(-104deg);filter:brightness(.55)}
 .files.hide-cover .cover{visibility:hidden}
 
 /* controls */
@@ -432,7 +439,7 @@ body.locked{overflow:hidden}
           <div class="row rv"><span class="org">Emerging Tech</span><div><h3>Consumer research for go-to-market plans</h3><ul><li>Researched industry data and consumer behavior to inform positioning and go-to-market plans.</li><li>Cleaned datasets into consumer-focused reports that advanced business deals.</li></ul></div><div class="stat"><span class="num">2025</span><small>strategy</small></div></div>
         </div>
       </div>
-      <div class="band has-strip"><div class="meta"><span>Log</span><span>6 records</span></div><div class="vt">Results<small>+40%</small></div><span class="code">File_01 //</span></div>
+      <div class="band"><div class="meta"><span>Log</span><span>6 records</span></div><div class="vt">Results<small>+40%</small></div><span class="code">File_01 //</span></div>
       <div class="tab"><span>File_01 <b>// Results</b></span></div>
     </article>
 
@@ -499,7 +506,7 @@ body.locked{overflow:hidden}
           <figure class="print rv" style="--r:1.3deg;--ar:9/16"><div class="ph" data-src="images/design-8.jpg"><span>Donor highlight</span></div><figcaption>Donor highlight · Student Foundation</figcaption></figure>
         </div>
       </div>
-      <div class="band has-strip"><div class="meta"><span>Design</span><span>8 pieces</span></div><div class="vt">Social &amp; design<small>250K</small></div><span class="code">File_03 //</span></div>
+      <div class="band"><div class="meta"><span>Design</span><span>8 pieces</span></div><div class="vt">Social &amp; design<small>250K</small></div><span class="code">File_03 //</span></div>
       <div class="tab"><span>File_03 <b>// Design</b></span></div>
     </article>
 
@@ -546,7 +553,7 @@ body.locked{overflow:hidden}
           <li class="rv"><span class="when">2024–2025</span><span class="org">Business Case Club</span><span class="role">Mentor, National Competitor, Data Analyst</span><span class="kind">Comp</span></li>
         </ol>
       </div>
-      <div class="band has-strip"><div class="meta"><span>Timeline</span><span>8 roles</span></div><div class="vt">Experience<small>2024–26</small></div><span class="code">File_05 //</span></div>
+      <div class="band"><div class="meta"><span>Timeline</span><span>8 roles</span></div><div class="vt">Experience<small>2024–26</small></div><span class="code">File_05 //</span></div>
       <div class="tab"><span>File_05 <b>// Experience</b></span></div>
     </article>
 
@@ -580,7 +587,7 @@ body.locked{overflow:hidden}
           <button class="btn" type="button" data-desk>Back to the desk</button>
         </div>
       </div>
-      <div class="band has-strip"><div class="meta"><span>Contact</span><span>2027</span></div><div class="vt">Contact<small>say hi</small></div><span class="code">File_07 //</span></div>
+      <div class="band"><div class="meta"><span>Contact</span><span>2027</span></div><div class="vt">Contact<small>say hi</small></div><span class="code">File_07 //</span></div>
       <div class="tab"><span>File_07 <b>// Contact</b></span></div>
     </article>
   </div>
@@ -627,7 +634,7 @@ body.locked{overflow:hidden}
     land: { src: 'images/desk-landscape.jpg', w: 1672, h: 941, folders: [1296, 543, 196, 245], candle: [322, 296, 150], note: { x: 1040, y: 820, rot: -2.5, arrow: '→', anchor: 'right' }, focus: [.5, .5] },
     port: { src: 'images/desk-portrait.jpg', w: 941, h: 1672, folders: [545, 183, 244, 190], candle: [300, 1342, 150], note: { x: 548, y: 400, rot: 2, arrow: '↑', anchor: 'left' }, focus: [.55, .45] }
   };
-  const stage = $('#stage'), photo = $('#photo'), lift = $('#lift'), liftImg = $('#liftImg'), liftShadow = $('#liftShadow'), note = $('#note'), noteAr = $('#noteAr');
+  const desk = $('#desk'), stage = $('#stage'), photo = $('#photo'), lift = $('#lift'), liftImg = $('#liftImg'), liftShadow = $('#liftShadow'), note = $('#note'), noteAr = $('#noteAr');
   let scene;
   function pct(v, of) { return (v / of * 100) + '%'; }
   function layoutDesk() {
@@ -685,12 +692,13 @@ body.locked{overflow:hidden}
 
   pages.forEach((p, i) => {
     p.style.setProperty('--z', 20 + N - i);
+    p.style.setProperty('--k', i);
     p.style.setProperty('--t', (8 + (i % 3) * 3) + 'px');
     p.style.setProperty('--bt', (9 + ((i + 1) % 3) * 3) + 'px');
     let d = 0; $$('.rv', p).forEach(el => el.style.setProperty('--d', Math.min(d++, 12)));
   });
   // photo strips cut from the desk photograph for some spines
-  const crops = { results: '70% 52%', design: '25% 75%', experience: '52% 55%', contact: '20% 28%' };
+  const crops = {};
   function paintStrips() {
     for (const [id, bp] of Object.entries(crops)) {
       const band = $('#' + id + ' .band'); let s = $('.strip', band);
@@ -767,44 +775,86 @@ body.locked{overflow:hidden}
 
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
+  // where the folder stack sits on screen when the desk is not zoomed
+  function folderRect() {
+    const zoomed = desk.classList.contains('zoom');
+    if (zoomed) { stage.style.transition = 'none'; desk.classList.remove('zoom'); }
+    const r = lift.getBoundingClientRect();
+    if (zoomed) { desk.classList.add('zoom'); void stage.offsetWidth; stage.style.transition = ''; }
+    return r;
+  }
+  const clipTo = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 4px)`;
+  const EASE = 'cubic-bezier(.65,0,.25,1)';
+
   async function openFiles(target) {
     if (busy) return; busy = true;
     paintStrips(); geom();
     document.body.classList.add('locked');
-    const r = lift.getBoundingClientRect();
-    files.style.transition = 'none';
-    files.style.transform = `translate(${r.left}px,${r.top}px) scale(${r.width / innerWidth},${r.height / innerHeight})`;
-    files.classList.remove('opened', 'hide-cover', 'ready', 'idx', 'opn');
+
+    // 1. pick the folders up off the desk
+    const r = folderRect();
+    lift.classList.add('picked');
+    stage.style.transformOrigin = `${lift.offsetLeft + lift.offsetWidth / 2}px ${lift.offsetTop + lift.offsetHeight / 2}px`;
+
+    // the dividers wait underneath the cover, already fanned out, slightly to the right
+    files.classList.remove('opened', 'hide-cover', 'ready', 'opn', 'settle');
+    files.classList.add('pre');
     pages.forEach(p => p.style.transition = 'none');
-    place('stack');
+    state = 'index'; cur = -1; place('index'); setBar();
+    files.style.transition = 'none';
+    files.style.opacity = '0';
+    files.style.clipPath = clipTo(r);
     files.classList.add('on');
     void files.offsetWidth;
     pages.forEach(p => p.style.transition = '');
-    files.style.transition = reduce ? 'none' : 'transform .6s cubic-bezier(.65,0,.2,1)';
-    files.style.transform = 'none';
-    await wait(560);
-    files.classList.add('opened');
-    await wait(260);
-    state = 'index'; place('index', 0, 30); setBar();
+    await wait(150);
+
+    // 2. the camera moves in while the folder grows to fill the screen
+    desk.classList.add('zoom');
+    files.style.transition = reduce ? 'none' : `clip-path .8s ${EASE}, opacity .35s ease`;
+    files.style.opacity = '1';
+    files.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
     await wait(520);
+
+    // 3. the cover swings open and the dividers settle into place
+    files.classList.add('opened');
+    await wait(160);
+    files.classList.add('settle');
+    files.classList.remove('pre');
+    await wait(560);
+
     files.classList.add('hide-cover', 'ready');
+    lift.classList.remove('picked');
+    files.style.clipPath = 'none';
     busy = false;
+    setTimeout(() => files.classList.remove('settle'), 500);
     if (target != null) go(target);
   }
 
   async function closeFiles() {
     if (busy || state === 'closed') return; busy = true;
     pages.forEach(p => p.classList.remove('cur', 'shown'));
-    files.classList.remove('ready', 'hide-cover', 'idx', 'opn');
-    place('stack', 0, 0);
-    await wait(450);
+    files.classList.remove('ready', 'hide-cover', 'opn', 'settle');
+    state = 'index'; cur = -1; place('index'); setBar();
+    await wait(cur >= 0 ? 0 : 280);
+
+    // the cover swings shut
     files.classList.remove('opened');
-    await wait(560);
-    const r = lift.getBoundingClientRect();
-    files.style.transition = reduce ? 'none' : 'transform .55s cubic-bezier(.65,0,.2,1)';
-    files.style.transform = `translate(${r.left}px,${r.top}px) scale(${r.width / innerWidth},${r.height / innerHeight})`;
-    await wait(560);
-    files.classList.remove('on'); files.style.transform = '';
+    await wait(480);
+
+    // the folder shrinks back onto the desk as the camera pulls out
+    const r = folderRect();
+    files.style.transition = 'none';
+    files.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
+    void files.offsetWidth;
+    desk.classList.remove('zoom');
+    files.style.transition = reduce ? 'none' : `clip-path .7s ${EASE}, opacity .25s ease .5s`;
+    files.style.clipPath = clipTo(r);
+    files.style.opacity = '0';
+    await wait(760);
+
+    files.classList.remove('on', 'idx');
+    files.style.transition = ''; files.style.clipPath = ''; files.style.opacity = '';
     document.body.classList.remove('locked');
     state = 'closed'; cur = -1; busy = false;
     lift.focus({ preventScroll: true });
