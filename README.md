@@ -14,11 +14,15 @@ Every change saved to `main` goes live in about a minute.
 
 ## Opening animation
 
-Visitors start in an illustrated home office. Clicking the locked drawer (or "Open my drawer") zooms in to the drawer front; clicking the key unlocks it; the view then switches to a bird's-eye look into the drawer, where each hanging file opens that folder of the site. "Skip intro" sits in the top-right corner, and Esc also skips.
+Visitors start on a photo of a vintage walnut desk (`images/desk-wide-*.jpg` on wide screens, `images/desk-tall-*.jpg` on phones). Clicking the stack of files (or "Open the files") zooms in and tilts to an overhead photo of the desk (`images/desk-top-*.jpg`), where the eight folders spread out. Clicking a folder opens that section.
 
-- It plays once per visit. To see it again, open the site in a new tab or a private window.
+- It plays once per visit. The **Home** button in the bottom bar replays it any time.
 - Links that go straight to a folder (like `https://haileymiser.github.io/#ama`) skip the intro.
-- The drawer label and file names are in `index.html`: search for `H. Miser · Portfolio` and `class="hf"`.
+- To use a different opening photo, replace the files in `images/` with the same names. If the file stack is somewhere else in the new photo, the pin position is set in `index.html`: search for `FX = tall ?`.
+
+## Navigation bar
+
+A bar at the bottom of the portfolio has **Home** (the opening photo), **Desk** (pick another folder) and **All files** (a menu of every section). Its labels are in `index.html`: search for `class="hm-nav"`.
 
 ## Edit text
 
