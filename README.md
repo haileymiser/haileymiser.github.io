@@ -12,6 +12,14 @@ https://haileymiser.github.io
 
 Every change saved to `main` goes live in about a minute.
 
+## Opening animation
+
+Visitors first see a filing cabinet with "unlock more about Hailey Miser". Clicking the key opens the top drawer and leads into the folders. A "Skip intro" link sits in the corner.
+
+- It plays once per visit. To see it again, open the site in a new tab or a private window.
+- Links that go straight to a folder (like `https://haileymiser.github.io/#ama`) skip the intro.
+- The cabinet's labels are in `index.html`: search for `Portfolio · H. Miser`.
+
 ## Edit text
 
 1. Open `index.html` on GitHub and click the pencil icon (or press `.` to open the web editor).
