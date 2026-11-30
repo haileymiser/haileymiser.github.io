@@ -7,7 +7,7 @@
 <meta property="og:title" content="Hailey Miser · Portfolio">
 <meta property="og:description" content="Market research, brand strategy and data analysis. Marketing and MIS at Florida State.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2a190d">
+<meta name="theme-color" content="#3A2506">
 <title>Hailey Miser · Marketing &amp; MIS Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,11 @@
    its tab printed with a file code. Open one by its tab and the others fan back. Daisy, pink sand, coral and
    coconut shell paper with a fine tooth; mono file codes, condensed display type. */
 :root{
-  --daisy:#F4E1A7; --coconut:#3B2414; --coral:#DAA095; --sand:#E7CCC5;
-  --ink:#3B2414; --soft:#6b4f3c;
+  /* palette */
+  --cream:#E3E1B8; --olive:#919439; --moss:#484A1C; --cocoa:#4E2A1A; --oat:#E5D7CA;
+  --umber:#3A2506; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
+  /* roles */
+  --daisy:var(--cream); --coconut:var(--umber); --ink:var(--umber); --soft:var(--cocoa);
   --disp:"Archivo","Arial Narrow",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.77,0,.18,1); --out:cubic-bezier(.16,1,.3,1);
@@ -27,7 +30,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#2a190d;color:var(--ink);font-family:var(--disp);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{margin:0;background:var(--umber);color:var(--ink);font-family:var(--disp);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
 h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}
 :focus-visible{outline:2px dashed currentColor;outline-offset:3px}
 .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
@@ -42,7 +45,7 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 .file::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .file.open{flex:1 1 0}
 .file:not(.open):hover{transform:translateX(-6px)}
-.c-daisy{--bg:var(--daisy)}.c-sand{--bg:var(--sand)}.c-coral{--bg:var(--coral)}.c-dark{--bg:var(--coconut);--fg:var(--daisy)}
+.c-cream{--bg:var(--cream)}.c-oat{--bg:var(--oat)}.c-blush{--bg:var(--blush)}.c-olive{--bg:var(--olive)}.c-wine{--bg:var(--wine)}.c-moss{--bg:var(--moss)}.c-dark{--fg:var(--cream)}
 
 /* spine + tab */
 .spine{flex:0 0 var(--spine);position:relative;border:0;background:none;color:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding-block:clamp(120px,16vh,170px) 22px;font:inherit}
@@ -90,9 +93,9 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 /* work records */
 .records{margin-top:24px}
 .rec{border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.rec summary{list-style:none;display:grid;grid-template-columns:70px minmax(0,1.2fr) minmax(0,2fr) auto;gap:20px;align-items:baseline;padding:18px 12px;cursor:pointer;position:relative;isolation:isolate;transition:color .3s}
+.rec summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:20px;align-items:baseline;padding:18px 12px;cursor:pointer;position:relative;isolation:isolate;transition:color .3s}
 .rec summary::-webkit-details-marker{display:none}
-.rec summary::before{content:"";position:absolute;inset:0;background:var(--coconut);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--out)}
+.rec summary::before{content:"";position:absolute;inset:0;background:var(--wine);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--out)}
 .rec summary:hover::before,.rec[open] summary::before{transform:scaleX(1)}
 .rec summary:hover,.rec[open] summary{color:var(--daisy)}
 .rec .code{font-family:var(--mono);font-size:11px}
@@ -100,7 +103,7 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 .rec h3{font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(22px,2.2vw,32px);line-height:1.05;text-transform:uppercase}
 .rec .res{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(28px,3vw,44px);line-height:1;text-align:right;font-variant-numeric:tabular-nums}
 .rec .res small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;text-transform:uppercase}
-.rec .detail{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:18px 12px 24px}
+.rec .detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:20px;padding:18px 12px 24px}
 .rec .detail ul{display:grid;gap:6px;grid-column:2;max-width:70ch}
 .rec .detail li::before{content:"→ ";font-family:var(--mono)}
 @media(max-width:820px){.rec summary{grid-template-columns:1fr auto}.rec .code{display:none}.rec .org{grid-column:1/-1}.rec .detail{grid-template-columns:1fr}.rec .detail ul{grid-column:1}}
@@ -137,15 +140,18 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 .about-grid h3{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1.5px solid currentColor;padding-bottom:8px;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips li{border:1.5px solid currentColor;padding:5px 12px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;transition:background .25s,color .25s}
-.chips li:hover{background:var(--ink);color:var(--daisy)}
+.chips li:hover{background:var(--rose);color:var(--cream);border-color:var(--rose)}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
 
 /* contact */
-.mail{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(36px,6.4vw,104px);line-height:.95;text-transform:uppercase;word-break:break-all;margin-top:30px;user-select:all}
+.mail{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(26px,4.4vw,72px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere;margin-top:30px;user-select:all}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{height:48px;padding:0 22px;border:1.5px solid currentColor;background:none;color:inherit;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;text-decoration:none;transition:background .25s,color .25s}
 .btn.solid{background:var(--ink);color:var(--daisy);border-color:var(--ink)}
-.btn:hover{background:var(--daisy);color:var(--ink);border-color:var(--ink)}
+.btn:hover{background:var(--rose);color:var(--cream);border-color:var(--rose)}
+.c-dark .btn.solid{background:var(--cream);color:var(--umber);border-color:var(--cream)}
+.c-dark .btn:hover{background:var(--blush);color:var(--umber);border-color:var(--blush)}
+.file:not(.c-dark) .todo{border-left-color:var(--rose)}
 
 /* phones: folders stack vertically */
 @media(max-width:820px){
@@ -172,13 +178,13 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 /* cursor: a file label tag that trails the pointer */
 .tagc{position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none;opacity:0;transition:opacity .3s}
 .tagc.live{opacity:1}
-.tagc .pin{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--coconut);box-shadow:0 0 0 2px var(--daisy);transition:transform .3s var(--out)}
-.tagc .lbl{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;background:var(--coconut);color:var(--daisy);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:2px 7px 7px 2px;box-shadow:0 6px 14px -6px rgba(20,10,4,.55);transform-origin:left center;transform:rotate(var(--tilt,0deg)) scale(var(--s,1));transition:transform .4s var(--out),background .25s,color .25s}
+.tagc .pin{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 2px var(--cream);transition:transform .3s var(--out)}
+.tagc .lbl{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;background:var(--wine);color:var(--cream);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:2px 7px 7px 2px;box-shadow:0 6px 14px -6px rgba(20,10,4,.55);transform-origin:left center;transform:rotate(var(--tilt,0deg)) scale(var(--s,1));transition:transform .4s var(--out),background .25s,color .25s}
 .tagc .lbl::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
 .tagc.act .lbl{--s:1.12}
 .tagc.act .pin{transform:scale(1.6)}
-.tagc.dark .lbl{background:var(--daisy);color:var(--coconut)}
-.tagc.dark .pin{background:var(--daisy);box-shadow:0 0 0 2px var(--coconut)}
+.tagc.dark .lbl{background:var(--cream);color:var(--wine)}
+.tagc.dark .pin{background:var(--cream);box-shadow:0 0 0 2px var(--wine)}
 @media(pointer:fine){.tagc{display:block}body,a,button,summary{cursor:none}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140px);background:var(--daisy);color:var(--ink);padding:10px 18px;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;transition:transform .4s var(--out);z-index:80;border:1.5px solid var(--ink)}
 .toast.on{transform:translate(-50%,0)}
@@ -190,8 +196,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 
 <main class="drawer" id="drawer">
   <!-- 00 Cover -->
-  <section class="file c-daisy open" id="cover" style="--i:0">
-    <button class="spine" type="button" aria-expanded="true" aria-controls="b0"><span class="no">File_00</span><span class="title">Hailey Miser</span><span class="tab"><span>Code_00 // Index</span></span></button>
+  <section class="file c-cream open" id="cover" style="--i:0">
+    <button class="spine" type="button" aria-expanded="true" aria-controls="b0"><span class="no">File_00</span><span class="title">Hailey Miser</span><span class="tab"><span>Index</span></span></button>
     <div class="body" id="b0">
       <div class="head" style="--k:0"><p class="mono">Hailey Miser · Case files 01–05</p><p class="mono">Marketing &amp; MIS · Florida State · Class of 2027</p></div>
       <h1 class="big" style="--k:1;margin-top:20px">Hailey<br>Miser</h1>
@@ -217,47 +223,47 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
   </section>
 
   <!-- 01 Work -->
-  <section class="file c-sand" id="work" style="--i:1">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b1"><span class="no">File_01</span><span class="title">Selected work</span><span class="tab"><span>Code_01 // Work</span></span></button>
+  <section class="file c-oat" id="work" style="--i:1">
+    <button class="spine" type="button" aria-expanded="false" aria-controls="b1"><span class="no">File_01</span><span class="title">Selected work</span><span class="tab"><span>Work</span></span></button>
     <div class="body" id="b1">
-      <div class="head" style="--k:0"><p class="mono">Code_01 // Selected work</p><p class="mono">6 records</p></div>
+      <div class="head" style="--k:0"><p class="mono">Selected work</p><p class="mono">6 records</p></div>
       <h2 class="big" style="--k:1;margin-top:18px">Work</h2>
       <div class="records" style="--k:2">
-        <details class="rec"><summary><span class="code">01-A</span><span class="org">Seminole Solutions</span><h3>Brand activation and a college re-brand</h3><span class="res">+40%<small>sales lift</small></span></summary><div class="detail"><ul><li>Planned and ran on-campus promotions that reached 6,000+ students.</li><li>Led the re-brand of the Herbert Wertheim College of Business.</li><li>Grew from Account Coordinator to Senior Account Manager and Co-President.</li></ul></div></details>
-        <details class="rec"><summary><span class="code">01-B</span><span class="org">Deloitte x MLB</span><h3>A yearlong plan to win a new market</h3><span class="res">2nd<small>of 200+ teams</small></span></summary><div class="detail"><ul><li>Ran research and competitive analysis to size the opportunity.</li><li>Segmented the audience and chose the segment to lead with.</li><li>Wrote a yearlong plan of awareness and engagement initiatives.</li></ul></div></details>
-        <details class="rec"><summary><span class="code">01-C</span><span class="org">Harvard case competition</span><h3>Ferrari, Pirelli and a better target</h3><span class="res">€625M<small>SGL Carbon</small></span></summary><div class="detail"><ul><li>Built the synergy case for each candidate target.</li><li>Ran due diligence on SGL Carbon as the alternative.</li><li>Proposed a 70/30 stock and cash deal structure.</li></ul></div></details>
-        <details class="rec"><summary><span class="code">01-D</span><span class="org">Connyct / Campus AI</span><h3>From SQL queries to launch strategy</h3><span class="res">60K+<small>downloads</small></span></summary><div class="detail"><ul><li>Extracted data with SQL and built Tableau views.</li><li>Turned the analysis into four strategies that shipped.</li></ul></div></details>
-        <details class="rec"><summary><span class="code">01-E</span><span class="org">The Student Foundation</span><h3>A year of brand, content and web</h3><span class="res">250K<small>impressions</small></span></summary><div class="detail"><ul><li>Planned the year’s digital, short-form and web content.</li><li>Tested the site with data to improve engagement and conversion.</li></ul></div></details>
-        <details class="rec"><summary><span class="code">01-F</span><span class="org">Hormel Foods HEMA</span><h3>Sunrise Bites, from a blank page</h3><span class="res">25g<small>protein</small></span></summary><div class="detail"><ul><li>Named the brand, wrote its positioning and set the price ladder.</li><li>Planned the six-month “Mornings Made Real” launch and a five-year roadmap.</li></ul></div></details>
+        <details class="rec"><summary><span class="org">Seminole Solutions</span><h3>Brand activation and a college re-brand</h3><span class="res">+40%<small>sales lift</small></span></summary><div class="detail"><ul><li>Planned and ran on-campus promotions that reached 6,000+ students.</li><li>Led the re-brand of the Herbert Wertheim College of Business.</li><li>Grew from Account Coordinator to Senior Account Manager and Co-President.</li></ul></div></details>
+        <details class="rec"><summary><span class="org">Deloitte x MLB</span><h3>A yearlong plan to win a new market</h3><span class="res">2nd<small>of 200+ teams</small></span></summary><div class="detail"><ul><li>Ran research and competitive analysis to size the opportunity.</li><li>Segmented the audience and chose the segment to lead with.</li><li>Wrote a yearlong plan of awareness and engagement initiatives.</li></ul></div></details>
+        <details class="rec"><summary><span class="org">Harvard case competition</span><h3>Ferrari, Pirelli and a better target</h3><span class="res">€625M<small>SGL Carbon</small></span></summary><div class="detail"><ul><li>Built the synergy case for each candidate target.</li><li>Ran due diligence on SGL Carbon as the alternative.</li><li>Proposed a 70/30 stock and cash deal structure.</li></ul></div></details>
+        <details class="rec"><summary><span class="org">Connyct / Campus AI</span><h3>From SQL queries to launch strategy</h3><span class="res">60K+<small>downloads</small></span></summary><div class="detail"><ul><li>Extracted data with SQL and built Tableau views.</li><li>Turned the analysis into four strategies that shipped.</li></ul></div></details>
+        <details class="rec"><summary><span class="org">The Student Foundation</span><h3>A year of brand, content and web</h3><span class="res">250K<small>impressions</small></span></summary><div class="detail"><ul><li>Planned the year’s digital, short-form and web content.</li><li>Tested the site with data to improve engagement and conversion.</li></ul></div></details>
+        <details class="rec"><summary><span class="org">Hormel Foods HEMA</span><h3>Sunrise Bites, from a blank page</h3><span class="res">25g<small>protein</small></span></summary><div class="detail"><ul><li>Named the brand, wrote its positioning and set the price ladder.</li><li>Planned the six-month “Mornings Made Real” launch and a five-year roadmap.</li></ul></div></details>
       </div>
     </div>
   </section>
 
   <!-- 02 AMA -->
-  <section class="file c-coral" id="ama" style="--i:2">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b2"><span class="no">File_02</span><span class="title">AMA at FSU</span><span class="tab"><span>Code_02 // Spotlight</span></span></button>
+  <section class="file c-blush" id="ama" style="--i:2">
+    <button class="spine" type="button" aria-expanded="false" aria-controls="b2"><span class="no">File_02</span><span class="title">AMA at FSU</span><span class="tab"><span>Spotlight</span></span></button>
     <div class="body" id="b2">
-      <div class="head" style="--k:0"><p class="mono">Code_02 // Spotlight · American Marketing Association</p><p class="mono">2024–now</p></div>
+      <div class="head" style="--k:0"><p class="mono">Spotlight · American Marketing Association</p><p class="mono">2024–now</p></div>
       <h2 class="big" style="--k:1;margin-top:18px">A top 5<br>chapter</h2>
       <div class="ama-top" style="--k:2">
         <p class="lede">As President, and before that Executive Vice President, I wrote the annual chapter plan and led the board and members. FSU’s chapter ranked in the top 5 of more than 350 collegiate chapters for the fourth year in a row.</p>
         <div class="stats"><div><b>Top 5</b><span class="mono">of 350+</span></div><div><b>200+</b><span class="mono">students led</span></div><div><b>10</b><span class="mono">board members</span></div><div><b>2×</b><span class="mono">intl. finalist</span></div></div>
       </div>
       <div class="ama-blocks" style="--k:3">
-        <div class="ab"><div class="ph r43"><span>IMG_01<small>Chapter or board photo · 4:3</small></span></div><div class="tx"><p class="mono">02-A · The chapter plan</p><h3>Setting the year’s direction</h3><p>I wrote the annual chapter plan and set the board’s priorities.</p><p class="todo">Add: plan goals, programs launched, results.</p></div></div>
-        <div class="ab"><div class="ph r43"><span>IMG_02<small>Event or member photo · 4:3</small></span></div><div class="tx"><p class="mono">02-B · Board and members</p><h3>Leading 10 board members and 200+ students</h3><p>I grew from Executive Vice President to President.</p><p class="todo">Add: membership growth, attendance, sponsors.</p></div></div>
-        <div class="ab"><div class="ph r43"><span>IMG_03<small>Competition photo · 4:3</small></span></div><div class="tx"><p class="mono">02-C · Competitions</p><h3>On the international stage</h3><p>Two-time AMA International case competition finalist; third place in two internal strategy competitions.</p><p class="todo">Add: case prompts, your role, the recommendation.</p></div></div>
+        <div class="ab"><div class="ph r43"><span>IMG_01<small>Chapter or board photo · 4:3</small></span></div><div class="tx"><p class="mono">The chapter plan</p><h3>Setting the year’s direction</h3><p>I wrote the annual chapter plan and set the board’s priorities.</p><p class="todo">Add: plan goals, programs launched, results.</p></div></div>
+        <div class="ab"><div class="ph r43"><span>IMG_02<small>Event or member photo · 4:3</small></span></div><div class="tx"><p class="mono">Board and members</p><h3>Leading 10 board members and 200+ students</h3><p>I grew from Executive Vice President to President.</p><p class="todo">Add: membership growth, attendance, sponsors.</p></div></div>
+        <div class="ab"><div class="ph r43"><span>IMG_03<small>Competition photo · 4:3</small></span></div><div class="tx"><p class="mono">Competitions</p><h3>On the international stage</h3><p>Two-time AMA International case competition finalist; third place in two internal strategy competitions.</p><p class="todo">Add: case prompts, your role, the recommendation.</p></div></div>
       </div>
       <div class="strip" style="--k:4"><div class="ph r11"><span>IMG_04<small>1:1</small></span></div><div class="ph r11"><span>IMG_05<small>1:1</small></span></div><div class="ph r11"><span>IMG_06<small>1:1</small></span></div></div>
     </div>
   </section>
 
   <!-- 03 Experience -->
-  <section class="file c-dark" id="experience" style="--i:3">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b3"><span class="no">File_03</span><span class="title">Experience</span><span class="tab"><span>Code_03 // Log</span></span></button>
+  <section class="file c-wine c-dark" id="experience" style="--i:3">
+    <button class="spine" type="button" aria-expanded="false" aria-controls="b3"><span class="no">File_03</span><span class="title">Experience</span><span class="tab"><span>Experience</span></span></button>
     <div class="body" id="b3">
-      <div class="head" style="--k:0"><p class="mono">Code_03 // Experience log</p><p class="mono">Newest first</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">Log</h2>
+      <div class="head" style="--k:0"><p class="mono">Experience · newest first</p><p class="mono">Internships, leadership, competitions</p></div>
+      <h2 class="big" style="--k:1;margin-top:18px">Experience</h2>
       <ol class="logs" style="--k:2">
         <li class="lg"><time>May–Aug 2026</time><b>Becton Dickinson</b><span>Market Research Analyst Intern</span><span class="k">Intern</span></li>
         <li class="lg"><time>Jan 2026–now</time><b>Student Foundation</b><span>Director of Marketing</span><span class="k">Lead</span></li>
@@ -272,10 +278,10 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
   </section>
 
   <!-- 04 About -->
-  <section class="file c-daisy" id="about" style="--i:4">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b4"><span class="no">File_04</span><span class="title">About</span><span class="tab"><span>Code_04 // Profile</span></span></button>
+  <section class="file c-olive" id="about" style="--i:4">
+    <button class="spine" type="button" aria-expanded="false" aria-controls="b4"><span class="no">File_04</span><span class="title">About</span><span class="tab"><span>Profile</span></span></button>
     <div class="body" id="b4">
-      <div class="head" style="--k:0"><p class="mono">Code_04 // Profile</p><p class="mono">Education · Tools · Recognition</p></div>
+      <div class="head" style="--k:0"><p class="mono">Profile</p><p class="mono">Education · Tools · Recognition</p></div>
       <h2 class="big" style="--k:1;margin-top:18px">About</h2>
       <p class="lede" style="--k:2;margin-top:22px">I like the work where research, numbers and brand meet: writing launch claims at a medtech company, pulling SQL for a startup, or building a campaign that reaches six thousand students.</p>
       <div class="about-grid" style="--k:3">
@@ -287,10 +293,10 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
   </section>
 
   <!-- 05 Contact -->
-  <section class="file c-sand" id="contact" style="--i:5">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b5"><span class="no">File_05</span><span class="title">Contact</span><span class="tab"><span>Code_05 // After work</span></span></button>
+  <section class="file c-moss c-dark" id="contact" style="--i:5">
+    <button class="spine" type="button" aria-expanded="false" aria-controls="b5"><span class="no">File_05</span><span class="title">Contact</span><span class="tab"><span>Contact</span></span></button>
     <div class="body" id="b5">
-      <div class="head" style="--k:0"><p class="mono">Code_05 // Contact</p><p class="mono">Open to full-time roles from 2027</p></div>
+      <div class="head" style="--k:0"><p class="mono">Contact</p><p class="mono">Open to full-time roles from 2027</p></div>
       <h2 class="big" style="--k:1;margin-top:18px">Let’s talk</h2>
       <p class="mail" style="--k:2">Hailey.Miser1@gmail.com</p>
       <div class="btns" style="--k:3"><button class="btn solid" type="button" id="copy" data-cursor="Copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/haileymiser/" target="_blank" rel="noopener" data-cursor="Open">LinkedIn</a></div>
