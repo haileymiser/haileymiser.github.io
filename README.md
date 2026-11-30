@@ -6,9 +6,9 @@ Everything lives in one file, `index.html`. Photos go in the `images/` folder.
 
 ## See it live
 
-Once GitHub Pages is on (Settings → Pages → Deploy from branch → `main` / root), the site is at:
+The site is live at:
 
-https://haileymiser.github.io/haileymiser-portfolio/
+https://haileymiser.github.io
 
 Every change saved to `main` goes live in about a minute.
 
