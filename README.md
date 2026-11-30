@@ -15,7 +15,7 @@ Every change saved to `main` goes live in about a minute.
 - **Front page.** The desk photo fills the screen (`images/desk-landscape.jpg` on wide screens, `images/desk-portrait.jpg` on phones). Scrolling moves only the name; the desk stays still. Once the name is gone, a note points to the folders.
 - **Opening the files.** Clicking the folders zooms them to full screen, the cover swings open, and eight dividers fan out. Click a divider (or its tab) to open it.
 - **Flipping through.** Use the tabs, the Prev / Next buttons, the arrow keys, or a sideways swipe. Escape goes back to all files, then back to the desk.
-- **Links to a file.** `#files` opens straight to the dividers; `#results`, `#cases`, `#design`, `#ama`, `#experience`, `#about` and `#contact` open that file.
+- **Links to a file.** `#files` opens straight to the dividers; `#cases`, `#design`, `#seminole`, `#ama`, `#experience`, `#about` and `#contact` open that file.
 
 To use a different desk photo, replace the two files in `images/` with the same names. If the folders sit somewhere else in the new photo, update their position in `index.html`: search for `const SCENES`.
 
@@ -29,12 +29,12 @@ Each file starts with a comment, so you can jump straight to it:
 
 | File | Search for |
 |---|---|
-| Index | `<!-- 00 INDEX -->` |
-| Results | `<!-- 01 RESULTS -->` |
-| Case studies | `<!-- 02 CASES -->` |
-| Social & design | `<!-- 03 DESIGN -->` |
+| Introduction | `<!-- 00 INDEX -->` |
+| Case studies | `<!-- 01 CASES -->` |
+| Media & design | `<!-- 02 DESIGN -->` |
+| Seminole Solutions | `<!-- 03 SEMINOLE -->` |
 | AMA spotlight | `<!-- 04 AMA -->` |
-| Experience | `<!-- 05 EXPERIENCE -->` |
+| Experience (Internships) | `<!-- 05 EXPERIENCE -->` |
 | About | `<!-- 06 ABOUT -->` |
 | Contact | `<!-- 07 CONTACT -->` |
 
@@ -50,7 +50,8 @@ Every photo frame already looks for a file in `images/`. Upload a JPG with the m
 | `case-hormel.jpg` | Case studies, Hormel | 4:3 |
 | `case-ama-intl.jpg` | Case studies, AMA International | 4:3 |
 | `case-ama-internal.jpg` | Case studies, AMA internal | 4:3 |
-| `design-1.jpg` … `design-8.jpg` | Social & design wall | 4:5, 9:16, 1:1, 4:5, 16:9, 1:1, 4:5, 9:16 |
+| `design-1.jpg` … `design-8.jpg` | Media & design wall | 4:5, 9:16, 1:1, 4:5, 16:9, 1:1, 4:5, 9:16 |
+| `seminole-1.jpg` … `seminole-3.jpg` | Seminole Solutions | 4:3 |
 | `ama-1.jpg` … `ama-3.jpg` | AMA at FSU | 4:3 |
 
 ## Change colors
