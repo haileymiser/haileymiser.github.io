@@ -53,7 +53,7 @@ The nine palette colors are at the top of the `<style>` section:
 
 ```css
 --cream:#E3E1B8; --olive:#919439; --moss:#484A1C; --cocoa:#4E2A1A; --oat:#E5D7CA;
---umber:#3A2506; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
+--umber:#372318; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
 ```
 
 Change a value there and it updates everywhere.
