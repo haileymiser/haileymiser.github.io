@@ -23,7 +23,7 @@ Each folder starts with a comment, so you can jump straight to it:
 | Folder | Search for |
 |---|---|
 | Cover | `<!-- 00 Cover -->` |
-| Selected work | `<!-- 01 Work -->` |
+| Results | `<!-- 01 Results -->` |
 | Case studies | `<!-- 02 Case studies -->` |
 | Social & design | `<!-- 03 Social media + graphic design -->` |
 | AMA spotlight | `<!-- 04 AMA -->` |

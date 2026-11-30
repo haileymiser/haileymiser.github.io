@@ -11,7 +11,7 @@
 <title>Hailey Miser · Marketing &amp; MIS Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Sacramento&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* Coconut mock. The portfolio as a drawer of index files. Each section is a paper folder standing on edge,
    its tab printed with a file code. Open one by its tab and the others fan back. Daisy, pink sand, coral and
@@ -22,18 +22,18 @@
   --umber:#3A2506; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
   /* roles */
   --daisy:var(--cream); --coconut:var(--umber); --ink:var(--umber); --soft:var(--cocoa);
-  --disp:"Archivo","Arial Narrow",Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --disp:"Bowlby One","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --mono:"Montserrat","Helvetica Neue",Arial,sans-serif; --body:"Montserrat","Helvetica Neue",Arial,sans-serif; --script:"Sacramento","Brush Script MT",cursive;
   --ease:cubic-bezier(.77,0,.18,1); --out:cubic-bezier(.16,1,.3,1);
   --spine:clamp(58px,5vw,78px);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--umber);color:var(--ink);font-family:var(--disp);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{margin:0;background:var(--umber);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
 h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}
 :focus-visible{outline:2px dashed currentColor;outline-offset:3px}
-.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 
 /* ---------- The drawer ---------- */
 .drawer{display:flex;height:100%;padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:0}
@@ -184,6 +184,26 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 .c-dark .btn:hover{background:var(--blush);color:var(--umber);border-color:var(--blush)}
 .file:not(.c-dark) .todo{border-left-color:var(--rose)}
 
+
+/* type system: Bowlby One display, Sacramento script, Montserrat text */
+.spine .title,.big,.rec h3,.rec .res,.stats b,.tx h3,.case .stat b,.case h3,.dstats b,.lg b,.mail{font-family:var(--disp);font-weight:400;font-variation-settings:normal;letter-spacing:-.005em}
+.big{font-size:clamp(42px,6.2vw,100px);line-height:.92}
+.spine .title{font-size:clamp(20px,2.3vw,30px)}
+.rec h3{font-size:clamp(16px,1.45vw,21px);line-height:1.15}
+.rec .res{font-size:clamp(22px,2.2vw,32px)}
+.stats b{font-size:clamp(26px,2.5vw,38px)}
+.tx h3,.case h3{font-size:clamp(18px,1.7vw,24px);line-height:1.12}
+.case .stat b{font-size:clamp(38px,3.6vw,58px);line-height:.95}
+.dstats b{font-size:clamp(24px,2.3vw,36px)}
+.lg b{font-size:15px;letter-spacing:.01em}
+.mail{font-size:clamp(18px,2.6vw,40px);line-height:1.1}
+.lede{font-family:var(--body);font-weight:500}
+.facts dd{font-weight:600}
+.btn,.tab span,.tagc .lbl,.toast,.chips li{font-family:var(--body);font-weight:700;letter-spacing:.1em}
+.script{font-family:var(--script);font-weight:400;font-size:clamp(38px,3.8vw,60px);line-height:.9;color:var(--rose);-webkit-text-stroke:1.1px currentColor;text-transform:none;letter-spacing:0;margin:20px 0 -4px}
+.c-blush .script{color:var(--wine)}.c-olive .script{color:var(--wine)}.c-dark .script{color:var(--blush)}.c-rose .script{color:var(--cream)}
+@media(max-width:820px){.spine .title{font-size:21px}.script{font-size:40px;margin-top:6px}}
+
 /* phones: folders stack vertically */
 @media(max-width:820px){
   body{overflow:auto}
@@ -231,7 +251,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     <button class="spine" type="button" aria-expanded="true" aria-controls="b0"><span class="no">File_00</span><span class="title">Hailey Miser</span><span class="tab"><span>Index</span></span></button>
     <div class="body" id="b0">
       <div class="head" style="--k:0"><p class="mono">Hailey Miser · Case files 01–07</p><p class="mono">Marketing &amp; MIS · Florida State · Class of 2027</p></div>
-      <h1 class="big" style="--k:1;margin-top:20px">Hailey<br>Miser</h1>
+      <p class="script" style="--k:1" aria-hidden="true">the portfolio of</p>
+      <h1 class="big" style="--k:1;margin-top:0">Hailey<br>Miser</h1>
       <div class="cover-grid" style="--k:2">
         <figure class="portrait"><div class="ph r34"><span>Portrait<small>3:4 photo</small></span></div></figure>
         <div class="intro">
@@ -253,12 +274,13 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     </div>
   </section>
 
-  <!-- 01 Work -->
+  <!-- 01 Results -->
   <section class="file c-oat" id="work" style="--i:1">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b1"><span class="no">File_01</span><span class="title">Selected work</span><span class="tab"><span>Work</span></span></button>
+    <button class="spine" type="button" aria-expanded="false" aria-controls="b1"><span class="no">File_01</span><span class="title">Results</span><span class="tab"><span>Results</span></span></button>
     <div class="body" id="b1">
-      <div class="head" style="--k:0"><p class="mono">Selected work · internships and roles</p><p class="mono">6 records</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">Work</h2>
+      <div class="head" style="--k:0"><p class="mono">Results · internships and roles</p><p class="mono">6 records</p></div>
+      <p class="script" style="--k:1" aria-hidden="true">the proof</p>
+      <h2 class="big" style="--k:1;margin-top:0">Results</h2>
       <div class="records" style="--k:2">
         <details class="rec"><summary><span class="org">Seminole Solutions</span><h3>Brand activation and a college re-brand</h3><span class="res">+40%<small>sales lift</small></span></summary><div class="detail"><ul><li>Planned and ran on-campus promotions that reached 6,000+ students.</li><li>Led the re-brand of the Herbert Wertheim College of Business.</li><li>Grew from Account Coordinator to Senior Account Manager and Co-President.</li></ul></div></details>
         <details class="rec"><summary><span class="org">Becton Dickinson</span><h3>Evidence-based claims for a medtech launch</h3><span class="res">2026<small>launch</small></span></summary><div class="detail"><ul><li>Developed evidence-based product claims that supported launch readiness across functions.</li><li>Shaped messaging and visual design to fit research, brand standards and regulatory needs.</li></ul></div></details>
@@ -275,7 +297,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     <button class="spine" type="button" aria-expanded="false" aria-controls="b6"><span class="no">File_02</span><span class="title">Case studies</span><span class="tab"><span>Cases</span></span></button>
     <div class="body" id="b6">
       <div class="head" style="--k:0"><p class="mono">Case studies · competitions</p><p class="mono">5 cases</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">Case<br>studies</h2>
+      <p class="script" style="--k:1" aria-hidden="true">the competition</p>
+      <h2 class="big" style="--k:1;margin-top:0">Case<br>studies</h2>
       <div class="cases" style="--k:2">
         <article class="case">
           <div class="stat"><b>2nd</b><span class="mono">of 200+ teams</span></div>
@@ -321,7 +344,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     <button class="spine" type="button" aria-expanded="false" aria-controls="b7"><span class="no">File_03</span><span class="title">Social &amp; design</span><span class="tab"><span>Design</span></span></button>
     <div class="body" id="b7">
       <div class="head" style="--k:0"><p class="mono">Social media · graphic design</p><p class="mono">Seminole Solutions · The Student Foundation at FSU</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">Social &amp;<br>design</h2>
+      <p class="script" style="--k:1" aria-hidden="true">the creative side</p>
+      <h2 class="big" style="--k:1;margin-top:0">Social &amp;<br>design</h2>
       <p class="lede" style="--k:2;margin-top:22px">Campaign graphics, short-form content and brand assets for Seminole Solutions and The Student Foundation at FSU, made in Figma, Photoshop, Lightroom and Canva.</p>
       <div class="dstats" style="--k:3">
         <div><b>250K</b><span class="mono">impressions · Student Foundation</span></div>
@@ -348,7 +372,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     <button class="spine" type="button" aria-expanded="false" aria-controls="b2"><span class="no">File_04</span><span class="title">AMA at FSU</span><span class="tab"><span>Spotlight</span></span></button>
     <div class="body" id="b2">
       <div class="head" style="--k:0"><p class="mono">Spotlight · American Marketing Association</p><p class="mono">2024–now</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">A top 5<br>chapter</h2>
+      <p class="script" style="--k:1" aria-hidden="true">the spotlight</p>
+      <h2 class="big" style="--k:1;margin-top:0">A top 5<br>chapter</h2>
       <div class="ama-top" style="--k:2">
         <p class="lede">As President, and before that Executive Vice President, I wrote the annual chapter plan and led the board and members. FSU’s chapter ranked in the top 5 of more than 350 collegiate chapters for the fourth year in a row.</p>
         <div class="stats"><div><b>Top 5</b><span class="mono">of 350+</span></div><div><b>200+</b><span class="mono">students led</span></div><div><b>10</b><span class="mono">board members</span></div><div><b>2×</b><span class="mono">intl. finalist</span></div></div>
@@ -367,7 +392,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     <button class="spine" type="button" aria-expanded="false" aria-controls="b3"><span class="no">File_05</span><span class="title">Experience</span><span class="tab"><span>Experience</span></span></button>
     <div class="body" id="b3">
       <div class="head" style="--k:0"><p class="mono">Experience · newest first</p><p class="mono">Internships, leadership, competitions</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">Experience</h2>
+      <p class="script" style="--k:1" aria-hidden="true">where I’ve worked</p>
+      <h2 class="big" style="--k:1;margin-top:0">Experience</h2>
       <ol class="logs" style="--k:2">
         <li class="lg"><time>May–Aug 2026</time><b>Becton Dickinson</b><span>Market Research Analyst Intern</span><span class="k">Intern</span></li>
         <li class="lg"><time>Jan 2026–now</time><b>Student Foundation</b><span>Director of Marketing</span><span class="k">Lead</span></li>
@@ -386,7 +412,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     <button class="spine" type="button" aria-expanded="false" aria-controls="b4"><span class="no">File_06</span><span class="title">About</span><span class="tab"><span>Profile</span></span></button>
     <div class="body" id="b4">
       <div class="head" style="--k:0"><p class="mono">Profile</p><p class="mono">Education · Tools · Recognition</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">About</h2>
+      <p class="script" style="--k:1" aria-hidden="true">a little about me</p>
+      <h2 class="big" style="--k:1;margin-top:0">About</h2>
       <p class="lede" style="--k:2;margin-top:22px">I like the work where research, numbers and brand meet: writing launch claims at a medtech company, pulling SQL for a startup, or building a campaign that reaches six thousand students.</p>
       <div class="about-grid" style="--k:3">
         <div><h3>Education</h3><p><b>Florida State University</b><br>B.S. Marketing and Management Information Systems, spring 2027, 3.8 GPA. Minors in Communications, Biology and International Affairs.</p></div>
@@ -401,7 +428,8 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
     <button class="spine" type="button" aria-expanded="false" aria-controls="b5"><span class="no">File_07</span><span class="title">Contact</span><span class="tab"><span>Contact</span></span></button>
     <div class="body" id="b5">
       <div class="head" style="--k:0"><p class="mono">Contact</p><p class="mono">Open to full-time roles from 2027</p></div>
-      <h2 class="big" style="--k:1;margin-top:18px">Let’s talk</h2>
+      <p class="script" style="--k:1" aria-hidden="true">say hello</p>
+      <h2 class="big" style="--k:1;margin-top:0">Let’s talk</h2>
       <p class="mail" style="--k:2">Hailey.Miser1@gmail.com</p>
       <div class="btns" style="--k:3"><button class="btn solid" type="button" id="copy" data-cursor="Copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/haileymiser/" target="_blank" rel="noopener" data-cursor="Open">LinkedIn</a></div>
     </div>
