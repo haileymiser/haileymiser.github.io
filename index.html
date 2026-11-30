@@ -285,8 +285,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important}
 .df .tabf{position:absolute;left:6%;top:3%;height:20%;width:74%;border-radius:6px 6px 0 0;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);display:flex;align-items:center;padding:0 8px}
 .df .tabf b{display:block;padding:2px 8px;background:#FBF7EE;border:1px solid rgba(0,0,0,.14);font-family:var(--body);font-weight:700;font-size:clamp(8px,.8vw,11px);letter-spacing:.12em;text-transform:uppercase;color:var(--umber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .df .sheets{position:absolute;left:5%;right:-3%;top:20%;bottom:6%;background:#FBF9F4;border-radius:2px;transform:rotate(1.6deg);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-.df:hover,.df:focus-visible{filter:drop-shadow(0 22px 22px rgba(25,35,30,.4)) brightness(1.04);transition-delay:0s!important;outline:none}
-.intro.s-spread .df:hover,.intro.s-spread .df:focus-visible{transform:translate(calc(var(--px)*1vw),calc(var(--py)*1vh - 10px)) rotate(0deg) scale(1.05)}
+.intro.s-ready .df:hover,.intro.s-ready .df:focus-visible{filter:drop-shadow(0 22px 22px rgba(25,35,30,.4)) brightness(1.04);transition-delay:0s!important;outline:none}
+.intro.s-ready .df:hover,.intro.s-ready .df:focus-visible{transform:translate(calc(var(--px)*1vw),calc(var(--py)*1vh - 10px)) rotate(0deg) scale(1.05)}
 .df:focus-visible .tabf b{outline:2px solid var(--wine);outline-offset:2px}
 .intro.s-pick .df:not(.picked){opacity:.4;transition:opacity .4s}
 .intro.s-pick .df.picked{transform:translate(0,0) rotate(0) scale(2.4)!important;transition:transform .8s cubic-bezier(.6,0,.3,1)!important;z-index:5}
@@ -294,7 +294,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important}
 @media(max-width:820px){.hud{left:16px;right:16px;bottom:16px;max-width:none;padding:16px 18px 18px}
   .df{width:38vw;margin:-13.8vw 0 0 -19vw}
   .intro.s-spread .df{transform:translate(calc(var(--mx)*1vw),calc(var(--my)*1vh)) rotate(var(--r))}
-  .intro.s-spread .df:hover{transform:translate(calc(var(--mx)*1vw),calc(var(--my)*1vh - 8px)) rotate(0)}
+  .intro.s-ready .df:hover{transform:translate(calc(var(--mx)*1vw),calc(var(--my)*1vh - 8px)) rotate(0)}
   .tray{left:-8%;top:8vh}.phone{right:-4%}.cup,.cards{display:none}.desk-title{top:4vh}}
 @media (prefers-reduced-motion:reduce){.cam,.pin .ring{animation:none}}
 
@@ -324,11 +324,15 @@ html.intro-lock .hm-nav{opacity:0;pointer-events:none;transform:translate(-50%,2
 @media(max-width:820px){.nb span{display:none}.nb{padding:0 13px}.drawer{padding-bottom:84px}}
 
 
-/* clear desk: folders start off the bottom edge (where the stack was) and slide out one by one */
-.df{opacity:0;transform:translate(0,75vh) rotate(var(--pr)) scale(.9)}
-.intro.s-spread .df{opacity:1;transition:transform 1.05s cubic-bezier(.2,1,.3,1),opacity .35s,filter .3s;transition-delay:calc(1.5s + var(--n)*110ms),calc(1.5s + var(--n)*110ms),0s}
+/* a neat stack of folders sits on the clear desk, then they spread out */
+.df{opacity:1;transform:translate(calc(var(--n) * 1.6px - 6px),calc(2vh + var(--n) * 6px)) rotate(calc(var(--pr) * .45));transition:transform 1.05s cubic-bezier(.2,1,.3,1),filter .3s;transition-delay:0s;
+  filter:drop-shadow(0 2px 1px rgba(15,6,2,.35)) drop-shadow(0 10px 12px rgba(15,6,2,.28))}
+.df .tabf{width:44%;left:calc(4% + var(--n) * 6.5%)}
+.df[data-open="contact"] .tabf,.df[data-open="about"] .tabf{left:calc(var(--n) * 6.5% - 6%)}
+.intro.s-spread .df{transition-delay:calc(1.7s + var(--n) * 95ms),0s;filter:drop-shadow(0 14px 14px rgba(15,6,2,.5))}
 .intro.s-pick .df:not(.picked){opacity:.4;transition-delay:0s}
-.desk-title .script{transition-delay:2.6s}
+.desk-title .script{transition-delay:2.7s}
+@media(max-width:820px){.df{transform:translate(calc(var(--n) * 1.2px - 4px),calc(4vh + var(--n) * 5px)) rotate(calc(var(--pr) * .45))}}
 
 /* phones: folders stack vertically */
 @media(max-width:820px){
@@ -373,7 +377,7 @@ html.intro-lock .hm-nav{opacity:0;pointer-events:none;transform:translate(-50%,2
 
 <div class="intro s-photo" id="intro" role="dialog" aria-modal="true" aria-labelledby="introName">
   <div class="scene photo" id="photo"><div class="cam" id="cam">
-    <picture><source media="(max-aspect-ratio: 9/10)" srcset="images/desk-tall-700.jpg 700w, images/desk-tall-1100.jpg 1100w" sizes="100vw"><img id="officeImg" src="images/desk-wide-1100.jpg" srcset="images/desk-wide-700.jpg 700w, images/desk-wide-1100.jpg 1100w" sizes="100vw" alt="A walnut office desk with an orange mushroom lamp, a white rotary phone and a stack of kraft file folders."></picture>
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="images/desk-tall-800.jpg 800w, images/desk-tall-1333.jpg 1333w" sizes="100vw"><img id="officeImg" src="images/desk-wide-1333.jpg" srcset="images/desk-wide-800.jpg 800w, images/desk-wide-1333.jpg 1333w" sizes="100vw" alt="A walnut office desk with an orange mushroom lamp, a white rotary phone and a stack of kraft file folders."></picture>
   </div>
   <button class="pin" id="deskFiles" type="button" data-cursor="Open" aria-label="Open Hailey's files on the desk"><span class="ring"></span><span class="ring r2"></span><span class="dot"></span><span class="pin-label">Open Hailey’s files</span></button></div>
   <div class="hud"><p class="script" aria-hidden="true">take a look at</p><h1 class="intro-name" id="introName">Hailey Miser</h1>
@@ -637,7 +641,7 @@ html.intro-lock .hm-nav{opacity:0;pointer-events:none;transform:translate(-50%,2
     let busy = false;
     const goTo = id => { const f = document.getElementById(id); if (f && !f.classList.contains('open')) { const sp = f.querySelector('.spine'); if (sp) setTimeout(() => sp.click(), 60); } else if (f && innerWidth <= 820) f.scrollIntoView({ behavior: 'smooth' }); };
     const reopen = cls => { busy = false; intro.querySelectorAll('.df.picked').forEach(d => d.classList.remove('picked')); root.classList.add('intro-lock'); intro.className = 'intro'; void intro.offsetWidth; intro.className = cls; place(); };
-    window.hmIntro = { home: () => reopen('intro'), desk: () => { reopen('intro s-zoom s-desk'); setTimeout(() => { intro.classList.add('s-spread'); const f = intro.querySelector('.df'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 500); }, go: goTo };
+    window.hmIntro = { home: () => reopen('intro'), desk: () => { reopen('intro s-zoom s-desk'); setTimeout(() => { intro.classList.add('s-spread'); setTimeout(() => intro.classList.add('s-ready'), reduce ? 0 : 3000); const f = intro.querySelector('.df'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 500); }, go: goTo };
     const finish = target => {
       intro.classList.add('gone'); root.classList.remove('intro-lock');
       try { sessionStorage.setItem('hm-desk', '1'); } catch (e) {}
@@ -647,11 +651,11 @@ html.intro-lock .hm-nav{opacity:0;pointer-events:none;transform:translate(-50%,2
       if (busy) return; busy = true;
       cam.style.setProperty('--z', reduce ? 1 : 4.2);
       intro.classList.add('s-zoom', 's-desk');
-      setTimeout(() => { intro.classList.add('s-spread'); busy = false; const f = intro.querySelector('.df'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+      setTimeout(() => { intro.classList.add('s-spread'); setTimeout(() => intro.classList.add('s-ready'), reduce ? 0 : 3200); busy = false; const f = intro.querySelector('.df'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 700);
     };
     pin.addEventListener('click', open); $i('openFiles').addEventListener('click', open);
     intro.querySelectorAll('.df').forEach(b => b.addEventListener('click', () => {
-      if (busy || !intro.classList.contains('s-spread')) return; busy = true;
+      if (busy || !intro.classList.contains('s-ready')) return; busy = true;
       b.classList.add('picked'); intro.classList.add('s-pick');
       setTimeout(() => finish(b.dataset.open), reduce ? 0 : 800);
     }));

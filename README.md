@@ -14,7 +14,7 @@ Every change saved to `main` goes live in about a minute.
 
 ## Opening animation
 
-Visitors start on a photo of a vintage walnut desk (`images/desk-wide-*.jpg` on wide screens, `images/desk-tall-*.jpg` on phones). Clicking the stack of files (or "Open the files") zooms in and tilts to an overhead photo of the desk (`images/desk-top-*.jpg`), where the eight folders spread out. Clicking a folder opens that section.
+Visitors start on a photo of a vintage walnut desk (`images/desk-wide-*.jpg` on wide screens, `images/desk-tall-*.jpg` on phones, full resolution). Clicking the stack of files (or "Open the files") zooms in and tilts to an overhead photo of the desk (`images/desk-top-*.jpg`), where the eight folders sit in a stack on the clear desk and then spread out. Clicking a folder opens that section.
 
 - It plays once per visit. The **Home** button in the bottom bar replays it any time.
 - Links that go straight to a folder (like `https://haileymiser.github.io/#ama`) skip the intro.
