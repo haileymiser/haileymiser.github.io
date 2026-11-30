@@ -72,7 +72,7 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 /* cover */
 .cover-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;margin-top:24px;align-items:start}
 .cover-grid .portrait{grid-column:1/span 4}
-.cover-grid .intro{grid-column:5/span 5}
+.cover-grid .intro{grid-column:5/span 6}
 .cover-grid .log{grid-column:10/-1;display:grid;gap:14px}
 .ph{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,currentColor 7%,transparent) 10px 11px),color-mix(in srgb,currentColor 9%,transparent);border:1.5px solid currentColor;max-width:100%}
 .ph span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
@@ -260,15 +260,10 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
           <dl class="facts">
             <div><dt>Studying</dt><dd>B.S. Marketing and MIS, Florida State</dd></div>
             <div><dt>Graduating</dt><dd>Spring 2027 · 3.8 GPA</dd></div>
-            <div><dt>Leading</dt><dd>President, AMA at FSU (top 5 of 350+)</dd></div>
-            <div><dt>Based in</dt><dd>Tallahassee, Florida</dd></div>
+            <div><dt>Studied abroad</dt><dd>FSU International Programs, London · May–June 2024</dd></div>
+            <div><dt>Based in</dt><dd>Fort Myers, FL and Tallahassee, FL</dd></div>
           </dl>
           <p class="hint"><i></i>Open a file by its tab</p>
-        </div>
-        <div class="log">
-          <div class="bracket clock"><span>Log</span><br><span id="clock">00:00:00</span><br><span>2026 · Filed</span></div>
-          <div class="barcode" id="barcode" aria-hidden="true"></div>
-          <p class="mono">Visual studies:<br>Research · Brand · Data</p>
         </div>
       </div>
     </div>
@@ -460,12 +455,6 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
   addEventListener('hashchange', fromHash); fromHash();
   // in-page links open the right file
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const f = document.querySelector(a.getAttribute('href')); if (f && f.classList.contains('file')) { e.preventDefault(); open(f); } }));
-
-  // Live log clock and barcode
-  const t0 = performance.now(), clock = document.getElementById('clock');
-  setInterval(() => { const s = Math.floor((performance.now() - t0) / 1000); clock.textContent = [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); }, 1000);
-  const bc = document.getElementById('barcode'); let seed = 5;
-  for (let i = 0; i < 40; i++) { seed = (seed * 9301 + 49297) % 233280; const b = document.createElement('i'); b.style.setProperty('--w', (1 + Math.floor(seed / 233280 * 4)) + 'px'); bc.appendChild(b); }
 
   // Cursor: label tag that names the folder or the action under the pointer
   const tagc = document.getElementById('tagc'), tagL = document.getElementById('tagL');
