@@ -14,11 +14,11 @@ Every change saved to `main` goes live in about a minute.
 
 ## Opening animation
 
-Visitors first see a filing cabinet with "unlock more about Hailey Miser". Clicking the key opens the top drawer and leads into the folders. A "Skip intro" link sits in the corner.
+Visitors start in an illustrated home office. Clicking the locked drawer (or "Open my drawer") zooms in to the drawer front; clicking the key unlocks it; the view then switches to a bird's-eye look into the drawer, where each hanging file opens that folder of the site. "Skip intro" sits in the top-right corner, and Esc also skips.
 
 - It plays once per visit. To see it again, open the site in a new tab or a private window.
 - Links that go straight to a folder (like `https://haileymiser.github.io/#ama`) skip the intro.
-- The cabinet's labels are in `index.html`: search for `Portfolio · H. Miser`.
+- The drawer label and file names are in `index.html`: search for `H. Miser · Portfolio` and `class="hf"`.
 
 ## Edit text
 
