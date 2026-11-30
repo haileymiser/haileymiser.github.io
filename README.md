@@ -24,10 +24,12 @@ Each folder starts with a comment, so you can jump straight to it:
 |---|---|
 | Cover | `<!-- 00 Cover -->` |
 | Selected work | `<!-- 01 Work -->` |
-| AMA spotlight | `<!-- 02 AMA -->` |
-| Experience | `<!-- 03 Experience -->` |
-| About | `<!-- 04 About -->` |
-| Contact | `<!-- 05 Contact -->` |
+| Case studies | `<!-- 02 Case studies -->` |
+| Social & design | `<!-- 03 Social media + graphic design -->` |
+| AMA spotlight | `<!-- 04 AMA -->` |
+| Experience | `<!-- 05 Experience -->` |
+| About | `<!-- 06 About -->` |
+| Contact | `<!-- 07 Contact -->` |
 
 Lines marked `class="todo"` are notes for details still to add. Replace the text, or delete the whole `<p class="todo">…</p>` line.
 
@@ -43,14 +45,15 @@ Lines marked `class="todo"` are notes for details still to add. Replace the text
    <div class="ph r43"><img src="images/ama-board.jpg" alt="AMA executive board at FSU"></div>
    ```
 
-The frame crops the photo to fit, so any size works. Placeholder shapes: `r34` portrait 3:4, `r43` landscape 4:3, `r11` square.
+The frame crops the photo to fit, so any size works. Placeholder shapes: `r34` portrait 3:4, `r45` social post 4:5, `r43` landscape 4:3, `r11` square, `r916` story 9:16, `r169` banner 16:9.
 
 ## Change colors
 
-The four paper colors are at the top of the `<style>` section:
+The nine palette colors are at the top of the `<style>` section:
 
 ```css
---daisy:#F4E1A7; --coconut:#3B2414; --coral:#DAA095; --sand:#E7CCC5;
+--cream:#E3E1B8; --olive:#919439; --moss:#484A1C; --cocoa:#4E2A1A; --oat:#E5D7CA;
+--umber:#3A2506; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
 ```
 
 Change a value there and it updates everywhere.
