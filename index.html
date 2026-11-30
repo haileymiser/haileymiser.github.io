@@ -169,17 +169,24 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 }
 
 /* cursor */
-.dot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100;display:none;place-items:center;opacity:0;transition:width .4s var(--out),height .4s var(--out),margin .4s var(--out),opacity .3s}
-.dot.live{opacity:1}.dot b{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;color:#000;opacity:0}
-.dot.big{width:80px;height:80px;margin:-40px 0 0 -40px}.dot.big b{opacity:1}
-@media(pointer:fine){.dot{display:grid}}
+/* cursor: a file label tag that trails the pointer */
+.tagc{position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none;opacity:0;transition:opacity .3s}
+.tagc.live{opacity:1}
+.tagc .pin{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--coconut);box-shadow:0 0 0 2px var(--daisy);transition:transform .3s var(--out)}
+.tagc .lbl{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;background:var(--coconut);color:var(--daisy);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:2px 7px 7px 2px;box-shadow:0 6px 14px -6px rgba(20,10,4,.55);transform-origin:left center;transform:rotate(var(--tilt,0deg)) scale(var(--s,1));transition:transform .4s var(--out),background .25s,color .25s}
+.tagc .lbl::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
+.tagc.act .lbl{--s:1.12}
+.tagc.act .pin{transform:scale(1.6)}
+.tagc.dark .lbl{background:var(--daisy);color:var(--coconut)}
+.tagc.dark .pin{background:var(--daisy);box-shadow:0 0 0 2px var(--coconut)}
+@media(pointer:fine){.tagc{display:block}body,a,button,summary{cursor:none}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140px);background:var(--daisy);color:var(--ink);padding:10px 18px;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;transition:transform .4s var(--out);z-index:80;border:1.5px solid var(--ink)}
 .toast.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="dot" id="dot" aria-hidden="true"><b id="dotL">Open</b></div>
+<div class="tagc" id="tagc" aria-hidden="true"><i class="pin"></i><span class="lbl" id="tagL">File_00</span></div>
 
 <main class="drawer" id="drawer">
   <!-- 00 Cover -->
@@ -322,17 +329,35 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
   const bc = document.getElementById('barcode'); let seed = 5;
   for (let i = 0; i < 40; i++) { seed = (seed * 9301 + 49297) % 233280; const b = document.createElement('i'); b.style.setProperty('--w', (1 + Math.floor(seed / 233280 * 4)) + 'px'); bc.appendChild(b); }
 
-  // Cursor
-  const dot = document.getElementById('dot'), lab = document.getElementById('dotL');
+  // Cursor: label tag that names the folder or the action under the pointer
+  const tagc = document.getElementById('tagc'), tagL = document.getElementById('tagL');
   if (matchMedia('(pointer: fine)').matches) {
-    let x = 0, y = 0, cx = 0, cy = 0;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let x = 0, y = 0, cx = 0, cy = 0, tilt = 0, last = '';
+    const say = t => { if (t !== last) { tagL.textContent = t; last = t; } };
     addEventListener('pointermove', e => {
-      x = e.clientX; y = e.clientY; dot.classList.add('live');
-      const a = e.target.closest('a, button, summary');
-      if (a) { dot.classList.add('big'); lab.textContent = a.dataset.cursor || (a.classList.contains('spine') ? (a.getAttribute('aria-expanded') === 'true' ? 'Open' : 'Pull') : a.matches('summary') ? 'Read' : 'Go'); }
-      else dot.classList.remove('big');
+      x = e.clientX; y = e.clientY; tagc.classList.add('live');
+      const t = e.target, a = t.closest('a, button, summary'), file = t.closest('.file');
+      tagc.classList.toggle('dark', !!(file && file.classList.contains('c-dark')));
+      if (a) {
+        tagc.classList.add('act');
+        if (a.classList.contains('spine')) { const no = a.querySelector('.no'); say((a.getAttribute('aria-expanded') === 'true' ? 'Open ' : 'Pull ') + (no ? no.textContent : '')); }
+        else say(a.dataset.cursor || (a.matches('summary') ? 'Read' : a.target === '_blank' ? 'Open \u2197' : 'Go'));
+      } else {
+        tagc.classList.remove('act');
+        const no = file && file.querySelector('.spine .no'); say(no ? no.textContent : 'Index');
+      }
     });
-    const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; dot.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); }; loop();
+    document.addEventListener('pointerleave', () => tagc.classList.remove('live'));
+    const loop = () => {
+      const k = reduce ? 1 : .22, px = cx;
+      cx += (x - cx) * k; cy += (y - cy) * k;
+      tilt += (Math.max(-14, Math.min(14, (cx - px) * 1.4)) - tilt) * .15;
+      tagc.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      tagc.style.setProperty('--tilt', (reduce ? 0 : tilt).toFixed(2) + 'deg');
+      requestAnimationFrame(loop);
+    };
+    loop();
   }
   const toast = document.getElementById('toast');
   document.getElementById('copy').addEventListener('click', () => {
