@@ -19,7 +19,7 @@
 :root{
   /* palette */
   --cream:#E3E1B8; --olive:#919439; --moss:#484A1C; --cocoa:#4E2A1A; --oat:#E5D7CA;
-  --umber:#3A2506; --ivory:#FAF6EE; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
+  --umber:#3A2506; --ivory:#FAF6EE; --petal:#E6D6D9; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
   /* roles */
   --daisy:var(--cream); --coconut:var(--umber); --ink:var(--umber); --soft:var(--cocoa);
   --disp:"Bowlby One","Arial Black","Helvetica Neue",Arial,sans-serif;
@@ -45,7 +45,7 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
 .file::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .file.open{flex:1 1 0}
 .file:not(.open):hover{transform:translateX(-6px)}
-.c-ivory{--bg:var(--ivory)}.c-cream{--bg:var(--cream)}.c-oat{--bg:var(--oat)}.c-blush{--bg:var(--blush)}.c-olive{--bg:var(--olive)}.c-wine{--bg:var(--wine)}.c-moss{--bg:var(--moss)}.c-cocoa{--bg:var(--cocoa)}.c-rose{--bg:var(--rose)}.c-dark{--fg:var(--cream)}
+.c-ivory{--bg:var(--ivory)}.c-petal{--bg:var(--petal)}.c-cream{--bg:var(--cream)}.c-oat{--bg:var(--oat)}.c-blush{--bg:var(--blush)}.c-olive{--bg:var(--olive)}.c-wine{--bg:var(--wine)}.c-moss{--bg:var(--moss)}.c-cocoa{--bg:var(--cocoa)}.c-rose{--bg:var(--rose)}.c-dark{--fg:var(--cream)}
 
 /* spine + tab */
 .spine{flex:0 0 var(--spine);position:relative;border:0;background:none;color:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding-block:clamp(120px,16vh,170px) 22px;font:inherit}
@@ -275,7 +275,7 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:i
   </section>
 
   <!-- 01 Results -->
-  <section class="file c-oat" id="work" style="--i:1">
+  <section class="file c-petal" id="work" style="--i:1">
     <button class="spine" type="button" aria-expanded="false" aria-controls="b1"><span class="no">File_01</span><span class="title">Results</span><span class="tab"><span>Results</span></span></button>
     <div class="body" id="b1">
       <div class="head" style="--k:0"><p class="mono">Results · internships and roles</p><p class="mono">6 records</p></div>
