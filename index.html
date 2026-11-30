@@ -3,715 +3,891 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hailey Miser · Portfolio</title>
 <meta name="description" content="Hailey Miser: market research, brand strategy and data analysis. Marketing and Management Information Systems at Florida State University, class of 2027.">
 <meta property="og:title" content="Hailey Miser · Portfolio">
 <meta property="og:description" content="Market research, brand strategy and data analysis. Marketing and Management Information Systems at Florida State.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#372318">
-<title>Hailey Miser · Marketing &amp; Management Information Systems Portfolio</title>
+<meta property="og:image" content="images/desk-landscape.jpg">
+<meta name="theme-color" content="#2a1c14">
+<link rel="preload" href="images/desk-landscape.jpg" as="image" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" href="images/desk-portrait.jpg" as="image" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" href="fonts/MalloBold-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Sacramento&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem("hm-desk")!=="1"&&location.hash.length<2)d.classList.add("intro-lock")}catch(e){if(location.hash.length<2)d.classList.add("intro-lock")}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
 <style>
-/* Coconut mock. The portfolio as a drawer of index files. Each section is a paper folder standing on edge,
-   its tab printed with a file code. Open one by its tab and the others fan back. Daisy, pink sand, coral and
-   coconut shell paper with a fine tooth; mono file codes, condensed display type. */
+@font-face{font-family:"Mallo";src:url(fonts/MalloBold-Regular.ttf) format("truetype");font-display:block}
+@font-face{font-family:"Ruya";src:url(fonts/Ruya.ttf) format("truetype");font-display:swap}
+
+/* Every colour below is sampled from the desk photograph. */
 :root{
-  /* palette */
-  --cream:#E3E1B8; --olive:#919439; --moss:#484A1C; --cocoa:#4E2A1A; --oat:#E5D7CA;
-  --umber:#372318; --ivory:#FAF6EE; --petal:#B19783; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
-  /* roles */
-  --daisy:var(--cream); --coconut:var(--umber); --ink:var(--umber); --soft:var(--cocoa);
-  --disp:"Bowlby One","Arial Black","Helvetica Neue",Arial,sans-serif;
-  --mono:"Montserrat","Helvetica Neue",Arial,sans-serif; --body:"Montserrat","Helvetica Neue",Arial,sans-serif; --script:"Sacramento","Brush Script MT",cursive;
-  --ease:cubic-bezier(.77,0,.18,1); --out:cubic-bezier(.16,1,.3,1);
-  --spine:clamp(58px,5vw,78px);
+  --espresso:#2a1c14;  /* floorboards */
+  --floor:#452f21;
+  --walnut:#8d6849;    /* desk top */
+  --walnut-d:#6b4a31;
+  --burgundy:#5e1f2a;  /* folders, mouse pad */
+  --wine:#4b191a;      /* journal */
+  --manila:#e3c48f;    /* file folders */
+  --cream:#f2eadc;     /* sweater, mug */
+  --pillow:#e2d4bd;    /* cushion */
+  --oat:#c9b79f;       /* rug */
+  --taupe:#9a816f;     /* rug border */
+  --slate:#7f8386;     /* light panel */
+  --cocoa:#7d5948;     /* keyboard */
+  --candle:#fce9ad;
+  --ink:#2a1c14;
+
+  --disp:"Mallo","Ruya","Arial Black",sans-serif;
+  --alt:"Ruya","Mallo","Arial Black",sans-serif;
+  --body:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.72,0,.18,1);
+  --out:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--umber);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
-h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}
-:focus-visible{outline:2px dashed currentColor;outline-offset:3px}
-.mono{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+html,body{margin:0}
+body{background:var(--espresso);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.lbl{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.locked{overflow:hidden}
 
-/* ---------- The drawer ---------- */
-.drawer{display:flex;height:100%;padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:0}
-.file{--bg:var(--daisy);--fg:var(--ink);position:relative;flex:0 0 var(--spine);min-width:0;background:var(--bg);color:var(--fg);border-radius:0 14px 6px 6px;margin-left:-8px;
-  z-index:calc(20 - var(--i));box-shadow:12px 0 24px -12px rgba(20,10,4,.65);transition:flex-basis .9s var(--ease),flex-grow .9s var(--ease),transform .5s var(--out);display:flex;
-  animation:dealin 1s var(--out) both;animation-delay:calc(var(--i)*90ms)}
-.file:first-child{margin-left:0}
-@keyframes dealin{from{transform:translateX(40vw)}}
-.file::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.file.open{flex:1 1 0}
-.file:not(.open):hover{transform:translateX(-6px)}
-.c-ivory{--bg:var(--ivory)}.c-petal{--bg:var(--petal)}.c-cream{--bg:var(--cream)}.c-oat{--bg:var(--oat)}.c-blush{--bg:var(--blush)}.c-olive{--bg:var(--olive)}.c-wine{--bg:var(--wine)}.c-moss{--bg:var(--moss)}.c-cocoa{--bg:var(--cocoa)}.c-rose{--bg:var(--rose)}.c-dark{--fg:var(--cream)}
+/* =========================================================
+   THE DESK
+   ========================================================= */
+.desk{position:fixed;inset:0;overflow:hidden;background:var(--floor)}
+.stage{position:absolute;transform-origin:50% 50%;animation:settle 2.6s var(--out) both}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+.stage img.photo{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.breathe{position:absolute;inset:0;animation:breathe 24s ease-in-out 2.6s infinite alternate}
+@keyframes breathe{to{transform:scale(1.025)}}
 
-/* spine + tab */
-.spine{flex:0 0 var(--spine);position:relative;border:0;background:none;color:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding-block:clamp(120px,16vh,170px) 22px;font:inherit}
-.spine .title{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(28px,3.2vw,44px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
-.spine .no{font-family:var(--mono);font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg)}
-.tab{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .28 0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");position:absolute;top:calc(14px + var(--i)*9vh);right:-26px;width:44px;padding:16px 0;border-radius:0 12px 12px 0;background:var(--bg);display:grid;place-items:center;z-index:2;transition:transform .4s var(--out)}
-.tab span{writing-mode:vertical-rl;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.file:not(.open) .spine:hover .tab{transform:translateX(6px)}
-.file:last-child .tab{display:none}
-.file.open .spine .title{opacity:.25}
+/* candle: a warm flicker laid over the real flame */
+.glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(255,214,150,.55),rgba(255,190,120,.18) 45%,rgba(255,170,90,0) 100%);
+  animation:flicker 3.1s steps(1,end) infinite}
+.glow.b{animation:flicker2 2.3s ease-in-out infinite;opacity:.6;mix-blend-mode:soft-light}
+@keyframes flicker{0%{opacity:.85;transform:scale(1)}11%{opacity:.7;transform:scale(.97)}19%{opacity:.95;transform:scale(1.03)}34%{opacity:.78}47%{opacity:.9;transform:scale(1.01)}58%{opacity:.68;transform:scale(.96)}71%{opacity:.92}86%{opacity:.8;transform:scale(1.02)}}
+@keyframes flicker2{0%,100%{transform:translate(0,0) scale(1)}30%{transform:translate(1px,-1px) scale(1.04)}60%{transform:translate(-1px,0) scale(.97)}}
 
-/* content */
-.body{flex:1 1 auto;min-width:0;overflow:hidden auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .9s;padding:clamp(28px,4vw,56px) clamp(40px,4vw,64px) 56px clamp(8px,2vw,28px);scrollbar-width:thin}
-.file.open .body{opacity:1;visibility:visible;transition:opacity .6s .45s,visibility 0s}
-.body>*{transform:translateY(20px);transition:transform .9s var(--out)}
-.file.open .body>*{transform:none;transition-delay:calc(.45s + var(--k,0)*70ms)}
-.head{display:flex;justify-content:space-between;align-items:start;gap:20px;flex-wrap:wrap;border-bottom:1.5px solid currentColor;padding-bottom:14px}
-.big{font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(56px,9vw,150px);line-height:.84;letter-spacing:-.02em}
-.bracket{position:relative;padding:10px 14px}
-.bracket::before,.bracket::after{content:"";position:absolute;width:12px;height:12px;border:1.5px solid currentColor}
-.bracket::before{left:0;top:0;border-right:0;border-bottom:0}.bracket::after{right:0;bottom:0;border-left:0;border-top:0}
-.lede{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:48ch;font-weight:500}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(20,11,6,0) 40%,rgba(20,11,6,.45) 100%),rgba(24,13,7,calc(.5 - var(--p,0)*.42));transition:background .2s linear}
 
-/* cover */
-.cover-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;margin-top:24px;align-items:start}
-.cover-grid .portrait{grid-column:1/span 4}
-.cover-grid .intro{grid-column:5/span 6}
-.cover-grid .log{grid-column:10/-1;display:grid;gap:14px}
-.ph{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,currentColor 7%,transparent) 10px 11px),color-mix(in srgb,currentColor 9%,transparent);border:1.5px solid currentColor;max-width:100%}
-.ph span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.ph small{display:block;opacity:.7;margin-top:4px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.r34{aspect-ratio:3/4}.r43{aspect-ratio:4/3}.r11{aspect-ratio:1}
-.facts{display:grid;gap:0;margin-top:22px;border-top:1.5px solid currentColor}
-.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
-.facts dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
+/* the folder stack, lifted from the photo itself */
+.lift{position:absolute;overflow:hidden;border-radius:3px;cursor:pointer;z-index:3;
+  transition:transform .5s var(--out),filter .5s var(--out);filter:drop-shadow(0 0 0 rgba(20,10,5,0))}
+.lift img{position:absolute;max-width:none;display:block;pointer-events:none}
+.lift:hover,.lift:focus-visible,.lift.nudge{transform:translate(-4px,-7px) rotate(-.6deg);filter:drop-shadow(6px 14px 12px rgba(20,10,5,.5))}
+.lift:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.lift-shadow{position:absolute;z-index:2;pointer-events:none;border-radius:4px;background:rgba(20,10,5,.0);transition:background .5s var(--out)}
+.lift:hover+.lift-shadow,.lift.nudge+.lift-shadow{background:rgba(20,10,5,.18)}
+
+/* the note beside the folders */
+.note{position:absolute;z-index:4;cursor:pointer;opacity:0;transform:translateY(10px) rotate(var(--rot,-3deg));transition:opacity .7s var(--out),transform .7s var(--out);pointer-events:none}
+.note.on{opacity:1;transform:translateY(0) rotate(var(--rot,-3deg));pointer-events:auto}
+.note .card{position:relative;background:#f7f1e6;color:var(--ink);padding:12px 16px 13px;border-radius:2px;
+  box-shadow:0 1px 1px rgba(0,0,0,.12),3px 8px 16px -4px rgba(20,10,5,.45);white-space:nowrap}
+.note .card::before{content:"";position:absolute;inset:0;background-image:var(--fibers);opacity:.55;mix-blend-mode:multiply;pointer-events:none;border-radius:inherit}
+.note .card::after{content:"";position:absolute;left:50%;top:-9px;width:46px;height:18px;transform:translateX(-50%) rotate(2deg);background:rgba(242,234,220,.62);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.note .k{font-family:var(--disp);font-size:clamp(18px,1.7vw,26px);line-height:1;color:var(--burgundy)}
+.note .s{display:block;margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.note .ar{display:inline-block;margin-left:8px;font-family:var(--body);font-weight:500;color:var(--burgundy);animation:point 1.6s var(--ease) infinite}
+@keyframes point{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.note.up .ar{animation-name:pointup}
+@keyframes pointup{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* the scrolling title layer */
+.front{position:relative;z-index:5;pointer-events:none}
+.hero{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;color:var(--cream);padding:clamp(16px,2.4vw,34px)}
+.topline{display:flex;justify-content:space-between;gap:16px;opacity:0;animation:fade 1.2s var(--out) 1.4s forwards;text-shadow:0 1px 10px rgba(20,10,5,.4)}
+.topline span{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.name{font-family:var(--disp);font-weight:400;line-height:.86;letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap;color:var(--cream);
+  text-shadow:0 2px 2px rgba(30,15,8,.18),0 14px 50px rgba(30,15,8,.35);margin:0}
+.name .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.name .ch{display:inline-block;transform:translateY(105%);animation:rise 1.2s var(--out) forwards;animation-delay:calc(.35s + var(--c)*55ms)}
+@keyframes rise{to{transform:translateY(0)}}
+@keyframes fade{to{opacity:1}}
+.under{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;opacity:0;animation:fade 1.2s var(--out) 1.7s forwards}
+.under p{max-width:34ch;font-size:clamp(13px,1.05vw,16px);font-weight:500;line-height:1.45;text-shadow:0 1px 12px rgba(20,10,5,.5)}
+.cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.cue i{display:block;width:1px;height:48px;background:rgba(242,234,220,.35);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--cream);animation:drip 2s var(--ease) infinite}
+@keyframes drip{to{top:110%}}
+.spacer{height:110vh;height:110svh}
+
+/* =========================================================
+   THE FILES
+   ========================================================= */
+.files{position:fixed;inset:0;z-index:50;visibility:hidden;transform-origin:0 0;background:var(--espresso);overflow:hidden}
+.files.on{visibility:visible}
+.files::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.35;mix-blend-mode:soft-light;pointer-events:none}
+.pages{position:absolute;inset:0;perspective:2400px}
+
+.page{--bg:var(--cream);--fg:var(--ink);--x:0px;--nudge:0px;position:absolute;left:0;top:var(--t,10px);bottom:var(--bt,10px);width:var(--P);
+  background:var(--bg);color:var(--fg);border-radius:2px 8px 8px 2px;z-index:var(--z);
+  transform:translate3d(calc(var(--x) + var(--nudge)),0,0);transition:transform .95s var(--ease) var(--dl,0s);
+  box-shadow:14px 0 26px -10px rgba(12,6,3,.7),3px 0 3px -2px rgba(12,6,3,.35),inset -1px 0 0 rgba(0,0,0,.08)}
+.page::before,.page::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6}
+.page::before{background-image:var(--grain);mix-blend-mode:soft-light;opacity:.75}
+.page::after{background-image:var(--fibers);mix-blend-mode:multiply;opacity:.4}
+.page.dark::after{mix-blend-mode:screen;opacity:.18}
+.files.idx .page{cursor:pointer}
+.files.idx .page:hover{--nudge:14px}
+.files.opn .page:not(.cur){cursor:pointer}
+.files.opn .page:not(.cur):hover{--nudge:-8px}
+.files.opn .page.before:not(.cur):hover{--nudge:8px}
+
+.c-cream{--bg:var(--cream)}.c-manila{--bg:var(--manila)}.c-burgundy{--bg:var(--burgundy)}.c-oat{--bg:var(--oat)}
+.c-walnut{--bg:var(--walnut)}.c-pillow{--bg:var(--pillow)}.c-slate{--bg:var(--slate)}.c-espresso{--bg:#33231a}
+.dark{--fg:var(--cream)}
+
+/* tab */
+.tab{position:absolute;left:100%;top:var(--tabTop);width:var(--T);height:var(--tabH);background:var(--bg);color:var(--fg);border-radius:0 9px 9px 0;z-index:7;
+  display:flex;align-items:center;justify-content:center;box-shadow:6px 2px 10px -6px rgba(12,6,3,.6)}
+.tab::before,.tab::after{content:"";position:absolute;left:-1px;width:10px;height:10px;background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--bg) 10px)}
+.tab::before{top:-10px;background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--bg) 10px)}
+.tab::after{bottom:-10px;background:radial-gradient(circle at 100% 100%,transparent 9.5px,var(--bg) 10px)}
+.tab span{writing-mode:vertical-rl;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.tab span b{font-weight:500;opacity:.7}
+
+/* spine band on the right of every sheet */
+.band{position:absolute;top:0;right:0;bottom:0;width:var(--B);border-left:1px solid color-mix(in srgb,currentColor 22%,transparent);overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 0 16px;transition:opacity .5s var(--out)}
+.band .meta{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8;text-align:center;line-height:1.3}
+.vt{writing-mode:vertical-rl;font-family:var(--disp);font-size:calc(var(--B)*.56);line-height:.9;text-transform:uppercase;white-space:nowrap;letter-spacing:-.01em}
+.vt small{font-family:var(--alt);font-size:.42em;letter-spacing:0;margin-top:.3em;display:inline-block}
+.band .code{font-size:9.5px;font-weight:700;letter-spacing:.14em;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.75}
+.strip{position:absolute;inset:auto 10px 10px;height:26%;background-size:cover;filter:sepia(.15) saturate(.9);opacity:.92;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.band.has-strip .code{position:relative;z-index:1}
+.has-strip .vt small{display:none}
+.band .vt,.band .meta{transition:opacity .45s var(--out)}
+.files.opn .page:not(.cur) .band .vt,.files.opn .page:not(.cur) .band .meta{opacity:0}
+
+/* page content */
+.inner{position:absolute;top:0;left:0;bottom:0;right:var(--B);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  padding:clamp(26px,4vw,64px) clamp(46px,5vw,84px) 120px clamp(40px,5vw,84px);pointer-events:none;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 30%,transparent) transparent}
+.page.cur .inner{pointer-events:auto}
+.files.idx .inner{visibility:hidden}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(.35s + var(--d,0)*70ms)}
+.page.shown .rv{opacity:1;transform:none}
+
+.head{display:flex;justify-content:space-between;gap:20px;padding-bottom:12px;border-bottom:1.5px solid currentColor}
+.kicker{font-family:var(--alt);font-size:clamp(18px,1.6vw,24px);margin-top:clamp(26px,4vh,46px);opacity:.75}
+.big{font-family:var(--disp);font-weight:400;font-size:clamp(56px,8.6vw,150px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em;margin-top:6px}
+.lede{font-size:clamp(17px,1.45vw,21px);line-height:1.45;font-weight:500;max-width:46ch}
+.num{font-family:var(--alt);line-height:.9}
+
+/* 00 index */
+.cover-grid{display:grid;grid-template-columns:minmax(170px,3fr) 6fr 3.4fr;gap:clamp(22px,3vw,48px);margin-top:clamp(28px,5vh,56px);align-items:start}
+.facts{margin-top:24px;border-top:1.5px solid currentColor}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.facts dt{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:3px;opacity:.8}
 .facts dd{font-weight:600}
-.barcode{display:flex;gap:2px;height:46px}.barcode i{background:currentColor;width:var(--w)}
-.clock{font-family:var(--mono);font-size:13px;line-height:1.6}
-.hint{margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
-.hint i{width:40px;height:1.5px;background:currentColor;animation:nudge 1.6s var(--out) infinite}
-@keyframes nudge{50%{transform:translateX(10px)}}
-@media(max-width:1100px){.cover-grid .portrait{grid-column:1/span 5}.cover-grid .intro{grid-column:6/-1}.cover-grid .log{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+.toc li{border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.toc li:first-child{border-top:1.5px solid currentColor}
+.toc button{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;width:100%;text-align:left;padding:12px 0;transition:padding .35s var(--out)}
+.toc button:hover{padding-left:8px}
+.toc .n{font-family:var(--alt);font-size:15px;opacity:.7}
+.toc .t{font-weight:600;font-size:15px}
+.toc .a{opacity:0;transition:opacity .3s}
+.toc button:hover .a{opacity:1}
 
-/* work records */
-.records{margin-top:24px}
-.rec{border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.rec summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:20px;align-items:baseline;padding:18px 12px;cursor:pointer;position:relative;isolation:isolate;transition:color .3s}
-.rec summary::-webkit-details-marker{display:none}
-.rec summary::before{content:"";position:absolute;inset:0;background:var(--wine);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--out)}
-.rec summary:hover::before,.rec[open] summary::before{transform:scaleX(1)}
-.rec summary:hover,.rec[open] summary{color:var(--daisy)}
-.rec .code{font-family:var(--mono);font-size:11px}
-.rec .org{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.rec h3{font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(22px,2.2vw,32px);line-height:1.05;text-transform:uppercase}
-.rec .res{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(28px,3vw,44px);line-height:1;text-align:right;font-variant-numeric:tabular-nums}
-.rec .res small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;text-transform:uppercase}
-.rec .detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:20px;padding:18px 12px 24px}
-.rec .detail ul{display:grid;gap:6px;grid-column:2;max-width:70ch}
-.rec .detail li::before{content:"→ ";font-family:var(--mono)}
-@media(max-width:820px){.rec summary{grid-template-columns:1fr auto}.rec .code{display:none}.rec .org{grid-column:1/-1}.rec .detail{grid-template-columns:1fr}.rec .detail ul{grid-column:1}}
+/* photographs (prints) */
+.print{position:relative;background:#fbf7f0;padding:9px 9px 34px;transform:rotate(var(--r,0deg));
+  box-shadow:0 1px 1px rgba(0,0,0,.14),4px 10px 22px -8px rgba(15,8,4,.5)}
+.print .ph{position:relative;aspect-ratio:var(--ar,3/4);overflow:hidden;background:#d8c7ad}
+.print .ph::after{content:"";position:absolute;inset:0;background-image:var(--grain);mix-blend-mode:soft-light;opacity:.8}
+.print .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.print .ph span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(42,28,20,.55)}
+.print figcaption{position:absolute;left:12px;right:12px;bottom:9px;font-size:11.5px;font-style:italic;color:#5a463a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* AMA */
-.ama-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;margin-top:26px;align-items:end}
-.ama-top .lede{grid-column:1/span 7}
-.stats{grid-column:8/-1;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid currentColor}
-.stats div{padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.stats div:nth-child(odd){padding-right:12px;border-right:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.stats div:nth-child(even){padding-left:14px}
-.stats b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(36px,3.6vw,56px);line-height:1}
-.ama-blocks{display:grid;gap:40px;margin-top:44px}
-.ab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:center}
-.ab .ph{grid-column:1/span 7}.ab .tx{grid-column:9/-1}
-.ab:nth-child(even) .ph{grid-column:6/-1;order:2}.ab:nth-child(even) .tx{grid-column:1/span 4}
-.tx h3{font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1;margin-top:8px}
-.tx p{margin-top:10px}
-.todo{font-family:var(--mono);font-size:12px;border-left:2px solid currentColor;padding-left:10px;opacity:.85}
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
-@media(max-width:1000px){.ama-top .lede,.stats,.ab .ph,.ab .tx,.ab:nth-child(even) .ph,.ab:nth-child(even) .tx{grid-column:1/-1;order:0}}
+/* 01 results */
+.ledger{margin-top:clamp(26px,5vh,52px);border-top:1.5px solid currentColor}
+.row{display:grid;grid-template-columns:minmax(120px,1.1fr) 3fr minmax(130px,1.2fr);gap:clamp(16px,2.6vw,40px);padding:clamp(18px,2.6vh,28px) 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);align-items:start}
+.row .org{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:6px}
+.row h3{font-size:clamp(19px,1.7vw,25px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.row ul{margin-top:10px;display:grid;gap:4px;font-size:15px;opacity:.88}
+.row li::before{content:"— ";opacity:.5}
+.row .stat{text-align:right}
+.row .stat .num{font-size:clamp(40px,4.4vw,68px);color:var(--burgundy)}
+.row .stat small{display:block;margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 
+/* 02 cases */
+.cases{margin-top:clamp(26px,5vh,52px);display:grid;gap:0}
+.case{display:grid;grid-template-columns:minmax(130px,1.1fr) 3fr 2fr;gap:clamp(18px,3vw,44px);padding:clamp(24px,4vh,40px) 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.case:first-child{border-top:1.5px solid currentColor}
+.case .num{font-size:clamp(46px,5vw,80px);color:var(--manila)}
+.case .num+small{display:block;margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.case h3{font-size:clamp(20px,1.8vw,27px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.case .who{margin-top:6px;font-size:13px;font-style:italic;opacity:.8}
+.case dl{margin-top:16px;display:grid;gap:12px}
+.case dt{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.case dd{font-size:15px;opacity:.92}
+.case dd li::before{content:"— ";opacity:.5}
 
-/* case studies */
-.cases{display:grid;gap:40px;margin-top:26px}
-.case{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,.85fr);gap:28px;align-items:start;padding-top:22px;border-top:1.5px solid currentColor}
-.case .stat b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(52px,5vw,84px);line-height:.88;font-variant-numeric:tabular-nums}
-.case .stat span{display:block;margin-top:8px}
-.case h3{font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1}
-.case .meta{margin-top:8px;opacity:.8}
-.case dl{display:grid;gap:12px;margin-top:16px}
-.case dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.case dd{margin:2px 0 0}
-.case dd ul{display:grid;gap:4px}
-.case dd li::before{content:"→ ";font-family:var(--mono)}
-.case .ph{aspect-ratio:4/3}
-@media(max-width:1100px){.case{grid-template-columns:150px minmax(0,1fr)}.case .ph{grid-column:1/-1}}
-@media(max-width:820px){.case{grid-template-columns:1fr}}
+/* 03 design */
+.split{display:grid;grid-template-columns:5fr 4fr;gap:clamp(20px,4vw,60px);margin-top:clamp(22px,4vh,40px);align-items:end}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(26px,4vh,40px);border-top:1.5px solid currentColor;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.stats div{padding:16px 14px 16px 0}
+.stats div+div{padding-left:14px;border-left:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.stats .num{font-size:clamp(32px,3.4vw,54px)}
+.stats small{display:block;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;opacity:.78;line-height:1.35}
+.wall{margin-top:clamp(34px,6vh,64px);columns:4 200px;column-gap:clamp(18px,2.4vw,34px)}
+.wall .print{break-inside:avoid;margin-bottom:clamp(22px,3vw,38px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tape{display:inline-block;background:var(--burgundy);color:var(--cream);padding:6px 12px 5px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.25),0 2px 3px rgba(0,0,0,.2);transform:rotate(var(--r,0deg))}
+.dark .tape{background:var(--cream);color:var(--burgundy)}
 
-/* social media + graphic design */
-.dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border-top:1.5px solid currentColor}
-.dstats div{padding:14px 14px 14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.dstats div+div{padding-left:14px;border-left:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.dstats b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(34px,3.4vw,52px);line-height:1}
-.gal{columns:3 220px;column-gap:18px;margin-top:32px}
-.gal figure{break-inside:avoid;margin:0 0 22px;transition:transform .55s var(--out)}
-.gal figure:hover{transform:translateY(-6px) rotate(-1.2deg)}
-.gal figure:nth-child(even):hover{transform:translateY(-6px) rotate(1.2deg)}
-.gal figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
-.r45{aspect-ratio:4/5}.r916{aspect-ratio:9/16}.r169{aspect-ratio:16/9}
-.accounts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-@media(max-width:900px){.dstats{grid-template-columns:1fr 1fr}.dstats div:nth-child(3){padding-left:0;border-left:0}}
+/* 04 AMA */
+.ama-blocks{margin-top:clamp(36px,6vh,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.ama-blocks h4{margin-top:18px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.ama-blocks h3{margin-top:6px;font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.2}
+.ama-blocks p{margin-top:8px;font-size:15px;opacity:.9}
+.c-walnut .num{color:var(--cream)}
 
-/* experience log */
-.logs{margin-top:20px}
-.lg{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr) 110px;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px dashed color-mix(in srgb,currentColor 40%,transparent);transition:padding .5s var(--out)}
-.lg:hover{padding-left:12px}
-.lg time,.lg .k{font-family:var(--mono);font-size:11.5px;text-transform:uppercase}
-.lg .k{text-align:right}
-.lg b{font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;font-size:20px}
-@media(max-width:900px){.lg{grid-template-columns:1fr;gap:2px}.lg .k{text-align:left}}
+/* 05 experience */
+.tl{margin-top:clamp(26px,5vh,52px);border-top:1.5px solid currentColor}
+.tl li{display:grid;grid-template-columns:150px 1.2fr 2fr 70px;gap:20px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);align-items:baseline;transition:background .3s}
+.tl li:hover{background:color-mix(in srgb,var(--manila) 30%,transparent)}
+.tl .when{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.tl .org{font-family:var(--alt);font-size:clamp(19px,1.7vw,25px);line-height:1.05}
+.tl .role{font-size:15px;font-weight:500}
+.tl .kind{justify-self:end;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;border-radius:20px;opacity:.7}
 
-/* about */
-.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
-.about-grid h3{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1.5px solid currentColor;padding-bottom:8px;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips li{border:1.5px solid currentColor;padding:5px 12px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;transition:background .25s,color .25s}
-.chips li:hover{background:var(--rose);color:var(--cream);border-color:var(--rose)}
-@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+/* 06 about */
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3.4vw,50px);margin-top:clamp(36px,6vh,60px);border-top:1.5px solid currentColor;padding-top:22px}
+.about-grid h4{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:12px}
+.about-grid h3{font-family:var(--alt);font-size:clamp(22px,2vw,30px);line-height:1;font-weight:400}
+.about-grid p{margin-top:10px;font-size:15px}
+.rec li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);font-weight:500;font-size:15px}
 
-/* contact */
-.mail{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(26px,4.4vw,72px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere;margin-top:30px;user-select:all}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{height:48px;padding:0 22px;border:1.5px solid currentColor;background:none;color:inherit;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;text-decoration:none;transition:background .25s,color .25s}
-.btn.solid{background:var(--ink);color:var(--daisy);border-color:var(--ink)}
-.btn:hover{background:var(--rose);color:var(--cream);border-color:var(--rose)}
-.c-dark .btn.solid{background:var(--cream);color:var(--umber);border-color:var(--cream)}
-.c-dark .btn:hover{background:var(--blush);color:var(--umber);border-color:var(--blush)}
-.file:not(.c-dark) .todo{border-left-color:var(--rose)}
+/* 07 contact */
+.mail{display:inline-block;margin-top:clamp(30px,6vh,60px);font-family:var(--alt);font-size:clamp(22px,3.4vw,60px);line-height:1;text-decoration:none;border-bottom:3px solid currentColor;padding-bottom:6px;word-break:break-all;transition:color .3s}
+.mail:hover{color:var(--manila)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1.5px solid currentColor;border-radius:40px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover{background:var(--cream);color:var(--espresso)}
 
+/* the folder cover that opens */
+.cover{position:absolute;inset:0;z-index:40;background:var(--burgundy);transform-origin:0 50%;transition:transform 1s var(--ease);border-radius:2px 10px 10px 2px;
+  box-shadow:20px 0 50px rgba(10,5,2,.5);backface-visibility:hidden;display:flex;align-items:flex-end;padding:clamp(20px,3vw,44px)}
+.cover::before{content:"";position:absolute;inset:0;background-image:var(--grain);mix-blend-mode:soft-light;opacity:.8;border-radius:inherit}
+.cover::after{content:"";position:absolute;inset:0;background-image:var(--fibers);mix-blend-mode:screen;opacity:.12;border-radius:inherit}
+.cover .lab{position:relative;background:#f7f1e6;color:var(--ink);padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.files.opened .cover{transform:rotateY(-104deg)}
+.files.hide-cover .cover{visibility:hidden}
 
-/* type system: Bowlby One display, Sacramento script, Montserrat text */
-.spine .title,.big,.rec h3,.rec .res,.stats b,.tx h3,.case .stat b,.case h3,.dstats b,.lg b,.mail{font-family:var(--disp);font-weight:400;font-variation-settings:normal;letter-spacing:-.005em}
-.big{font-size:clamp(42px,6.2vw,100px);line-height:.92}
-.spine .title{font-size:clamp(20px,2.3vw,30px)}
-.rec h3{font-size:clamp(16px,1.45vw,21px);line-height:1.15}
-.rec .res{font-size:clamp(22px,2.2vw,32px)}
-.stats b{font-size:clamp(26px,2.5vw,38px)}
-.tx h3,.case h3{font-size:clamp(18px,1.7vw,24px);line-height:1.12}
-.case .stat b{font-size:clamp(38px,3.6vw,58px);line-height:.95}
-.dstats b{font-size:clamp(24px,2.3vw,36px)}
-.lg b{font-size:15px;letter-spacing:.01em}
-.mail{font-size:clamp(18px,2.6vw,40px);line-height:1.1}
-.lede{font-family:var(--body);font-weight:500}
-.facts dd{font-weight:600}
-.btn,.tab span,.tagc .lbl,.toast,.chips li{font-family:var(--body);font-weight:700;letter-spacing:.1em}
-.script{font-family:var(--script);font-weight:400;font-size:clamp(38px,3.8vw,60px);line-height:.9;color:var(--rose);-webkit-text-stroke:1.1px currentColor;text-transform:none;letter-spacing:0;margin:20px 0 -4px}
-.c-blush .script{color:var(--wine)}.c-olive .script{color:var(--wine)}.c-dark .script{color:var(--blush)}.c-rose .script{color:var(--cream)}
-@media(max-width:820px){.spine .title{font-size:21px}.script{font-size:40px;margin-top:6px}}
+/* controls */
+.bar{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:40px;
+  background:rgba(42,28,20,.92);color:var(--cream);box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:transform .7s var(--out);white-space:nowrap}
+.files.ready .bar{transform:translate(-50%,0)}
+.bar button{padding:10px 14px;border-radius:30px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .25s}
+.bar button:hover{background:rgba(242,234,220,.12)}
+.bar button[disabled]{opacity:.3;pointer-events:none}
+.bar .pos{font-family:var(--alt);font-size:15px;padding:0 10px;min-width:74px;text-align:center}
+.bar .msg{padding:0 14px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.files.idx .opn-only,.files.opn .idx-only{display:none}
+.show-s{display:none}
 
-
-
-
-/* ================= Intro draft: office photo → bird's-eye desk ================= */
-html:not(.intro-lock) .intro{display:none}
-.intro-lock .file{animation:none!important}
-html.intro-lock,html.intro-lock body{overflow:hidden!important}
-.intro{position:fixed;inset:0;z-index:90;background:#1c120a;color:var(--cream);overflow:hidden;transition:opacity .7s var(--out),visibility 0s .7s}
-.intro.gone{opacity:0;visibility:hidden;pointer-events:none}
-.scene{position:absolute;inset:0;transition:opacity .8s var(--out),visibility 0s .8s}
-.photo{overflow:hidden}
-.cam{position:absolute;inset:0;transform-origin:var(--ox,72%) var(--oy,61%);animation:drift 20s ease-in-out infinite alternate;transition:transform 1.5s cubic-bezier(.7,0,.25,1)}
-@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.08)}}
-.cam picture{display:contents}.cam img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%) var(--posy,50%);display:block}
-.cam::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 45%,transparent 55%,rgba(20,12,6,.55));pointer-events:none}
-.pin{position:absolute;left:var(--px,72%);top:var(--py,61%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;z-index:2;transition:opacity .4s}
-.pin .ring{position:absolute;left:-14px;top:-14px;width:72px;height:72px;border-radius:50%;border:2px solid #fff7e0;opacity:0;animation:ring 2.4s ease-out infinite}
-.pin .ring.r2{animation-delay:1.2s}
-@keyframes ring{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
-.pin .dot{position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 3px #fff7e0,0 4px 10px rgba(0,0,0,.5)}
-.pin .pin-label{position:absolute;left:40px;top:-22px;padding:6px 12px;background:#fff7e0;color:var(--umber);border-radius:999px;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);transition:transform .3s var(--out)}
-.pin:hover .pin-label,.pin:focus-visible .pin-label{transform:translateY(-4px)}
-.pin:focus-visible{outline:none}.pin:focus-visible .dot{box-shadow:0 0 0 3px #fff7e0,0 0 0 6px var(--blush)}
-.intro.s-zoom .cam{animation:none;transform:scale(var(--z,4))}
-.intro.s-zoom .pin,.intro.s-zoom .hud{opacity:0;pointer-events:none}
-.intro.s-zoom .photo{opacity:0;visibility:hidden;transition-delay:.8s,1.6s}
-.hud{position:absolute;left:max(24px,env(safe-area-inset-left,0px));bottom:max(26px,env(safe-area-inset-bottom,0px));z-index:3;padding:22px 26px 24px;max-width:min(420px,calc(100% - 48px));
-  background:rgba(251,247,240,.92);backdrop-filter:blur(6px);color:var(--umber);border-radius:4px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);animation:hudIn 1s var(--out) .4s both;transition:opacity .5s}
-@keyframes hudIn{from{opacity:0;transform:translateY(20px)}}
-.hud .script{color:var(--rose);margin:0 0 -.1em;font-size:clamp(34px,3.2vw,48px)}
-.intro-name{font-family:var(--disp);font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:.92;text-transform:uppercase;margin:0}
-.hud-sub{margin:10px 0 0;font-size:14px;font-weight:500}
-.hud-btn{margin-top:14px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--umber);color:var(--cream);font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s}
-.hud-btn:hover{background:var(--wine)}
-
-/* bird's-eye desktop */
-.desk{opacity:0;visibility:hidden;perspective:1400px;background:#1c120a}
-.intro.s-desk .desk{opacity:1;visibility:visible;transition-delay:.4s,0s}
-.desktop{position:absolute;inset:0;background:
-    repeating-linear-gradient(92deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),
-    repeating-linear-gradient(88deg,rgba(40,15,5,.08) 0 1px,transparent 1px 23px),
-    radial-gradient(120% 90% at 55% 40%,#9a5a32 0%,#7c4425 50%,#4c2715 100%);
-  box-shadow:inset 0 0 0 clamp(14px,1.8vw,26px) #1d1916,inset 0 0 0 calc(clamp(14px,1.8vw,26px) + 2px) #3a3430,inset 0 0 90px rgba(0,0,0,.5);
-  transform:rotateX(42deg) scale(1.25) translateY(8%);transform-origin:50% 70%;transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .4s;overflow:hidden}
-.desktop::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='11'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23w)'/></svg>");background-size:900px 450px}
-.intro.s-desk .desktop{transform:none}
-.backsplash{position:absolute;left:0;right:0;top:0;height:6vh;background:repeating-linear-gradient(90deg,#3a2112 0 3px,#2a170c 3px 26px);box-shadow:0 8px 16px rgba(0,0,0,.45)}
-.prop{position:absolute;display:block;filter:drop-shadow(0 14px 14px rgba(15,6,2,.5))}
-.lamp{right:7%;top:12vh;width:clamp(150px,17vw,250px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffc49a 0 6%,#ff8a4a 18%,#f2541a 52%,#c23a0c 80%,#9b2c08);box-shadow:inset -10px -14px 30px rgba(120,25,0,.45),0 0 70px 20px rgba(255,140,60,.28)}
-.lamp i{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;margin:-9% 0 0 -9%;border-radius:50%;background:radial-gradient(circle,#f5f5f5 0 30%,#9ea2a6 32% 60%,#d7dade 62%);box-shadow:0 0 0 2px rgba(0,0,0,.2)}
-.phone2{left:30%;top:9vh;width:clamp(110px,11vw,160px);aspect-ratio:1.15;border-radius:28% 28% 22% 22%;background:linear-gradient(160deg,#fbfaf6,#e3e0d8)}
-.phone2 .hs{position:absolute;left:-8%;right:-8%;top:-6%;height:38%;border-radius:40px;background:linear-gradient(#ffffff,#e8e5dd);box-shadow:0 6px 8px rgba(0,0,0,.25)}
-.phone2 .dial{position:absolute;left:50%;top:58%;width:44%;aspect-ratio:1;margin:-22% 0 0 -22%;border-radius:50%;background:radial-gradient(circle,#ffffff 0 30%,#cfcac0 31% 34%,#f3f1ec 35%);box-shadow:inset 0 0 0 2px #d8d3c9}
-.glasses{left:14%;top:30vh;width:clamp(100px,10vw,140px);height:clamp(40px,4vw,56px);transform:rotate(-12deg)}
-.glasses i{position:absolute;top:0;width:44%;height:100%;border-radius:50%;border:3px solid #1f1a17}
-.glasses i:first-child{left:0}.glasses i:last-child{right:0}
-.glasses::before{content:"";position:absolute;left:42%;right:42%;top:40%;border-top:3px solid #1f1a17}
-.coins{left:20%;top:13vh;width:clamp(80px,8vw,120px);height:clamp(60px,6vw,90px)}
-.coins i{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f4f4f2,#b9bcbf 60%,#8d9094)}
-.coins i:nth-child(3n){background:radial-gradient(circle at 40% 35%,#f3c8a1,#c0743f 60%,#8f4f25)}
-.pen{right:30%;bottom:12vh;width:clamp(110px,10vw,150px);height:9px;border-radius:5px;background:linear-gradient(90deg,#1f5fbf 0 14%,#f7f7f5 14% 92%,#cfd2d6 92%);transform:rotate(-28deg)}
-.pencil2{right:24%;bottom:17vh;width:clamp(120px,11vw,170px);height:8px;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,#3a2c22 0 4%,#e6c590 4% 12%,#f2c230 12% 90%,#d98b8b 90%);transform:rotate(-14deg)}
-.plant{left:-3%;bottom:-6vh;width:clamp(200px,20vw,300px);aspect-ratio:1}
-.plant i{position:absolute;left:50%;top:50%;width:16%;height:62%;margin:-62% 0 0 -8%;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;transform-origin:50% 100%;background:linear-gradient(90deg,#2e4a2a,#6c8a4e 40%,#c9cf8a 48%,#5d7a44 56%,#2e4a2a)}
-.plant i:nth-child(1){transform:rotate(-70deg)}.plant i:nth-child(2){transform:rotate(-35deg)}.plant i:nth-child(3){transform:rotate(0deg)}.plant i:nth-child(4){transform:rotate(30deg)}.plant i:nth-child(5){transform:rotate(62deg)}.plant i:nth-child(6){transform:rotate(-100deg) scale(.8)}
-.note{left:10%;bottom:11vh;width:clamp(90px,9vw,130px);height:clamp(64px,6vw,90px);background:#f8f6f0;transform:rotate(7deg);box-shadow:10px 8px 0 -2px #ece8de}
-.desk-title{position:absolute;left:0;right:0;top:9vh;text-align:center;margin:0;z-index:2}
-.desk-title .script{color:var(--ivory);-webkit-text-stroke:1px var(--ivory);text-shadow:0 2px 12px rgba(0,0,0,.5);font-size:clamp(34px,3.4vw,54px);opacity:0;transition:opacity .6s 1.8s}
-.intro.s-desk .desk-title .script{opacity:.95}
-.dfs{position:absolute;inset:0}
-.df{position:absolute;left:50%;top:54%;width:clamp(150px,17vw,240px);aspect-ratio:1.38;margin:calc(clamp(150px,17vw,240px) / -2.76) 0 0 calc(clamp(150px,17vw,240px) / -2);border:0;padding:0;background:none;cursor:pointer;
-  transform:translate(0,0) rotate(var(--pr));transition:transform 1s cubic-bezier(.2,1.1,.3,1),filter .3s;transition-delay:calc(1.4s + var(--n)*90ms);filter:drop-shadow(0 14px 14px rgba(15,6,2,.5))}
-.intro.s-spread .df{transform:translate(calc(var(--px)*1vw),calc(var(--py)*1vh)) rotate(var(--r))}
-.df .cover{position:absolute;left:0;right:0;bottom:0;top:16%;border-radius:3px 6px 6px 6px;background:linear-gradient(160deg,#e3c9a1,#cfae80 45%,#b8925f);box-shadow:inset 0 0 0 1px rgba(80,50,20,.18),inset 0 -12px 20px rgba(90,55,20,.12)}
-.df .cover::before{content:"";position:absolute;left:8%;top:14%;width:5%;height:34%;border-radius:2px;background:linear-gradient(90deg,#9c7b4f,#e7d3b0 50%,#9c7b4f);opacity:.7}
-.df .cover .no{position:absolute;right:10px;bottom:8px;font-style:normal;font-family:var(--body);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.55;color:var(--umber)}
-
-.df .tabf{position:absolute;left:6%;top:3%;height:20%;width:74%;border-radius:6px 6px 0 0;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);display:flex;align-items:center;padding:0 8px}
-.df .tabf b{display:block;padding:2px 8px;background:#FBF7EE;border:1px solid rgba(0,0,0,.14);font-family:var(--body);font-weight:700;font-size:clamp(8px,.8vw,11px);letter-spacing:.12em;text-transform:uppercase;color:var(--umber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.df .sheets{position:absolute;left:5%;right:-3%;top:20%;bottom:6%;background:#FBF9F4;border-radius:2px;transform:rotate(1.6deg);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-.intro.s-ready .df:hover,.intro.s-ready .df:focus-visible{filter:drop-shadow(0 22px 22px rgba(25,35,30,.4)) brightness(1.04);transition-delay:0s!important;outline:none}
-.intro.s-ready .df:hover,.intro.s-ready .df:focus-visible{transform:translate(calc(var(--px)*1vw),calc(var(--py)*1vh - 10px)) rotate(0deg) scale(1.05)}
-.df:focus-visible .tabf b{outline:2px solid var(--wine);outline-offset:2px}
-.intro.s-pick .df:not(.picked){opacity:.4;transition:opacity .4s}
-.intro.s-pick .df.picked{transform:translate(0,0) rotate(0) scale(2.4)!important;transition:transform .8s cubic-bezier(.6,0,.3,1)!important;z-index:5}
-.skip{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px));z-index:6;background:rgba(20,12,6,.4);border:0;border-radius:999px;color:var(--cream);font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:9px 14px}
-@media(max-width:820px){.hud{left:16px;right:16px;bottom:16px;max-width:none;padding:16px 18px 18px}
-  .df{width:38vw;margin:-13.8vw 0 0 -19vw}
-  .intro.s-spread .df{transform:translate(calc(var(--mx)*1vw),calc(var(--my)*1vh)) rotate(var(--r))}
-  .intro.s-ready .df:hover{transform:translate(calc(var(--mx)*1vw),calc(var(--my)*1vh - 8px)) rotate(0)}
-  .tray{left:-8%;top:8vh}.phone{right:-4%}.cup,.cards{display:none}.desk-title{top:4vh}}
-@media (prefers-reduced-motion:reduce){.cam,.pin .ring{animation:none}}
-
-
-/* bird's-eye: the overhead desk photo replaces the drawn desk */
-.desktop{background:#2a170c url(images/desk-top-1122.jpg) 50% 55%/cover no-repeat;box-shadow:none}
-.desktop::after{background-image:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(15,8,3,.55));background-size:auto;opacity:1;mix-blend-mode:normal}
-.backsplash,.desktop .prop{display:none}
-.df{width:clamp(140px,14.5vw,215px);margin:calc(clamp(140px,14.5vw,215px) / -2.76) 0 0 calc(clamp(140px,14.5vw,215px) / -2)}
-.desk-title{top:5vh}
-@media(max-width:820px){.desktop{background-image:url(images/desk-top-720.jpg);background-position:50% 50%}.df{width:36vw;margin:-13vw 0 0 -18vw}}
-
-
-/* ---------- Floating navigation ---------- */
-.hm-nav{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(55,35,24,.92);backdrop-filter:blur(8px);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:opacity .4s,transform .5s var(--out)}
-html.intro-lock .hm-nav{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
-.nb{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--cream);font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-.nb svg{width:17px;height:17px}
-.nb:hover,.nb[aria-expanded="true"]{background:var(--cream);color:var(--umber)}
-.nb:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
-.nb-wrap{position:relative}
-.nb-menu{position:absolute;right:0;bottom:calc(100% + 10px);min-width:220px;margin:0;padding:6px;list-style:none;border-radius:12px;background:#FBF7EE;box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
-.nb-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--umber);font-family:var(--body);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
-.nb-menu button:hover,.nb-menu button:focus-visible{background:#EFE6D6;outline:none}
-.nb-menu button.cur{background:#EFE6D6}
-.nb-menu i{width:14px;height:14px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-@media(max-width:820px){.nb span{display:none}.nb{padding:0 13px}.drawer{padding-bottom:84px}}
-
-
-/* a neat stack of folders sits on the clear desk, then they spread out */
-.df{opacity:1;transform:translate(calc(var(--n) * 1.6px - 6px),calc(2vh + var(--n) * 6px)) rotate(calc(var(--pr) * .45));transition:transform 1.05s cubic-bezier(.2,1,.3,1),filter .3s;transition-delay:0s;
-  filter:drop-shadow(0 2px 1px rgba(15,6,2,.35)) drop-shadow(0 10px 12px rgba(15,6,2,.28))}
-.df .tabf{width:44%;left:calc(4% + var(--n) * 6.5%)}
-.df[data-open="contact"] .tabf,.df[data-open="about"] .tabf{left:calc(var(--n) * 6.5% - 6%)}
-.intro.s-spread .df{transition-delay:calc(1.7s + var(--n) * 95ms),0s;filter:drop-shadow(0 14px 14px rgba(15,6,2,.5))}
-.intro.s-pick .df:not(.picked){opacity:.4;transition-delay:0s}
-.desk-title .script{transition-delay:2.7s}
-@media(max-width:820px){.df{transform:translate(calc(var(--n) * 1.2px - 4px),calc(4vh + var(--n) * 5px)) rotate(calc(var(--pr) * .45))}}
-
-/* phones: folders stack vertically */
-@media(max-width:820px){
-  body{overflow:auto}
-  html,body{height:auto}
-  .drawer{flex-direction:column;height:auto;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
-  .file{flex:none;margin-left:0;margin-top:-10px;border-radius:14px 14px 6px 6px;flex-direction:column;box-shadow:0 -10px 20px -12px rgba(20,10,4,.6);animation-name:dealup}
-  .file:first-child{margin-top:0}
-  @keyframes dealup{from{transform:translateY(30vh)}}
-  .file.open{flex:none}
-  .file:not(.open):hover{transform:none}
-  .spine{flex:none;flex-direction:row;padding:18px 16px 22px;justify-content:space-between;align-items:baseline}
-  .spine .title,.spine .no{writing-mode:horizontal-tb;transform:none}
-  .spine .title{font-size:30px}
-  .tab{display:none}
-  .body{display:none;padding:0 16px 40px}
-  .file.open .body{display:block}
-  .file.open .spine .title{opacity:1}
-  .cover-grid>*{grid-column:1/-1!important}
-  .strip{grid-template-columns:1fr 1fr}
+/* ---------- narrower screens ---------- */
+@media (max-width:1100px){
+  .cover-grid{grid-template-columns:1fr 1.4fr}
+  .cover-grid .toc-wrap{grid-column:1/-1}
+  .case{grid-template-columns:1fr 2.4fr}
+  .case .print{grid-column:2;max-width:340px}
+  .ama-blocks{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr 1fr}
+  .tl li{grid-template-columns:120px 1fr 1.4fr}
+  .tl .kind{display:none}
+}
+@media (max-width:760px){
+  body{font-size:15px}
+  .files.opn .page.cur .band{opacity:0;pointer-events:none}
+  .files.opn .inner{right:0}
+  .inner{padding:24px 22px 110px 22px}
+  .big{font-size:clamp(46px,15vw,80px)}
+  .cover-grid,.split,.ama-blocks,.about-grid{grid-template-columns:1fr}
+  .cover-grid .portrait{max-width:220px}
+  .row{grid-template-columns:1fr auto;gap:8px 16px}
+  .row .org{grid-column:1/-1;padding:0}
+  .row .stat .num{font-size:38px}
+  .case{grid-template-columns:1fr}
+  .case .print{grid-column:auto}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+  .wall{columns:2 120px}
+  .tl li{grid-template-columns:1fr;gap:4px}
+  .head{flex-direction:column;gap:4px}
+  .under{flex-direction:column;align-items:flex-start}
+  .cue{align-self:center}
+  .bar button{padding:10px 10px}
+  .bar .pos{min-width:56px;padding:0 4px}
+  .bar .hide-s{display:none}
+  .bar .show-s{display:inline}
+  .topline span{font-size:9px;letter-spacing:.12em}
+  .mail{font-size:clamp(20px,6.4vw,34px)}
+  .tab span{font-size:8px;letter-spacing:.1em}
+  .tab span b{display:none}
+  .vt small{display:none}
+  .band .meta{display:none}
 }
 
-/* cursor */
-/* cursor: a file label tag that trails the pointer */
-.tagc{position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none;opacity:0;transition:opacity .3s}
-.tagc.live{opacity:1}
-.tagc .pin{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 2px var(--cream);transition:transform .3s var(--out)}
-.tagc .lbl{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;background:var(--wine);color:var(--cream);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:2px 7px 7px 2px;box-shadow:0 6px 14px -6px rgba(20,10,4,.55);transform-origin:left center;transform:rotate(var(--tilt,0deg)) scale(var(--s,1));transition:transform .4s var(--out),background .25s,color .25s}
-.tagc .lbl::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
-.tagc.act .lbl{--s:1.12}
-.tagc.act .pin{transform:scale(1.6)}
-.tagc.dark .lbl{background:var(--cream);color:var(--wine)}
-.tagc.dark .pin{background:var(--cream);box-shadow:0 0 0 2px var(--wine)}
-@media(pointer:fine){.tagc{display:block}body,a,button,summary{cursor:none}}
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140px);background:var(--daisy);color:var(--ink);padding:10px 18px;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;transition:transform .4s var(--out);z-index:80;border:1.5px solid var(--ink)}
-.toast.on{transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
 </style>
 </head>
 <body>
-<div class="tagc" id="tagc" aria-hidden="true"><i class="pin"></i><span class="lbl" id="tagL">File_00</span></div>
 
-<div class="intro s-photo" id="intro" role="dialog" aria-modal="true" aria-labelledby="introName">
-  <div class="scene photo" id="photo"><div class="cam" id="cam">
-    <picture><source media="(max-aspect-ratio: 9/10)" srcset="images/desk-tall-800.jpg 800w, images/desk-tall-1333.jpg 1333w" sizes="100vw"><img id="officeImg" src="images/desk-wide-1333.jpg" srcset="images/desk-wide-800.jpg 800w, images/desk-wide-1333.jpg 1333w" sizes="100vw" alt="A walnut office desk with an orange mushroom lamp, a white rotary phone and a stack of kraft file folders."></picture>
-  </div>
-  <button class="pin" id="deskFiles" type="button" data-cursor="Open" aria-label="Open Hailey's files on the desk"><span class="ring"></span><span class="ring r2"></span><span class="dot"></span><span class="pin-label">Open Hailey’s files</span></button></div>
-  <div class="hud"><p class="script" aria-hidden="true">take a look at</p><h1 class="intro-name" id="introName">Hailey Miser</h1>
-    <p class="hud-sub">Click the stack of files on the desk to open them.</p>
-    <button class="hud-btn" id="openFiles" type="button" data-cursor="Open">Open the files <span aria-hidden="true">→</span></button></div>
-  <div class="scene desk" id="desk" aria-hidden="true">
-    <div class="desktop">
-      <span class="backsplash"></span><span class="prop lamp"><i></i></span><span class="prop phone2"><i class="hs"></i><i class="dial"></i></span><span class="prop glasses"><i></i><i></i></span><span class="prop coins"><i style="left:0%;top:10%"></i><i style="left:22%;top:0%"></i><i style="left:40%;top:18%"></i><i style="left:14%;top:38%"></i><i style="left:36%;top:46%"></i><i style="left:58%;top:30%"></i><i style="left:70%;top:6%"></i><i style="left:52%;top:62%"></i><i style="left:28%;top:70%"></i><i style="left:80%;top:46%"></i></span><span class="prop pen"></span><span class="prop pencil2"></span><span class="prop plant"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="prop note"></span>
-      <p class="desk-title"><span class="script">pick a folder</span></p>
-      <div class="dfs"><button class="df" type="button" data-open="cover" data-cursor="Open" style="--c:var(--ivory);--px:-33;--py:-15;--r:-4deg;--mx:-22;--my:-32;--n:0;--pr:-4deg" aria-label="Open the Hailey Miser folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>Hailey Miser</b></span><span class="cover"><i class="no">File_00</i></span></button><button class="df" type="button" data-open="work" data-cursor="Open" style="--c:var(--petal);--px:-11;--py:-17;--r:3deg;--mx:22;--my:-30;--n:1;--pr:3deg" aria-label="Open the Results folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>Results</b></span><span class="cover"><i class="no">File_01</i></span></button><button class="df" type="button" data-open="cases" data-cursor="Open" style="--c:var(--cocoa);--px:11;--py:-14;--r:-2deg;--mx:-22;--my:-10;--n:2;--pr:1deg" aria-label="Open the Case studies folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>Case studies</b></span><span class="cover"><i class="no">File_02</i></span></button><button class="df" type="button" data-open="design" data-cursor="Open" style="--c:var(--rose);--px:33;--py:-16;--r:4deg;--mx:22;--my:-9;--n:3;--pr:-1deg" aria-label="Open the Social & design folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>Social & design</b></span><span class="cover"><i class="no">File_03</i></span></button><button class="df" type="button" data-open="ama" data-cursor="Open" style="--c:var(--blush);--px:-32;--py:17;--r:3deg;--mx:-22;--my:11;--n:4;--pr:-3deg" aria-label="Open the AMA at FSU folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>AMA at FSU</b></span><span class="cover"><i class="no">File_04</i></span></button><button class="df" type="button" data-open="experience" data-cursor="Open" style="--c:var(--wine);--px:-10;--py:15;--r:-3deg;--mx:22;--my:12;--n:5;--pr:4deg" aria-label="Open the Experience folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>Experience</b></span><span class="cover"><i class="no">File_05</i></span></button><button class="df" type="button" data-open="about" data-cursor="Open" style="--c:var(--olive);--px:12;--py:18;--r:2deg;--mx:-22;--my:32;--n:6;--pr:2deg" aria-label="Open the About folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>About</b></span><span class="cover"><i class="no">File_06</i></span></button><button class="df" type="button" data-open="contact" data-cursor="Open" style="--c:var(--moss);--px:34;--py:16;--r:-4deg;--mx:22;--my:33;--n:7;--pr:0deg" aria-label="Open the Contact folder"><span class="sheets" aria-hidden="true"></span><span class="tabf"><b>Contact</b></span><span class="cover"><i class="no">File_07</i></span></button></div>
+<!-- ====================== THE DESK ====================== -->
+<div class="desk" id="desk" aria-hidden="false">
+  <div class="stage" id="stage">
+    <div class="breathe">
+      <img class="photo" id="photo" alt="Hailey's desk from above: a keyboard, a cup of tea, a lit candle, notebooks and a stack of burgundy file folders." src="images/desk-landscape.jpg">
+      <div class="glow" id="glow"></div>
+      <div class="glow b" id="glow2"></div>
+      <button class="lift" id="lift" type="button" aria-label="Open Hailey's files"><img id="liftImg" alt="" src="images/desk-landscape.jpg"></button>
+      <div class="lift-shadow" id="liftShadow"></div>
+      <div class="note" id="note"><div class="card"><span class="k">Open my files</span><span class="ar" id="noteAr">→</span><span class="s">Click the folders</span></div></div>
     </div>
   </div>
-  <button class="skip" id="skipIntro" type="button" data-cursor="Skip">Skip intro →</button>
+  <div class="shade" id="shade"></div>
 </div>
-<main class="drawer" id="drawer">
-  <!-- 00 Cover -->
-  <section class="file c-ivory open" id="cover" style="--i:0">
-    <button class="spine" type="button" aria-expanded="true" aria-controls="b0"><span class="no">File_00</span><span class="title">Hailey Miser</span><span class="tab"><span>Index</span></span></button>
-    <div class="body" id="b0">
-      <div class="head" style="--k:0"><p class="mono">Hailey Miser · Case files 01–07</p><p class="mono">Marketing &amp; Management Information Systems · Florida State · Class of 2027</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">a little bit about</p>
-      <h1 class="big" style="--k:1;margin-top:0">Hailey<br>Miser</h1>
-      <div class="cover-grid" style="--k:2">
-        <figure class="portrait"><div class="ph r34"><span>Portrait<small>3:4 photo</small></span></div></figure>
-        <div class="intro">
-          <p class="lede">I turn market research and data into brand strategy that teams act on. Internships in pharma, medtech and tech; President of FSU’s American Marketing Association chapter.</p>
-          <dl class="facts">
-            <div><dt>Majors</dt><dd>B.S. Marketing and Management Information Systems</dd></div>
-            <div><dt>Minors</dt><dd>Communications, International Affairs and Biology</dd></div>
-            <div><dt>University</dt><dd>Florida State University · College of Business</dd></div>
-            <div><dt>Graduating</dt><dd>Spring 2027 · 3.8 GPA</dd></div>
-          </dl>
-          <p class="hint"><i></i>Open a file by its tab</p>
+
+<main class="front" id="front">
+  <section class="hero">
+    <div class="topline"><span>Portfolio · Case files 00–07</span><span>Florida State · Class of 2027</span></div>
+    <h1 class="name" id="name" aria-label="Hailey Miser"></h1>
+    <div class="under">
+      <p>Market research, brand strategy and data analysis. Marketing and Management Information Systems at Florida State University.</p>
+      <div class="cue"><i></i>Scroll</div>
+    </div>
+  </section>
+  <div class="spacer"></div>
+</main>
+
+<!-- ====================== THE FILES ====================== -->
+<div class="files" id="files" role="dialog" aria-modal="true" aria-label="Hailey Miser's files">
+  <div class="pages" id="pages">
+
+    <div class="cover" aria-hidden="true"><span class="lab">Hailey Miser · Files 00–07</span></div>
+
+    <!-- 00 INDEX -->
+    <article class="page c-cream" id="index" data-title="Index">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Hailey Miser · Case files 01–07</span><span class="lbl">Marketing &amp; MIS · Florida State · 2027</span></div>
+        <p class="kicker rv">a little bit about</p>
+        <h2 class="big rv">Hailey<br>Miser</h2>
+        <div class="cover-grid">
+          <figure class="print portrait rv" style="--r:-1.5deg;--ar:3/4"><div class="ph" data-src="images/portrait.jpg"><span>Portrait</span></div><figcaption>Hailey, Tallahassee</figcaption></figure>
+          <div>
+            <p class="lede rv">I turn market research and data into brand strategy that teams act on. Internships in pharma, medtech and tech; President of FSU’s American Marketing Association chapter.</p>
+            <dl class="facts rv">
+              <div><dt>Majors</dt><dd>B.S. Marketing and Management Information Systems</dd></div>
+              <div><dt>Minors</dt><dd>Communications, International Affairs and Biology</dd></div>
+              <div><dt>University</dt><dd>Florida State University · College of Business</dd></div>
+              <div><dt>Graduating</dt><dd>Spring 2027 · 3.8 GPA</dd></div>
+            </dl>
+          </div>
+          <div class="toc-wrap rv">
+            <p class="lbl" style="margin-bottom:10px;opacity:.75">In this folder</p>
+            <ol class="toc">
+              <li><button data-go="results"><span class="n">01</span><span class="t">Results</span><span class="a">→</span></button></li>
+              <li><button data-go="cases"><span class="n">02</span><span class="t">Case studies</span><span class="a">→</span></button></li>
+              <li><button data-go="design"><span class="n">03</span><span class="t">Social &amp; design</span><span class="a">→</span></button></li>
+              <li><button data-go="ama"><span class="n">04</span><span class="t">AMA at FSU</span><span class="a">→</span></button></li>
+              <li><button data-go="experience"><span class="n">05</span><span class="t">Experience</span><span class="a">→</span></button></li>
+              <li><button data-go="about"><span class="n">06</span><span class="t">About</span><span class="a">→</span></button></li>
+              <li><button data-go="contact"><span class="n">07</span><span class="t">Contact</span><span class="a">→</span></button></li>
+            </ol>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="band"><div class="meta"><span>Portfolio</span><span>2024–2027</span></div><div class="vt">Hailey Miser<small>00–07</small></div><span class="code">File_00 //</span></div>
+      <div class="tab"><span>File_00 <b>// Index</b></span></div>
+    </article>
 
-  <!-- 01 Results -->
-  <section class="file c-petal" id="work" style="--i:1">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b1"><span class="no">File_01</span><span class="title">Results</span><span class="tab"><span>Results</span></span></button>
-    <div class="body" id="b1">
-      <div class="head" style="--k:0"><p class="mono">Results · internships and roles</p><p class="mono">6 records</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">the proof</p>
-      <h2 class="big" style="--k:1;margin-top:0">Results</h2>
-      <div class="records" style="--k:2">
-        <details class="rec"><summary><span class="org">Seminole Solutions</span><h3>Brand activation and a college re-brand</h3><span class="res">+40%<small>sales lift</small></span></summary><div class="detail"><ul><li>Planned and ran on-campus promotions that reached 6,000+ students.</li><li>Led the re-brand of the Herbert Wertheim College of Business.</li><li>Grew from Account Coordinator to Senior Account Manager and Co-President.</li></ul></div></details>
-        <details class="rec"><summary><span class="org">Becton Dickinson</span><h3>Evidence-based claims for a medtech launch</h3><span class="res">2026<small>launch</small></span></summary><div class="detail"><ul><li>Developed evidence-based product claims that supported launch readiness across functions.</li><li>Shaped messaging and visual design to fit research, brand standards and regulatory needs.</li></ul></div></details>
-        <details class="rec"><summary><span class="org">Connyct / Campus AI</span><h3>From SQL queries to launch strategy</h3><span class="res">60K+<small>downloads</small></span></summary><div class="detail"><ul><li>Extracted data with SQL and built Tableau views.</li><li>Turned the analysis into four strategies that shipped.</li></ul></div></details>
-        <details class="rec"><summary><span class="org">Mallinckrodt Pharmaceuticals</span><h3>Patient marketing for specialty pharmacy</h3><span class="res">2025<small>immunology</small></span></summary><div class="detail"><ul><li>Ran market research and competitive analysis for patient-focused planning.</li><li>Wrote a business strategy and creative brief for specialty pharmacy field materials.</li></ul></div></details>
-        <details class="rec"><summary><span class="org">The Student Foundation</span><h3>A year of brand, content and web</h3><span class="res">250K<small>impressions</small></span></summary><div class="detail"><ul><li>Planned the year’s digital, short-form and web content.</li><li>Tested the site with data to improve engagement and conversion.</li></ul></div></details>
-        <details class="rec"><summary><span class="org">Emerging Tech</span><h3>Consumer research for go-to-market plans</h3><span class="res">2025<small>strategy</small></span></summary><div class="detail"><ul><li>Researched industry data and consumer behavior to inform positioning and go-to-market plans.</li><li>Cleaned datasets into consumer-focused reports that advanced business deals.</li></ul></div></details>
+    <!-- 01 RESULTS -->
+    <article class="page c-manila" id="results" data-title="Results">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Results · internships and roles</span><span class="lbl">6 records</span></div>
+        <p class="kicker rv">the proof</p>
+        <h2 class="big rv">Results</h2>
+        <div class="ledger">
+          <div class="row rv"><span class="org">Seminole Solutions</span><div><h3>Brand activation and a college re-brand</h3><ul><li>Planned and ran on-campus promotions that reached 6,000+ students.</li><li>Led the re-brand of the Herbert Wertheim College of Business.</li><li>Grew from Account Coordinator to Senior Account Manager and Co-President.</li></ul></div><div class="stat"><span class="num" data-count="40" data-pre="+" data-suf="%">+40%</span><small>sales lift</small></div></div>
+          <div class="row rv"><span class="org">Becton Dickinson</span><div><h3>Evidence-based claims for a medtech launch</h3><ul><li>Developed evidence-based product claims that supported launch readiness across functions.</li><li>Shaped messaging and visual design to fit research, brand standards and regulatory needs.</li></ul></div><div class="stat"><span class="num">2026</span><small>launch</small></div></div>
+          <div class="row rv"><span class="org">Connyct / Campus AI</span><div><h3>From SQL queries to launch strategy</h3><ul><li>Extracted data with SQL and built Tableau views.</li><li>Turned the analysis into four strategies that shipped.</li></ul></div><div class="stat"><span class="num" data-count="60" data-suf="K+">60K+</span><small>downloads</small></div></div>
+          <div class="row rv"><span class="org">Mallinckrodt Pharmaceuticals</span><div><h3>Patient marketing for specialty pharmacy</h3><ul><li>Ran market research and competitive analysis for patient-focused planning.</li><li>Wrote a business strategy and creative brief for specialty pharmacy field materials.</li></ul></div><div class="stat"><span class="num">2025</span><small>immunology</small></div></div>
+          <div class="row rv"><span class="org">The Student Foundation</span><div><h3>A year of brand, content and web</h3><ul><li>Planned the year’s digital, short-form and web content.</li><li>Tested the site with data to improve engagement and conversion.</li></ul></div><div class="stat"><span class="num" data-count="250" data-suf="K">250K</span><small>impressions</small></div></div>
+          <div class="row rv"><span class="org">Emerging Tech</span><div><h3>Consumer research for go-to-market plans</h3><ul><li>Researched industry data and consumer behavior to inform positioning and go-to-market plans.</li><li>Cleaned datasets into consumer-focused reports that advanced business deals.</li></ul></div><div class="stat"><span class="num">2025</span><small>strategy</small></div></div>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="band has-strip"><div class="meta"><span>Log</span><span>6 records</span></div><div class="vt">Results<small>+40%</small></div><span class="code">File_01 //</span></div>
+      <div class="tab"><span>File_01 <b>// Results</b></span></div>
+    </article>
 
-  <!-- 02 Case studies -->
-  <section class="file c-cocoa c-dark" id="cases" style="--i:2">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b6"><span class="no">File_02</span><span class="title">Case studies</span><span class="tab"><span>Cases</span></span></button>
-    <div class="body" id="b6">
-      <div class="head" style="--k:0"><p class="mono">Case studies · competitions</p><p class="mono">5 cases</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">the competition</p>
-      <h2 class="big" style="--k:1;margin-top:0">Case<br>studies</h2>
-      <div class="cases" style="--k:2">
-        <article class="case">
-          <div class="stat"><b>2nd</b><span class="mono">of 200+ teams</span></div>
-          <div><h3>Deloitte x MLB: winning a new market for baseball</h3><p class="mono meta">Managing Director, case team · 2024</p>
-            <dl><div><dt>The ask</dt><dd>Bring a new target market to Major League Baseball.</dd></div>
-            <div><dt>What I did</dt><dd><ul><li>Ran research and competitive analysis to size the opportunity.</li><li>Segmented the audience and chose the segment to lead with.</li><li>Wrote a yearlong plan of awareness and engagement initiatives.</li></ul></dd></div></dl></div>
-          <div class="ph"><span>Deck or team photo<small>4:3</small></span></div>
-        </article>
-        <article class="case">
-          <div class="stat"><b>€625M</b><span class="mono">recommended target</span></div>
-          <div><h3>Harvard Global Case Competition: Ferrari, Pirelli and a better target</h3><p class="mono meta">Garnet &amp; Gold Advisory, team of five · 2025</p>
-            <dl><div><dt>The ask</dt><dd>Value Ferrari’s potential acquisition of Pirelli.</dd></div>
-            <div><dt>What I did</dt><dd><ul><li>Built the synergy case for each candidate target.</li><li>Ran due diligence on SGL Carbon as the stronger alternative.</li><li>Proposed a 70/30 stock and cash deal structure.</li></ul></dd></div></dl></div>
-          <div class="ph"><span>Deck or team photo<small>4:3</small></span></div>
-        </article>
-        <article class="case">
-          <div class="stat"><b>25g</b><span class="mono">protein per wrap</span></div>
-          <div><h3>Hormel Foods HEMA: Sunrise Bites, from a blank page</h3><p class="mono meta">Brand creation · case competition</p>
-            <dl><div><dt>The ask</dt><dd>Create a new product brand for Hormel’s Daily Jumpstart line.</dd></div>
-            <div><dt>What I did</dt><dd><ul><li>Named a refrigerated high-protein breakfast wrap and wrote its positioning.</li><li>Set the price ladder across four launch flavors.</li><li>Planned the six-month “Mornings Made Real” launch and a five-year roadmap.</li></ul></dd></div></dl></div>
-          <div class="ph"><span>Packaging or deck slide<small>4:3</small></span></div>
-        </article>
-        <article class="case">
-          <div class="stat"><b>2×</b><span class="mono">international finalist</span></div>
-          <div><h3>AMA International case competition</h3><p class="mono meta">American Marketing Association at FSU</p>
-            <dl><div><dt>Result</dt><dd>Finalist at the AMA International case competition two years running.</dd></div>
-            <div><dt>Details</dt><dd class="todo">Add: the case prompts, your role on the team, and what you recommended.</dd></div></dl></div>
-          <div class="ph"><span>Finals or stage photo<small>4:3</small></span></div>
-        </article>
-        <article class="case">
-          <div class="stat"><b>3rd</b><span class="mono">twice</span></div>
-          <div><h3>AMA internal strategy competitions</h3><p class="mono meta">American Marketing Association at FSU</p>
-            <dl><div><dt>Result</dt><dd>Third place in two internal competitions: corporate strategy, and marketing strategy for a travel company.</dd></div>
-            <div><dt>Details</dt><dd class="todo">Add: the companies, the challenge, and your recommendation.</dd></div></dl></div>
-          <div class="ph"><span>Team photo<small>4:3</small></span></div>
-        </article>
+    <!-- 02 CASES -->
+    <article class="page c-burgundy dark" id="cases" data-title="Case studies">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Case studies · competitions</span><span class="lbl">5 cases</span></div>
+        <p class="kicker rv">the competition</p>
+        <h2 class="big rv">Case<br>studies</h2>
+        <div class="cases">
+          <section class="case rv"><div><span class="num">2nd</span><small>of 200+ teams</small></div>
+            <div><h3>Deloitte x MLB: winning a new market for baseball</h3><p class="who">Managing Director, case team · 2024</p>
+              <dl><div><dt>The ask</dt><dd>Bring a new target market to Major League Baseball.</dd></div>
+              <div><dt>What I did</dt><dd><ul><li>Ran research and competitive analysis to size the opportunity.</li><li>Segmented the audience and chose the segment to lead with.</li><li>Wrote a yearlong plan of awareness and engagement initiatives.</li></ul></dd></div></dl></div>
+            <figure class="print" style="--r:1.2deg;--ar:4/3"><div class="ph" data-src="images/case-mlb.jpg"><span>Deck or team photo</span></div><figcaption>Deloitte x MLB finals</figcaption></figure></section>
+          <section class="case rv"><div><span class="num">€625M</span><small>recommended target</small></div>
+            <div><h3>Harvard Global Case Competition: Ferrari, Pirelli and a better target</h3><p class="who">Garnet &amp; Gold Advisory, team of five · 2025</p>
+              <dl><div><dt>The ask</dt><dd>Value Ferrari’s potential acquisition of Pirelli.</dd></div>
+              <div><dt>What I did</dt><dd><ul><li>Built the synergy case for each candidate target.</li><li>Ran due diligence on SGL Carbon as the stronger alternative.</li><li>Proposed a 70/30 stock and cash deal structure.</li></ul></dd></div></dl></div>
+            <figure class="print" style="--r:-1deg;--ar:4/3"><div class="ph" data-src="images/case-harvard.jpg"><span>Deck or team photo</span></div><figcaption>Garnet &amp; Gold Advisory</figcaption></figure></section>
+          <section class="case rv"><div><span class="num">25g</span><small>protein per wrap</small></div>
+            <div><h3>Hormel Foods HEMA: Sunrise Bites, from a blank page</h3><p class="who">Brand creation · case competition</p>
+              <dl><div><dt>The ask</dt><dd>Create a new product brand for Hormel’s Daily Jumpstart line.</dd></div>
+              <div><dt>What I did</dt><dd><ul><li>Named a refrigerated high-protein breakfast wrap and wrote its positioning.</li><li>Set the price ladder across four launch flavors.</li><li>Planned the six-month “Mornings Made Real” launch and a five-year roadmap.</li></ul></dd></div></dl></div>
+            <figure class="print" style="--r:1.6deg;--ar:4/3"><div class="ph" data-src="images/case-hormel.jpg"><span>Packaging or deck slide</span></div><figcaption>Sunrise Bites</figcaption></figure></section>
+          <section class="case rv"><div><span class="num">2×</span><small>international finalist</small></div>
+            <div><h3>AMA International case competition</h3><p class="who">American Marketing Association at FSU</p>
+              <dl><div><dt>Result</dt><dd>Finalist at the AMA International case competition two years running.</dd></div></dl></div>
+            <figure class="print" style="--r:-1.4deg;--ar:4/3"><div class="ph" data-src="images/case-ama-intl.jpg"><span>Finals photo</span></div><figcaption>AMA International</figcaption></figure></section>
+          <section class="case rv"><div><span class="num">3rd</span><small>twice</small></div>
+            <div><h3>AMA internal strategy competitions</h3><p class="who">American Marketing Association at FSU</p>
+              <dl><div><dt>Result</dt><dd>Third place in two internal competitions: corporate strategy, and marketing strategy for a travel company.</dd></div></dl></div>
+            <figure class="print" style="--r:.8deg;--ar:4/3"><div class="ph" data-src="images/case-ama-internal.jpg"><span>Team photo</span></div><figcaption>Strategy competitions</figcaption></figure></section>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="band"><div class="meta"><span>Cases</span><span>2024–2025</span></div><div class="vt">Case studies<small>2nd/200</small></div><span class="code">File_02 //</span></div>
+      <div class="tab"><span>File_02 <b>// Cases</b></span></div>
+    </article>
 
-  <!-- 03 Social media + graphic design -->
-  <section class="file c-rose c-dark" id="design" style="--i:3">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b7"><span class="no">File_03</span><span class="title">Social &amp; design</span><span class="tab"><span>Design</span></span></button>
-    <div class="body" id="b7">
-      <div class="head" style="--k:0"><p class="mono">Social media · graphic design</p><p class="mono">Seminole Solutions · The Student Foundation at FSU</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">the creative side</p>
-      <h2 class="big" style="--k:1;margin-top:0">Social &amp;<br>design</h2>
-      <p class="lede" style="--k:2;margin-top:22px">Campaign graphics, short-form content and brand assets for Seminole Solutions and The Student Foundation at FSU, made in Figma, Photoshop, Lightroom and Canva.</p>
-      <div class="dstats" style="--k:3">
-        <div><b>250K</b><span class="mono">impressions · Student Foundation</span></div>
-        <div><b>6,000+</b><span class="mono">students reached · Seminole Solutions</span></div>
-        <div><b>+40%</b><span class="mono">sales lift from promotions</span></div>
-        <div><b>1 year</b><span class="mono">brand + content plan</span></div>
+    <!-- 03 DESIGN -->
+    <article class="page c-oat" id="design" data-title="Social & design">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Social media · graphic design</span><span class="lbl">Seminole Solutions · The Student Foundation</span></div>
+        <p class="kicker rv">the creative side</p>
+        <h2 class="big rv">Social &amp;<br>design</h2>
+        <div class="split">
+          <p class="lede rv">Campaign graphics, short-form content and brand assets for Seminole Solutions and The Student Foundation at FSU, made in Figma, Photoshop, Lightroom and Canva.</p>
+          <div class="tools rv"><span class="tape" style="--r:-1deg">Figma</span><span class="tape" style="--r:.8deg">Photoshop</span><span class="tape" style="--r:-.4deg">Lightroom</span><span class="tape" style="--r:1.2deg">Canva</span></div>
+        </div>
+        <div class="stats rv">
+          <div><span class="num" data-count="250" data-suf="K">250K</span><small>impressions · Student Foundation</small></div>
+          <div><span class="num">6,000+</span><small>students reached · Seminole Solutions</small></div>
+          <div><span class="num" data-count="40" data-pre="+" data-suf="%">+40%</span><small>sales lift from promotions</small></div>
+          <div><span class="num">1 yr</span><small>brand + content plan</small></div>
+        </div>
+        <div class="wall">
+          <figure class="print rv" style="--r:-1.6deg;--ar:4/5"><div class="ph" data-src="images/design-1.jpg"><span>Campaign post</span></div><figcaption>Campaign post · Seminole Solutions</figcaption></figure>
+          <figure class="print rv" style="--r:1.2deg;--ar:9/16"><div class="ph" data-src="images/design-2.jpg"><span>Story series</span></div><figcaption>Story series · Student Foundation</figcaption></figure>
+          <figure class="print rv" style="--r:-.6deg;--ar:1/1"><div class="ph" data-src="images/design-3.jpg"><span>Event graphic</span></div><figcaption>Event graphic · Student Foundation</figcaption></figure>
+          <figure class="print rv" style="--r:1.8deg;--ar:4/5"><div class="ph" data-src="images/design-4.jpg"><span>Promotion flyer</span></div><figcaption>Promotion flyer · Seminole Solutions</figcaption></figure>
+          <figure class="print rv" style="--r:-1.1deg;--ar:16/9"><div class="ph" data-src="images/design-5.jpg"><span>Website banner</span></div><figcaption>Website banner · Student Foundation</figcaption></figure>
+          <figure class="print rv" style="--r:.7deg;--ar:1/1"><div class="ph" data-src="images/design-6.jpg"><span>Re-brand asset</span></div><figcaption>Re-brand · College of Business</figcaption></figure>
+          <figure class="print rv" style="--r:-1.9deg;--ar:4/5"><div class="ph" data-src="images/design-7.jpg"><span>Social carousel</span></div><figcaption>Carousel · Seminole Solutions</figcaption></figure>
+          <figure class="print rv" style="--r:1.3deg;--ar:9/16"><div class="ph" data-src="images/design-8.jpg"><span>Donor highlight</span></div><figcaption>Donor highlight · Student Foundation</figcaption></figure>
+        </div>
       </div>
-      <div class="gal" style="--k:4">
-        <figure><div class="ph r45"><span>Campaign post<small>4:5</small></span></div><figcaption class="mono"><span>Campaign post</span><span>Seminole Solutions</span></figcaption></figure>
-        <figure><div class="ph r916"><span>Story series<small>9:16</small></span></div><figcaption class="mono"><span>Story series</span><span>Student Foundation</span></figcaption></figure>
-        <figure><div class="ph r11"><span>Event graphic<small>1:1</small></span></div><figcaption class="mono"><span>Event graphic</span><span>Student Foundation</span></figcaption></figure>
-        <figure><div class="ph r45"><span>Promotion flyer<small>4:5</small></span></div><figcaption class="mono"><span>Promotion flyer</span><span>Seminole Solutions</span></figcaption></figure>
-        <figure><div class="ph r169"><span>Website banner<small>16:9</small></span></div><figcaption class="mono"><span>Website banner</span><span>Student Foundation</span></figcaption></figure>
-        <figure><div class="ph r11"><span>Re-brand asset<small>1:1</small></span></div><figcaption class="mono"><span>Re-brand asset</span><span>College of Business</span></figcaption></figure>
-        <figure><div class="ph r45"><span>Social carousel<small>4:5</small></span></div><figcaption class="mono"><span>Social carousel</span><span>Seminole Solutions</span></figcaption></figure>
-        <figure><div class="ph r916"><span>Donor highlight<small>9:16</small></span></div><figcaption class="mono"><span>Donor highlight</span><span>Student Foundation</span></figcaption></figure>
-      </div>
-      <div style="--k:5;margin-top:10px"><p class="mono">Social accounts</p><p class="todo" style="margin-top:8px">Add: links to the accounts you manage (Instagram, TikTok, LinkedIn) and your handle for each.</p></div>
-    </div>
-  </section>
+      <div class="band has-strip"><div class="meta"><span>Design</span><span>8 pieces</span></div><div class="vt">Social &amp; design<small>250K</small></div><span class="code">File_03 //</span></div>
+      <div class="tab"><span>File_03 <b>// Design</b></span></div>
+    </article>
 
-  <!-- 04 AMA -->
-  <section class="file c-blush" id="ama" style="--i:4">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b2"><span class="no">File_04</span><span class="title">AMA at FSU</span><span class="tab"><span>Spotlight</span></span></button>
-    <div class="body" id="b2">
-      <div class="head" style="--k:0"><p class="mono">Spotlight · American Marketing Association</p><p class="mono">2024–now</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">the spotlight</p>
-      <h2 class="big" style="--k:1;margin-top:0">A top 5<br>chapter</h2>
-      <div class="ama-top" style="--k:2">
-        <p class="lede">As President, and before that Executive Vice President, I wrote the annual chapter plan and led the board and members. FSU’s chapter ranked in the top 5 of more than 350 collegiate chapters for the fourth year in a row.</p>
-        <div class="stats"><div><b>Top 5</b><span class="mono">of 350+</span></div><div><b>200+</b><span class="mono">students led</span></div><div><b>10</b><span class="mono">board members</span></div><div><b>2×</b><span class="mono">intl. finalist</span></div></div>
+    <!-- 04 AMA -->
+    <article class="page c-walnut dark" id="ama" data-title="AMA at FSU">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Spotlight · American Marketing Association</span><span class="lbl">2024–now</span></div>
+        <p class="kicker rv">the spotlight</p>
+        <h2 class="big rv">A top 5<br>chapter</h2>
+        <p class="lede rv" style="margin-top:clamp(22px,4vh,40px)">As President, and before that Executive Vice President, I wrote the annual chapter plan and led the board and members. FSU’s chapter ranked in the top 5 of more than 350 collegiate chapters for the fourth year in a row.</p>
+        <div class="stats rv">
+          <div><span class="num">Top 5</span><small>of 350+ chapters</small></div>
+          <div><span class="num" data-count="200" data-suf="+">200+</span><small>students led</small></div>
+          <div><span class="num" data-count="10">10</span><small>board members</small></div>
+          <div><span class="num">2×</span><small>intl. finalist</small></div>
+        </div>
+        <div class="ama-blocks">
+          <div class="rv"><figure class="print" style="--r:-1.2deg;--ar:4/3"><div class="ph" data-src="images/ama-1.jpg"><span>Chapter or board photo</span></div><figcaption>The board</figcaption></figure>
+            <h4>The chapter plan</h4><h3>Setting the year’s direction</h3><p>I wrote the annual chapter plan and set the board’s priorities.</p></div>
+          <div class="rv"><figure class="print" style="--r:1.1deg;--ar:4/3"><div class="ph" data-src="images/ama-2.jpg"><span>Event or member photo</span></div><figcaption>Chapter meeting</figcaption></figure>
+            <h4>Board and members</h4><h3>Leading 10 board members and 200+ students</h3><p>I grew from Executive Vice President to President.</p></div>
+          <div class="rv"><figure class="print" style="--r:-.6deg;--ar:4/3"><div class="ph" data-src="images/ama-3.jpg"><span>Competition photo</span></div><figcaption>International finals</figcaption></figure>
+            <h4>Competitions</h4><h3>On the international stage</h3><p>Two-time AMA International case competition finalist; third place in two internal strategy competitions.</p></div>
+        </div>
       </div>
-      <div class="ama-blocks" style="--k:3">
-        <div class="ab"><div class="ph r43"><span>IMG_01<small>Chapter or board photo · 4:3</small></span></div><div class="tx"><p class="mono">The chapter plan</p><h3>Setting the year’s direction</h3><p>I wrote the annual chapter plan and set the board’s priorities.</p><p class="todo">Add: plan goals, programs launched, results.</p></div></div>
-        <div class="ab"><div class="ph r43"><span>IMG_02<small>Event or member photo · 4:3</small></span></div><div class="tx"><p class="mono">Board and members</p><h3>Leading 10 board members and 200+ students</h3><p>I grew from Executive Vice President to President.</p><p class="todo">Add: membership growth, attendance, sponsors.</p></div></div>
-        <div class="ab"><div class="ph r43"><span>IMG_03<small>Competition photo · 4:3</small></span></div><div class="tx"><p class="mono">Competitions</p><h3>On the international stage</h3><p>Two-time AMA International case competition finalist; third place in two internal strategy competitions.</p><p class="todo">Add: case prompts, your role, the recommendation.</p></div></div>
+      <div class="band"><div class="meta"><span>Spotlight</span><span>Top 5</span></div><div class="vt">AMA at FSU<small>350+</small></div><span class="code">File_04 //</span></div>
+      <div class="tab"><span>File_04 <b>// Spotlight</b></span></div>
+    </article>
+
+    <!-- 05 EXPERIENCE -->
+    <article class="page c-pillow" id="experience" data-title="Experience">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Experience · newest first</span><span class="lbl">Internships, leadership, competitions</span></div>
+        <p class="kicker rv">where I’ve worked</p>
+        <h2 class="big rv">Experience</h2>
+        <ol class="tl">
+          <li class="rv"><span class="when">May–Aug 2026</span><span class="org">Becton Dickinson</span><span class="role">Market Research Analyst Intern</span><span class="kind">Intern</span></li>
+          <li class="rv"><span class="when">Jan 2026–now</span><span class="org">Student Foundation</span><span class="role">Director of Marketing</span><span class="kind">Lead</span></li>
+          <li class="rv"><span class="when">Sep–Dec 2025</span><span class="org">Emerging Tech</span><span class="role">Market Strategy and Analysis Intern</span><span class="kind">Intern</span></li>
+          <li class="rv"><span class="when">2025–2026</span><span class="org">Connyct / Campus AI</span><span class="role">Data Analysis and Launch Strategy Intern</span><span class="kind">Intern</span></li>
+          <li class="rv"><span class="when">May–Aug 2025</span><span class="org">Mallinckrodt</span><span class="role">Immunology Patient Marketing Intern</span><span class="kind">Intern</span></li>
+          <li class="rv"><span class="when">Jan 2025–now</span><span class="org">Seminole Solutions</span><span class="role">Senior Account Manager, Co-President</span><span class="kind">Lead</span></li>
+          <li class="rv"><span class="when">Aug 2024–now</span><span class="org">AMA at FSU</span><span class="role">President, Executive Vice President</span><span class="kind">Lead</span></li>
+          <li class="rv"><span class="when">2024–2025</span><span class="org">Business Case Club</span><span class="role">Mentor, National Competitor, Data Analyst</span><span class="kind">Comp</span></li>
+        </ol>
       </div>
-      <div class="strip" style="--k:4"><div class="ph r11"><span>IMG_04<small>1:1</small></span></div><div class="ph r11"><span>IMG_05<small>1:1</small></span></div><div class="ph r11"><span>IMG_06<small>1:1</small></span></div></div>
-    </div>
-  </section>
+      <div class="band has-strip"><div class="meta"><span>Timeline</span><span>8 roles</span></div><div class="vt">Experience<small>2024–26</small></div><span class="code">File_05 //</span></div>
+      <div class="tab"><span>File_05 <b>// Experience</b></span></div>
+    </article>
 
-  <!-- 05 Experience -->
-  <section class="file c-wine c-dark" id="experience" style="--i:5">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b3"><span class="no">File_05</span><span class="title">Experience</span><span class="tab"><span>Experience</span></span></button>
-    <div class="body" id="b3">
-      <div class="head" style="--k:0"><p class="mono">Experience · newest first</p><p class="mono">Internships, leadership, competitions</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">where I’ve worked</p>
-      <h2 class="big" style="--k:1;margin-top:0">Experience</h2>
-      <ol class="logs" style="--k:2">
-        <li class="lg"><time>May–Aug 2026</time><b>Becton Dickinson</b><span>Market Research Analyst Intern</span><span class="k">Intern</span></li>
-        <li class="lg"><time>Jan 2026–now</time><b>Student Foundation</b><span>Director of Marketing</span><span class="k">Lead</span></li>
-        <li class="lg"><time>Sep–Dec 2025</time><b>Emerging Tech</b><span>Market Strategy and Analysis Intern</span><span class="k">Intern</span></li>
-        <li class="lg"><time>2025–2026</time><b>Connyct / Campus AI</b><span>Data Analysis and Launch Strategy Intern</span><span class="k">Intern</span></li>
-        <li class="lg"><time>May–Aug 2025</time><b>Mallinckrodt</b><span>Immunology Patient Marketing Intern</span><span class="k">Intern</span></li>
-        <li class="lg"><time>Jan 2025–now</time><b>Seminole Solutions</b><span>Senior Account Manager, Co-President</span><span class="k">Lead</span></li>
-        <li class="lg"><time>Aug 2024–now</time><b>AMA at FSU</b><span>President, Executive Vice President</span><span class="k">Lead</span></li>
-        <li class="lg"><time>2024–2025</time><b>Business Case Club</b><span>Mentor, National Competitor, Data Analyst</span><span class="k">Comp</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 06 About -->
-  <section class="file c-olive" id="about" style="--i:6">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b4"><span class="no">File_06</span><span class="title">About</span><span class="tab"><span>Profile</span></span></button>
-    <div class="body" id="b4">
-      <div class="head" style="--k:0"><p class="mono">Profile</p><p class="mono">Education · Tools · Recognition</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">a little about me</p>
-      <h2 class="big" style="--k:1;margin-top:0">About</h2>
-      <p class="lede" style="--k:2;margin-top:22px">I like the work where research, numbers and brand meet: writing launch claims at a medtech company, pulling SQL for a startup, or building a campaign that reaches six thousand students.</p>
-      <div class="about-grid" style="--k:3">
-        <div><h3>Education</h3><p><b>Florida State University</b><br>B.S. Marketing and Management Information Systems, spring 2027, 3.8 GPA. Minors in Communications, Biology and International Affairs.</p></div>
-        <div><h3>Tools</h3><ul class="chips"><li>SQL</li><li>Tableau</li><li>Excel Expert</li><li>Figma</li><li>Photoshop</li><li>Lightroom</li><li>Canva</li><li>Google Ads</li></ul></div>
-        <div><h3>Recognition</h3><ul class="chips"><li>2nd of 200+ · Deloitte x MLB</li><li>Top 5 AMA chapter</li><li>2× AMA Intl. finalist</li><li>Dean’s List</li><li>Bright Futures</li></ul></div>
+    <!-- 06 ABOUT -->
+    <article class="page c-slate dark" id="about" data-title="About">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Profile</span><span class="lbl">Education · Tools · Recognition</span></div>
+        <p class="kicker rv">a little about me</p>
+        <h2 class="big rv">About</h2>
+        <p class="lede rv" style="margin-top:clamp(22px,4vh,40px)">I like the work where research, numbers and brand meet: writing launch claims at a medtech company, pulling SQL for a startup, or building a campaign that reaches six thousand students.</p>
+        <div class="about-grid">
+          <div class="rv"><h4>Education</h4><h3>Florida State University</h3><p>B.S. Marketing and Management Information Systems, spring 2027, 3.8 GPA. Minors in Communications, Biology and International Affairs.</p></div>
+          <div class="rv"><h4>Tools</h4><div class="tools"><span class="tape" style="--r:-1deg">SQL</span><span class="tape" style="--r:.6deg">Tableau</span><span class="tape" style="--r:-.4deg">Excel Expert</span><span class="tape" style="--r:1deg">Figma</span><span class="tape" style="--r:-.8deg">Photoshop</span><span class="tape" style="--r:.5deg">Lightroom</span><span class="tape" style="--r:-1.2deg">Canva</span><span class="tape" style="--r:.9deg">Google Ads</span></div></div>
+          <div class="rv"><h4>Recognition</h4><ul class="rec"><li>2nd of 200+ · Deloitte x MLB</li><li>Top 5 AMA chapter</li><li>2× AMA International finalist</li><li>Dean’s List</li><li>Bright Futures Scholar</li></ul></div>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="band"><div class="meta"><span>Profile</span><span>3.8 GPA</span></div><div class="vt">About<small>FSU ’27</small></div><span class="code">File_06 //</span></div>
+      <div class="tab"><span>File_06 <b>// Profile</b></span></div>
+    </article>
 
-  <!-- 07 Contact -->
-  <section class="file c-moss c-dark" id="contact" style="--i:7">
-    <button class="spine" type="button" aria-expanded="false" aria-controls="b5"><span class="no">File_07</span><span class="title">Contact</span><span class="tab"><span>Contact</span></span></button>
-    <div class="body" id="b5">
-      <div class="head" style="--k:0"><p class="mono">Contact</p><p class="mono">Open to full-time roles from 2027</p></div>
-      <p class="script" style="--k:1" aria-hidden="true">say hello</p>
-      <h2 class="big" style="--k:1;margin-top:0">Let’s talk</h2>
-      <p class="mail" style="--k:2">Hailey.Miser1@gmail.com</p>
-      <div class="btns" style="--k:3"><button class="btn solid" type="button" id="copy" data-cursor="Copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/haileymiser/" target="_blank" rel="noopener" data-cursor="Open">LinkedIn</a></div>
-    </div>
-  </section>
-</main>
-<nav class="hm-nav" id="hmNav" aria-label="Portfolio navigation">
-  <button type="button" class="nb" id="navHome" data-cursor="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-5h3v5h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Home</span></button>
-  <button type="button" class="nb" id="navDesk" data-cursor="Desk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M5 9v10M19 9v10M8 9V5h8v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Desk</span></button>
-  <div class="nb-wrap"><button type="button" class="nb" id="navFiles" aria-expanded="false" aria-controls="navMenu" data-cursor="Files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h6l2 2h10v10H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>All files</span></button>
-    <ul class="nb-menu" id="navMenu" hidden>
-      <li><button type="button" data-go="cover"><i style="--c:var(--ivory)"></i>Hailey Miser</button></li>
-      <li><button type="button" data-go="work"><i style="--c:var(--petal)"></i>Results</button></li>
-      <li><button type="button" data-go="cases"><i style="--c:var(--cocoa)"></i>Case studies</button></li>
-      <li><button type="button" data-go="design"><i style="--c:var(--rose)"></i>Social &amp; design</button></li>
-      <li><button type="button" data-go="ama"><i style="--c:var(--blush)"></i>AMA at FSU</button></li>
-      <li><button type="button" data-go="experience"><i style="--c:var(--wine)"></i>Experience</button></li>
-      <li><button type="button" data-go="about"><i style="--c:var(--olive)"></i>About</button></li>
-      <li><button type="button" data-go="contact"><i style="--c:var(--moss)"></i>Contact</button></li>
-    </ul></div>
-</nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- 07 CONTACT -->
+    <article class="page c-espresso dark" id="contact" data-title="Contact">
+      <div class="inner">
+        <div class="head rv"><span class="lbl">Contact</span><span class="lbl">Open to full-time roles from 2027</span></div>
+        <p class="kicker rv">say hello</p>
+        <h2 class="big rv">Let’s<br>talk</h2>
+        <a class="mail rv" href="mailto:Hailey.Miser1@gmail.com">Hailey.Miser1@gmail.com</a>
+        <div class="links rv">
+          <button class="btn" type="button" id="copy">Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/haileymiser/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <button class="btn" type="button" data-desk>Back to the desk</button>
+        </div>
+      </div>
+      <div class="band has-strip"><div class="meta"><span>Contact</span><span>2027</span></div><div class="vt">Contact<small>say hi</small></div><span class="code">File_07 //</span></div>
+      <div class="tab"><span>File_07 <b>// Contact</b></span></div>
+    </article>
+  </div>
+
+  <nav class="bar" aria-label="Files">
+    <button type="button" data-desk>← <span class="hide-s">Desk</span></button>
+    <span class="msg idx-only">Pick a file by its tab</span>
+    <button type="button" class="opn-only" data-index><span class="hide-s">All files</span><span class="show-s">All</span></button>
+    <button type="button" class="opn-only" id="prev" aria-label="Previous file">‹ <span class="hide-s">Prev</span></button>
+    <span class="pos opn-only" id="pos">01 / 07</span>
+    <button type="button" class="opn-only" id="next" aria-label="Next file"><span class="hide-s">Next</span> ›</button>
+  </nav>
+</div>
 
 <script>
 (() => {
-  const files = [...document.querySelectorAll('.file')];
-  function open(f, focus) {
-    files.forEach(x => { const on = x === f; x.classList.toggle('open', on); x.querySelector('.spine').setAttribute('aria-expanded', on); });
-    if (innerWidth <= 820) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else f.querySelector('.body').scrollTop = 0;
-    if (focus) f.querySelector('.spine').focus();
-    history.replaceState(null, '', '#' + f.id);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- paper: grain and fibres, generated once ---------- */
+  function paper() {
+    const g = document.createElement('canvas'); g.width = g.height = 220;
+    const x = g.getContext('2d'), d = x.createImageData(220, 220);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() - .5) * 70; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = 255; }
+    x.putImageData(d, 0, 0);
+    const f = document.createElement('canvas'); f.width = f.height = 360;
+    const y = f.getContext('2d'); y.fillStyle = '#fff'; y.fillRect(0, 0, 360, 360);
+    for (let i = 0; i < 520; i++) {
+      const px = Math.random() * 360, py = Math.random() * 360, a = Math.random() * Math.PI, l = 3 + Math.random() * 14;
+      y.strokeStyle = `rgba(${90 + Math.random()*40|0},${70 + Math.random()*30|0},${50 + Math.random()*20|0},${.05 + Math.random()*.12})`;
+      y.lineWidth = .4 + Math.random() * .7; y.beginPath(); y.moveTo(px, py);
+      y.quadraticCurveTo(px + Math.cos(a) * l / 2 + Math.random() * 3, py + Math.sin(a) * l / 2 + Math.random() * 3, px + Math.cos(a) * l, py + Math.sin(a) * l); y.stroke();
+    }
+    for (let i = 0; i < 1400; i++) { y.fillStyle = `rgba(80,60,40,${Math.random()*.08})`; y.fillRect(Math.random()*360, Math.random()*360, 1, 1); }
+    const r = document.documentElement.style;
+    r.setProperty('--grain', `url(${g.toDataURL()})`);
+    r.setProperty('--fibers', `url(${f.toDataURL()})`);
   }
-  files.forEach((f, i) => f.querySelector('.spine').addEventListener('click', () => {
-    if (f.classList.contains('open') && innerWidth <= 820) { f.classList.remove('open'); f.querySelector('.spine').setAttribute('aria-expanded', false); return; }
-    open(f);
-  }));
-  addEventListener('keydown', e => {
-    if (!['ArrowRight', 'ArrowLeft'].includes(e.key) || e.target.closest('details')) return;
-    const i = files.findIndex(f => f.classList.contains('open'));
-    const n = files[(i + (e.key === 'ArrowRight' ? 1 : -1) + files.length) % files.length]; open(n, true);
+  paper();
+
+  /* ---------- the desk photo and the spots that matter in it ---------- */
+  const SCENES = {
+    land: { src: 'images/desk-landscape.jpg', w: 1672, h: 941, folders: [1296, 543, 196, 245], candle: [322, 296, 150], note: { x: 1040, y: 820, rot: -2.5, arrow: '→', anchor: 'right' }, focus: [.5, .5] },
+    port: { src: 'images/desk-portrait.jpg', w: 941, h: 1672, folders: [545, 183, 244, 190], candle: [300, 1342, 150], note: { x: 548, y: 400, rot: 2, arrow: '↑', anchor: 'left' }, focus: [.55, .45] }
+  };
+  const stage = $('#stage'), photo = $('#photo'), lift = $('#lift'), liftImg = $('#liftImg'), liftShadow = $('#liftShadow'), note = $('#note'), noteAr = $('#noteAr');
+  let scene;
+  function pct(v, of) { return (v / of * 100) + '%'; }
+  function layoutDesk() {
+    const W = innerWidth, H = innerHeight;
+    scene = (W / H) < .8 ? SCENES.port : SCENES.land;
+    if (!photo.src.endsWith(scene.src)) { photo.src = scene.src; liftImg.src = scene.src; }
+    const s = Math.max(W / scene.w, H / scene.h), sw = scene.w * s, sh = scene.h * s;
+    stage.style.width = sw + 'px'; stage.style.height = sh + 'px';
+    stage.style.left = (W - sw) * scene.focus[0] + 'px'; stage.style.top = (H - sh) * scene.focus[1] + 'px';
+    const [fx, fy, fw, fh] = scene.folders;
+    for (const el of [lift, liftShadow]) Object.assign(el.style, { left: pct(fx, scene.w), top: pct(fy, scene.h), width: pct(fw, scene.w), height: pct(fh, scene.h) });
+    Object.assign(liftImg.style, { width: (scene.w / fw * 100) + '%', left: (-fx / fw * 100) + '%', top: (-fy / fh * 100) + '%' });
+    const [cx, cy, cr] = scene.candle;
+    for (const [el, k] of [[$('#glow'), 1], [$('#glow2'), 1.8]]) Object.assign(el.style, { left: pct(cx - cr * k / 2, scene.w), top: pct(cy - cr * k / 2, scene.h), width: pct(cr * k, scene.w), height: pct(cr * k, scene.h) });
+    const n = scene.note;
+    note.style.setProperty('--rot', n.rot + 'deg');
+    note.classList.toggle('up', n.arrow === '↑');
+    noteAr.textContent = n.arrow;
+    if (n.anchor === 'right') { note.style.left = ''; note.style.right = pct(scene.w - (fx - 18), scene.w); note.style.top = pct(fy + fh * .38, scene.h); }
+    else { note.style.left = ''; note.style.right = pct(scene.w - (fx + fw), scene.w); note.style.top = pct(fy + fh + 24, scene.h); }
+  }
+
+  /* ---------- the name, sized to run edge to edge ---------- */
+  const nameEl = $('#name');
+  function buildName() {
+    const portrait = innerWidth / innerHeight < .8;
+    const lines = portrait ? ['Hailey', 'Miser'] : ['Hailey Miser'];
+    let c = 0;
+    nameEl.innerHTML = lines.map(l => `<span class="ln">${[...l].map(ch => `<span class="ch" style="--c:${c++}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}</span>`).join('');
+    const pad = parseFloat(getComputedStyle($('.hero')).paddingLeft) * 2;
+    nameEl.style.fontSize = '100px';
+    const widest = Math.max(...$$('.ln', nameEl).map(l => { l.style.display = 'inline-block'; const w = l.getBoundingClientRect().width; l.style.display = ''; return w; }));
+    nameEl.style.fontSize = Math.floor(100 * (innerWidth - pad) / widest * .995) + 'px';
+  }
+
+  /* ---------- scroll: only the words move ---------- */
+  const shade = $('#shade');
+  let nudgeTimer;
+  function onScroll() {
+    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .9)));
+    document.documentElement.style.setProperty('--p', p.toFixed(3));
+    const show = p > .55;
+    if (show !== note.classList.contains('on')) {
+      note.classList.toggle('on', show);
+      clearInterval(nudgeTimer);
+      if (show && !reduce) { const n = () => { lift.classList.add('nudge'); setTimeout(() => lift.classList.remove('nudge'), 700); }; setTimeout(n, 500); nudgeTimer = setInterval(n, 3400); }
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- the files ---------- */
+  const files = $('#files'), pages = $$('.page'), N = pages.length, bar = $('.bar'), pos = $('#pos');
+  const ids = pages.map(p => p.id);
+  let state = 'closed', cur = -1, busy = false;
+
+  pages.forEach((p, i) => {
+    p.style.setProperty('--z', 20 + N - i);
+    p.style.setProperty('--t', (8 + (i % 3) * 3) + 'px');
+    p.style.setProperty('--bt', (9 + ((i + 1) % 3) * 3) + 'px');
+    let d = 0; $$('.rv', p).forEach(el => el.style.setProperty('--d', Math.min(d++, 12)));
   });
-  const fromHash = () => { const f = files.find(x => '#' + x.id === location.hash); if (f) open(f); };
-  addEventListener('hashchange', fromHash); fromHash();
-  // in-page links open the right file
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const f = document.querySelector(a.getAttribute('href')); if (f && f.classList.contains('file')) { e.preventDefault(); open(f); } }));
+  // photo strips cut from the desk photograph for some spines
+  const crops = { results: '70% 52%', design: '25% 75%', experience: '52% 55%', contact: '20% 28%' };
+  function paintStrips() {
+    for (const [id, bp] of Object.entries(crops)) {
+      const band = $('#' + id + ' .band'); let s = $('.strip', band);
+      if (!s) { s = document.createElement('div'); s.className = 'strip'; band.prepend(s); }
+      s.style.backgroundImage = `url(${scene.src})`; s.style.backgroundPosition = bp; s.style.backgroundSize = '900%';
+    }
+  }
 
-
-
-
-  // ---------- Intro draft: office photo → bird's-eye desk ----------
-  (() => {
-    const intro = document.getElementById('intro'); if (!intro) return;
-    const root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let seen = false; try { seen = sessionStorage.getItem('hm-desk') === '1'; } catch (e) {}
-    if (seen || location.hash.length > 1 || !root.classList.contains('intro-lock')) { root.classList.remove('intro-lock'); intro.classList.add('gone'); }
-    const $i = id => document.getElementById(id), cam = $i('cam'), img = $i('officeImg'), pin = $i('deskFiles');
-    const IW = 1333, IH = 2000; // both photos; the folder stack sits at a different spot in each
-    const place = () => {
-      const W = cam.clientWidth, H = cam.clientHeight, tall = W / H < .9, posX = .5, posY = tall ? .5 : .6, FX = tall ? 490 : 635, FY = tall ? 1100 : 1220;
-      cam.style.setProperty('--pos', posX * 100 + '%'); cam.style.setProperty('--posy', posY * 100 + '%');
-      const sc = Math.max(W / IW, H / IH), ox = (W - IW * sc) * posX, oy = (H - IH * sc) * posY;
-      const x = ox + FX * sc, y = oy + FY * sc;
-      pin.style.setProperty('--px', x + 'px'); pin.style.setProperty('--py', y + 'px');
-      cam.style.setProperty('--ox', x / W * 100 + '%'); cam.style.setProperty('--oy', y / H * 100 + '%');
-    };
-    place(); addEventListener('resize', place); if (!img.complete) img.addEventListener('load', place);
-    let busy = false;
-    const goTo = id => { const f = document.getElementById(id); if (f && !f.classList.contains('open')) { const sp = f.querySelector('.spine'); if (sp) setTimeout(() => sp.click(), 60); } else if (f && innerWidth <= 820) f.scrollIntoView({ behavior: 'smooth' }); };
-    const reopen = cls => { busy = false; intro.querySelectorAll('.df.picked').forEach(d => d.classList.remove('picked')); root.classList.add('intro-lock'); intro.className = 'intro'; void intro.offsetWidth; intro.className = cls; place(); };
-    window.hmIntro = { home: () => reopen('intro'), desk: () => { reopen('intro s-zoom s-desk'); setTimeout(() => { intro.classList.add('s-spread'); setTimeout(() => intro.classList.add('s-ready'), reduce ? 0 : 3000); const f = intro.querySelector('.df'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 500); }, go: goTo };
-    const finish = target => {
-      intro.classList.add('gone'); root.classList.remove('intro-lock');
-      try { sessionStorage.setItem('hm-desk', '1'); } catch (e) {}
-      goTo(target || 'cover');
-    };
-    const open = () => {
-      if (busy) return; busy = true;
-      cam.style.setProperty('--z', reduce ? 1 : 4.2);
-      intro.classList.add('s-zoom', 's-desk');
-      setTimeout(() => { intro.classList.add('s-spread'); setTimeout(() => intro.classList.add('s-ready'), reduce ? 0 : 3200); busy = false; const f = intro.querySelector('.df'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 700);
-    };
-    pin.addEventListener('click', open); $i('openFiles').addEventListener('click', open);
-    intro.querySelectorAll('.df').forEach(b => b.addEventListener('click', () => {
-      if (busy || !intro.classList.contains('s-ready')) return; busy = true;
-      b.classList.add('picked'); intro.classList.add('s-pick');
-      setTimeout(() => finish(b.dataset.open), reduce ? 0 : 800);
-    }));
-    $i('skipIntro').addEventListener('click', () => { busy = true; finish(); });
-    intro.addEventListener('keydown', e => { if (e.key === 'Escape') { busy = true; finish(); } });
-  })();
-
-
-  // ---------- Floating navigation ----------
-  (() => {
-    const nav = document.getElementById('hmNav'); if (!nav) return;
-    const menu = document.getElementById('navMenu'), filesBtn = document.getElementById('navFiles');
-    const setMenu = open => { menu.hidden = !open; filesBtn.setAttribute('aria-expanded', open); if (open) { const cur = document.querySelector('.file.open'); menu.querySelectorAll('button').forEach(b => b.classList.toggle('cur', !!cur && b.dataset.go === cur.id)); (menu.querySelector('.cur') || menu.querySelector('button')).focus(); } };
-    filesBtn.addEventListener('click', () => setMenu(menu.hidden));
-    menu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setMenu(false); const go = window.hmIntro?.go; if (go) go(b.dataset.go); else { const sp = document.querySelector('#' + b.dataset.go + ' .spine'); if (sp && !sp.closest('.file').classList.contains('open')) sp.click(); } filesBtn.focus(); }));
-    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.nb-wrap')) setMenu(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); filesBtn.focus(); } });
-    document.getElementById('navHome').addEventListener('click', () => window.hmIntro ? window.hmIntro.home() : document.querySelector('#cover .spine')?.click());
-    document.getElementById('navDesk').addEventListener('click', () => window.hmIntro ? window.hmIntro.desk() : null);
-  })();
-
-  // Cursor: label tag that names the folder or the action under the pointer
-  const tagc = document.getElementById('tagc'), tagL = document.getElementById('tagL');
-  if (matchMedia('(pointer: fine)').matches) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, y = 0, cx = 0, cy = 0, tilt = 0, last = '';
-    const say = t => { if (t !== last) { tagL.textContent = t; last = t; } };
-    addEventListener('pointermove', e => {
-      x = e.clientX; y = e.clientY; tagc.classList.add('live');
-      const t = e.target, a = t.closest('a, button, summary'), file = t.closest('.file');
-      tagc.classList.toggle('dark', !!((file && file.classList.contains('c-dark')) || t.closest('#intro')));
-      if (a) {
-        tagc.classList.add('act');
-        if (a.classList.contains('spine')) { const no = a.querySelector('.no'); say((a.getAttribute('aria-expanded') === 'true' ? 'Open ' : 'Pull ') + (no ? no.textContent : '')); }
-        else say(a.dataset.cursor || (a.matches('summary') ? 'Read' : a.target === '_blank' ? 'Open \u2197' : 'Go'));
-      } else {
-        tagc.classList.remove('act');
-        const no = file && file.querySelector('.spine .no'); say(no ? no.textContent : (t.closest('#intro') ? 'Locked' : 'Index'));
-      }
+  let G = {};
+  function geom() {
+    const W = innerWidth, small = W < 760;
+    const T = small ? 18 : 30, s = small ? 11 : Math.max(44, Math.min(60, W * .038));
+    const P = W - T - (N - 1) * s;
+    const w = (W - T) / N;
+    const B = small ? w : Math.max(70, Math.min(w, 190));
+    const H = innerHeight, tabH = small ? 96 : Math.min(170, H * .2);
+    const step = (H - 40 - tabH) / (N - 1);
+    G = { W, T, s, P, w, B, tabH, step };
+    const r = files.style;
+    r.setProperty('--P', P + 'px'); r.setProperty('--T', T + 'px'); r.setProperty('--B', B + 'px'); r.setProperty('--tabH', tabH + 'px');
+    pages.forEach((p, i) => p.style.setProperty('--tabTop', (14 + i * step) + 'px'));
+    fitBands();
+  }
+  // shrink a spine title until it fits between the label and the photo strip
+  function fitBands() {
+    $$('.band').forEach(b => {
+      const vt = $('.vt', b); vt.style.fontSize = ''; vt.style.marginBottom = '';
+      const strip = $('.strip', b);
+      const used = [...b.children].filter(c => c !== vt && c !== strip && getComputedStyle(c).display !== 'none').reduce((a, c) => a + c.offsetHeight, 0);
+      const avail = b.clientHeight - used - 60 - (strip ? strip.offsetHeight + 10 : 0);
+      const h = vt.scrollHeight, base = parseFloat(getComputedStyle(vt).fontSize);
+      if (h > avail && avail > 0) vt.style.fontSize = Math.floor(base * avail / h) + 'px';
+      if (strip) vt.style.marginBottom = (strip.offsetHeight + 10) + 'px';
     });
-    document.addEventListener('pointerleave', () => tagc.classList.remove('live'));
-    const loop = () => {
-      const k = reduce ? 1 : .22, px = cx;
-      cx += (x - cx) * k; cy += (y - cy) * k;
-      tilt += (Math.max(-14, Math.min(14, (cx - px) * 1.4)) - tilt) * .15;
-      tagc.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      tagc.style.setProperty('--tilt', (reduce ? 0 : tilt).toFixed(2) + 'deg');
-      requestAnimationFrame(loop);
-    };
-    loop();
   }
-  const toast = document.getElementById('toast');
-  document.getElementById('copy').addEventListener('click', () => {
-    const show = m => { toast.textContent = m; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); };
-    navigator.clipboard.writeText('Hailey.Miser1@gmail.com').then(() => show('Email copied'), () => show('Hailey.Miser1@gmail.com'));
+  function place(mode, k = 0, stagger = 0) {
+    const { W, T, s, P, w } = G;
+    pages.forEach((p, i) => {
+      let right;
+      if (mode === 'stack') right = W - T;
+      else if (mode === 'index') right = (i + 1) * w;
+      else right = i < k ? (i + 1) * s : i * s + P;
+      p.style.setProperty('--x', (right - P) + 'px');
+      p.style.setProperty('--dl', stagger ? (i * stagger) + 'ms' : '0ms');
+      p.classList.toggle('before', mode === 'open' && i < k);
+    });
+  }
+
+  function setBar() {
+    const open = state === 'open';
+    files.classList.toggle('idx', state === 'index');
+    files.classList.toggle('opn', open);
+    if (open) { pos.textContent = String(cur).padStart(2, '0') + ' / ' + String(N - 1).padStart(2, '0'); $('#prev').disabled = cur <= 0; $('#next').disabled = cur >= N - 1; }
+  }
+
+  function countUp(page) {
+    $$('[data-count]', page).forEach(el => {
+      const end = +el.dataset.count, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+      if (reduce) { el.textContent = pre + end + suf; return; }
+      const t0 = performance.now() + 450, dur = 1300;
+      const tick = t => { const q = Math.min(1, Math.max(0, (t - t0) / dur)); const e = 1 - Math.pow(1 - q, 3); el.textContent = pre + Math.round(end * e) + suf; if (q < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function showPage(k) {
+    pages.forEach((p, i) => { p.classList.toggle('cur', i === k); if (i !== k) p.classList.remove('shown'); });
+    const p = pages[k];
+    $('.inner', p).scrollTop = 0;
+    p.classList.remove('shown'); void p.offsetWidth; p.classList.add('shown');
+    countUp(p);
+    setTimeout(() => $('.inner', p).focus({ preventScroll: true }), 50);
+  }
+
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+  async function openFiles(target) {
+    if (busy) return; busy = true;
+    paintStrips(); geom();
+    document.body.classList.add('locked');
+    const r = lift.getBoundingClientRect();
+    files.style.transition = 'none';
+    files.style.transform = `translate(${r.left}px,${r.top}px) scale(${r.width / innerWidth},${r.height / innerHeight})`;
+    files.classList.remove('opened', 'hide-cover', 'ready', 'idx', 'opn');
+    pages.forEach(p => p.style.transition = 'none');
+    place('stack');
+    files.classList.add('on');
+    void files.offsetWidth;
+    pages.forEach(p => p.style.transition = '');
+    files.style.transition = reduce ? 'none' : 'transform 1s cubic-bezier(.72,0,.18,1)';
+    files.style.transform = 'none';
+    await wait(950);
+    files.classList.add('opened');
+    await wait(520);
+    state = 'index'; place('index', 0, 70); setBar();
+    await wait(800);
+    files.classList.add('hide-cover', 'ready');
+    busy = false;
+    if (target != null) go(target);
+  }
+
+  async function closeFiles() {
+    if (busy || state === 'closed') return; busy = true;
+    pages.forEach(p => p.classList.remove('cur', 'shown'));
+    files.classList.remove('ready', 'hide-cover', 'idx', 'opn');
+    place('stack', 0, 0);
+    await wait(650);
+    files.classList.remove('opened');
+    await wait(900);
+    const r = lift.getBoundingClientRect();
+    files.style.transition = reduce ? 'none' : 'transform .9s cubic-bezier(.72,0,.18,1), opacity .9s';
+    files.style.transform = `translate(${r.left}px,${r.top}px) scale(${r.width / innerWidth},${r.height / innerHeight})`;
+    await wait(900);
+    files.classList.remove('on'); files.style.transform = '';
+    document.body.classList.remove('locked');
+    state = 'closed'; cur = -1; busy = false;
+    lift.focus({ preventScroll: true });
+  }
+
+  function toIndex() {
+    if (state === 'closed') return openFiles();
+    pages.forEach(p => p.classList.remove('cur', 'shown'));
+    state = 'index'; cur = -1; place('index', 0, 30); setBar();
+  }
+
+  function go(k) {
+    if (typeof k === 'string') k = ids.indexOf(k);
+    if (k < 0 || k >= N) return;
+    if (state === 'closed') return openFiles(k);
+    if (busy) return;
+    state = 'open'; cur = k; place('open', k); setBar(); showPage(k);
+    history.replaceState(null, '', '#' + ids[k]);
+  }
+
+  /* ---------- wiring ---------- */
+  lift.addEventListener('click', () => openFiles());
+  note.addEventListener('click', () => openFiles());
+  pages.forEach((p, i) => p.addEventListener('click', e => {
+    if (state === 'index' || (state === 'open' && i !== cur)) { e.preventDefault(); go(i); }
+  }));
+  $$('[data-go]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); go(b.dataset.go); }));
+  $$('[data-desk]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); history.replaceState(null, '', location.pathname); closeFiles(); }));
+  $('[data-index]').addEventListener('click', () => { history.replaceState(null, '', '#files'); toIndex(); });
+  $('#prev').addEventListener('click', () => go(cur - 1));
+  $('#next').addEventListener('click', () => go(cur + 1));
+  $('#copy').addEventListener('click', async e => {
+    e.stopPropagation(); const b = e.currentTarget;
+    try { await navigator.clipboard.writeText('Hailey.Miser1@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Hailey.Miser1@gmail.com'; }
+    setTimeout(() => b.textContent = 'Copy email', 1800);
   });
+
+  addEventListener('keydown', e => {
+    if (state === 'closed') { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === note) openFiles(); return; }
+    if (e.key === 'Escape') { state === 'open' ? toIndex() : closeFiles(); }
+    else if (e.key === 'ArrowRight') { state === 'index' ? go(0) : go(Math.min(N - 1, cur + 1)); }
+    else if (e.key === 'ArrowLeft' && state === 'open') go(Math.max(0, cur - 1));
+  });
+
+  // horizontal trackpad swipes and touch swipes flip pages
+  let wheelLock = 0;
+  files.addEventListener('wheel', e => {
+    if (state !== 'open' || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.4 || Math.abs(e.deltaX) < 18) return;
+    const now = Date.now(); if (now < wheelLock) return; wheelLock = now + 900;
+    go(Math.max(0, Math.min(N - 1, cur + (e.deltaX > 0 ? 1 : -1))));
+  }, { passive: true });
+  let tx = 0, ty = 0;
+  files.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  files.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (state === 'open') go(Math.max(0, Math.min(N - 1, cur + (dx < 0 ? 1 : -1))));
+    else if (state === 'index' && dx < 0) go(0);
+  }, { passive: true });
+
+  let rz;
+  addEventListener('resize', () => {
+    clearTimeout(rz);
+    rz = setTimeout(() => {
+      layoutDesk(); buildName(); onScroll();
+      if (state !== 'closed') { paintStrips(); geom(); pages.forEach(p => p.style.transition = 'none'); state === 'open' ? place('open', cur) : place('index'); void files.offsetWidth; pages.forEach(p => p.style.transition = ''); }
+    }, 120);
+  });
+
+  layoutDesk(); onScroll();
+  document.fonts.ready.then(buildName);
+  buildName();
+
+  // optional photos: any .ph with a data-src that exists gets its image
+  $$('.ph[data-src]').forEach(ph => {
+    const img = new Image(); img.alt = ph.textContent.trim(); img.loading = 'lazy';
+    img.onload = () => { ph.innerHTML = ''; ph.appendChild(img); };
+    img.src = ph.dataset.src;
+  });
+
+  // deep links: #files, or a file id such as #results
+  const h = location.hash.slice(1);
+  if (h === 'files') setTimeout(() => openFiles(), 300);
+  else if (ids.includes(h)) setTimeout(() => openFiles(ids.indexOf(h)), 300);
+  $$('.inner').forEach(i => i.tabIndex = -1);
 })();
 </script>
 </body>

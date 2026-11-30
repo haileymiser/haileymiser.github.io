@@ -1,28 +1,23 @@
 # Hailey Miser · Portfolio
 
-My portfolio website: a drawer of index-tab files. Each section is a folder you open by its tab.
+My portfolio website. The front page is a photo of my desk with my name across it; the folders on the desk open into a full-screen set of file dividers.
 
-Everything lives in one file, `index.html`. Photos go in the `images/` folder.
+Everything lives in one file, `index.html`. Photos go in the `images/` folder and the display fonts in `fonts/`.
 
 ## See it live
-
-The site is live at:
 
 https://haileymiser.github.io
 
 Every change saved to `main` goes live in about a minute.
 
-## Opening animation
+## How it works
 
-Visitors start on a photo of a vintage walnut desk (`images/desk-wide-*.jpg` on wide screens, `images/desk-tall-*.jpg` on phones, full resolution). Clicking the stack of files (or "Open the files") zooms in and tilts to an overhead photo of the desk (`images/desk-top-*.jpg`), where the eight folders sit in a stack on the clear desk and then spread out. Clicking a folder opens that section.
+- **Front page.** The desk photo fills the screen (`images/desk-landscape.jpg` on wide screens, `images/desk-portrait.jpg` on phones). Scrolling moves only the name; the desk stays still. Once the name is gone, a note points to the folders.
+- **Opening the files.** Clicking the folders zooms them to full screen, the cover swings open, and eight dividers fan out. Click a divider (or its tab) to open it.
+- **Flipping through.** Use the tabs, the Prev / Next buttons, the arrow keys, or a sideways swipe. Escape goes back to all files, then back to the desk.
+- **Links to a file.** `#files` opens straight to the dividers; `#results`, `#cases`, `#design`, `#ama`, `#experience`, `#about` and `#contact` open that file.
 
-- It plays once per visit. The **Home** button in the bottom bar replays it any time.
-- Links that go straight to a folder (like `https://haileymiser.github.io/#ama`) skip the intro.
-- To use a different opening photo, replace the files in `images/` with the same names. If the file stack is somewhere else in the new photo, the pin position is set in `index.html`: search for `FX = tall ?`.
-
-## Navigation bar
-
-A bar at the bottom of the portfolio has **Home** (the opening photo), **Desk** (pick another folder) and **All files** (a menu of every section). Its labels are in `index.html`: search for `class="hm-nav"`.
+To use a different desk photo, replace the two files in `images/` with the same names. If the folders sit somewhere else in the new photo, update their position in `index.html`: search for `const SCENES`.
 
 ## Edit text
 
@@ -30,46 +25,38 @@ A bar at the bottom of the portfolio has **Home** (the opening photo), **Desk** 
 2. Search (Ctrl/Cmd + F) for the words you want to change and type over them.
 3. Click **Commit changes**.
 
-Each folder starts with a comment, so you can jump straight to it:
+Each file starts with a comment, so you can jump straight to it:
 
-| Folder | Search for |
+| File | Search for |
 |---|---|
-| Cover | `<!-- 00 Cover -->` |
-| Results | `<!-- 01 Results -->` |
-| Case studies | `<!-- 02 Case studies -->` |
-| Social & design | `<!-- 03 Social media + graphic design -->` |
+| Index | `<!-- 00 INDEX -->` |
+| Results | `<!-- 01 RESULTS -->` |
+| Case studies | `<!-- 02 CASES -->` |
+| Social & design | `<!-- 03 DESIGN -->` |
 | AMA spotlight | `<!-- 04 AMA -->` |
-| Experience | `<!-- 05 Experience -->` |
-| About | `<!-- 06 About -->` |
-| Contact | `<!-- 07 Contact -->` |
-
-Lines marked `class="todo"` are notes for details still to add. Replace the text, or delete the whole `<p class="todo">…</p>` line.
+| Experience | `<!-- 05 EXPERIENCE -->` |
+| About | `<!-- 06 ABOUT -->` |
+| Contact | `<!-- 07 CONTACT -->` |
 
 ## Add a photo
 
-1. Upload the photo to the `images/` folder (Add file → Upload files). Use short names without spaces, like `ama-board.jpg`.
-2. In `index.html`, find the placeholder, for example:
-   ```html
-   <div class="ph r43"><span>IMG_01<small>Chapter or board photo · 4:3</small></span></div>
-   ```
-3. Replace the `<span>…</span>` part with your image:
-   ```html
-   <div class="ph r43"><img src="images/ama-board.jpg" alt="AMA executive board at FSU"></div>
-   ```
+Every photo frame already looks for a file in `images/`. Upload a JPG with the matching name (Add file → Upload files) and it appears; until then the frame shows its label. Photos are cropped to fit, so any size works.
 
-The frame crops the photo to fit, so any size works. Placeholder shapes: `r34` portrait 3:4, `r45` social post 4:5, `r43` landscape 4:3, `r11` square, `r916` story 9:16, `r169` banner 16:9.
+| File name | Where it shows | Shape |
+|---|---|---|
+| `portrait.jpg` | Index, portrait | 3:4 |
+| `case-mlb.jpg` | Case studies, Deloitte x MLB | 4:3 |
+| `case-harvard.jpg` | Case studies, Harvard Global | 4:3 |
+| `case-hormel.jpg` | Case studies, Hormel | 4:3 |
+| `case-ama-intl.jpg` | Case studies, AMA International | 4:3 |
+| `case-ama-internal.jpg` | Case studies, AMA internal | 4:3 |
+| `design-1.jpg` … `design-8.jpg` | Social & design wall | 4:5, 9:16, 1:1, 4:5, 16:9, 1:1, 4:5, 9:16 |
+| `ama-1.jpg` … `ama-3.jpg` | AMA at FSU | 4:3 |
 
 ## Change colors
 
-The nine palette colors are at the top of the `<style>` section:
+Every color is sampled from the desk photo and listed at the top of the `<style>` section (`--walnut`, `--burgundy`, `--manila`, `--cream` and so on). Change a value there and it updates everywhere.
 
-```css
---cream:#E3E1B8; --olive:#919439; --moss:#484A1C; --cocoa:#4E2A1A; --oat:#E5D7CA;
---umber:#372318; --wine:#5B0B22; --rose:#A4595D; --blush:#DAA9AA;
-```
+## Fonts
 
-Change a value there and it updates everywhere.
-
-## Design file
-
-The matching Figma design (colors, type styles, components, desktop and phone layouts) is in Figma: Portfolio folder → **Hailey Miser Portfolio**.
+Names and headings use Mallo Bold, numbers and small headings use Ruya, and body text uses Montserrat (from Google Fonts). Mallo Bold and Ruya are free **personal-use** downloads; Ruya's licence counts websites as commercial use. Commercial licences: roomspacecreativelab.com (Mallo Bold) and pekotype.com (Ruya).
