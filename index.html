@@ -221,6 +221,7 @@ body.locked{overflow:hidden}
   box-shadow:0 1px 1px rgba(0,0,0,.14),8px 18px 30px -10px rgba(15,8,4,.6)}
 .print.has-deck:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .print.has-deck figcaption{right:96px}
+.print.has-deck[data-deck-label] figcaption{right:128px}
 .print .deck-tag{position:absolute;right:12px;bottom:8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);white-space:nowrap}
 .print .deck-tag i{font-style:normal;display:inline-block;transition:transform .35s var(--out)}
 .print.has-deck:hover .deck-tag i{transform:translate(2px,-2px)}
@@ -521,14 +522,18 @@ body.locked{overflow:hidden}
           <div><span class="num">1 yr</span><small>brand + content plan</small></div>
         </div>
         <div class="wall">
+          <figure class="print rv" style="--r:-.6deg;--ar:4/5"><div class="ph" data-src="images/design-3.jpg"><span>Meet the Board of Trustees</span></div><figcaption>Board of Trustees · Student Foundation</figcaption></figure>
+          <figure class="print rv" data-deck="decks/design-great-give.pdf" data-deck-label="View carousel" style="--r:-1.1deg;--ar:4/5"><div class="ph"><span>Great Give carousel</span></div><figcaption>Great Give</figcaption></figure>
+          <figure class="print rv" style="--r:1.2deg;--ar:9/16"><div class="ph" data-src="images/design-2.jpg"><span>Dollar Week story</span></div><figcaption>Dollar Week story · Student Foundation</figcaption></figure>
+          <figure class="print rv" style="--r:1.3deg;--ar:4/5"><div class="ph" data-src="images/design-8.jpg"><span>Meet the Board of Directors</span></div><figcaption>Board of Directors · Student Foundation</figcaption></figure>
+          <figure class="print rv" data-deck="decks/design-four-words.pdf" data-deck-label="View carousel" style="--r:-.9deg;--ar:4/5"><div class="ph"><span>Four words carousel</span></div><figcaption>Four words</figcaption></figure>
+          <figure class="print rv" style="--r:-1.3deg;--ar:4/5"><div class="ph" data-src="images/design-donut-delivery.jpg"><span>Donut Delivery</span></div><figcaption>Donut Delivery · Student Foundation</figcaption></figure>
+          <figure class="print rv" data-deck="decks/design-intern-spotlight.pdf" data-deck-label="View carousel" style="--r:1.4deg;--ar:4/5"><div class="ph"><span>Intern Spotlight carousel</span></div><figcaption>Intern Spotlight</figcaption></figure>
+          <figure class="print rv" style="--r:.9deg;--ar:4/5"><div class="ph" data-src="images/design-open-doors.jpg"><span>Open Doors: A First-Gen Experience</span></div><figcaption>Open Doors · Student Foundation</figcaption></figure>
           <figure class="print rv" style="--r:-1.6deg;--ar:4/5"><div class="ph" data-src="images/design-1.jpg"><span>Campaign post</span></div><figcaption>Campaign post · Seminole Solutions</figcaption></figure>
-          <figure class="print rv" style="--r:1.2deg;--ar:9/16"><div class="ph" data-src="images/design-2.jpg"><span>Story series</span></div><figcaption>Story series · Student Foundation</figcaption></figure>
-          <figure class="print rv" style="--r:-.6deg;--ar:1/1"><div class="ph" data-src="images/design-3.jpg"><span>Event graphic</span></div><figcaption>Event graphic · Student Foundation</figcaption></figure>
           <figure class="print rv" style="--r:1.8deg;--ar:4/5"><div class="ph" data-src="images/design-4.jpg"><span>Promotion flyer</span></div><figcaption>Promotion flyer · Seminole Solutions</figcaption></figure>
-          <figure class="print rv" style="--r:-1.1deg;--ar:16/9"><div class="ph" data-src="images/design-5.jpg"><span>Website banner</span></div><figcaption>Website banner · Student Foundation</figcaption></figure>
           <figure class="print rv" style="--r:.7deg;--ar:1/1"><div class="ph" data-src="images/design-6.jpg"><span>Re-brand asset</span></div><figcaption>Re-brand · College of Business</figcaption></figure>
           <figure class="print rv" style="--r:-1.9deg;--ar:4/5"><div class="ph" data-src="images/design-7.jpg"><span>Social carousel</span></div><figcaption>Carousel · Seminole Solutions</figcaption></figure>
-          <figure class="print rv" style="--r:1.3deg;--ar:9/16"><div class="ph" data-src="images/design-8.jpg"><span>Donor highlight</span></div><figcaption>Donor highlight · Student Foundation</figcaption></figure>
         </div>
       </div>
       <div class="band"><div class="meta"><span>Graphic Design</span></div><div class="vt">Media &amp; design</div></div>
@@ -1004,7 +1009,7 @@ body.locked{overflow:hidden}
 
   // optional photos: any .ph with a data-src that exists gets its image
   $$('.ph[data-src]').forEach(ph => {
-    const img = new Image(); img.alt = ph.textContent.trim(); img.loading = 'lazy';
+    const img = new Image(); img.alt = ph.textContent.trim(); img.decoding = 'async';
     img.onload = () => { ph.innerHTML = ''; ph.appendChild(img); };
     img.src = ph.dataset.src;
   });
@@ -1064,11 +1069,11 @@ body.locked{overflow:hidden}
   document.querySelectorAll('.print[data-deck]').forEach(async fig => {
     const url = fig.dataset.deck;
     try { const r = await fetch(url, { method: 'HEAD' }); if (!r.ok) return; } catch { return; }
-    const caseTitle = fig.closest('.case')?.querySelector('h3')?.textContent || 'Presentation';
+    const caseTitle = fig.closest('.case')?.querySelector('h3')?.textContent || fig.querySelector('figcaption')?.textContent || 'Presentation';
     fig.classList.add('has-deck');
     fig.tabIndex = 0; fig.setAttribute('role', 'button');
     fig.setAttribute('aria-label', 'View the deck: ' + caseTitle);
-    fig.insertAdjacentHTML('beforeend', '<span class="deck-tag">View deck <i>↗</i></span>');
+    fig.insertAdjacentHTML('beforeend', `<span class="deck-tag">${fig.dataset.deckLabel || 'View deck'} <i>↗</i></span>`);
     fig.addEventListener('click', e => { e.stopPropagation(); open(fig, url, caseTitle); });
     fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open(fig, url, caseTitle); } });
     // the first slide becomes the photo on the frame

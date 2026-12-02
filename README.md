@@ -50,7 +50,9 @@ Every photo frame already looks for a file in `images/`. Upload a JPG with the m
 | `case-hormel.jpg` | Case studies, HEMA Hormel | 4:3 |
 | `case-ama-intl.jpg` | Case studies, Deloitte X Adobe | 4:3 |
 | `case-templeton.jpg` | Case studies, Templeton Business Ethics | 4:3 |
-| `design-1.jpg` … `design-8.jpg` | Media & design wall | 4:5, 9:16, 1:1, 4:5, 16:9, 1:1, 4:5, 9:16 |
+| `design-1.jpg`, `design-4.jpg`, `design-6.jpg`, `design-7.jpg` | Media & design, Seminole Solutions (campaign post, promotion flyer, re-brand, carousel) | 4:5, 4:5, 1:1, 4:5 |
+| `design-2.jpg`, `design-3.jpg`, `design-8.jpg`, `design-donut-delivery.jpg`, `design-open-doors.jpg` | Media & design, Student Foundation posts | already added |
+| `decks/design-*.pdf` | Media & design carousels (Great Give, Four words, Intern Spotlight) | already added; each opens to flip through |
 | `seminole-1.jpg` … `seminole-3.jpg` | Seminole Solutions | 4:3 |
 | `ama-1.jpg` … `ama-3.jpg` | AMA at FSU | 4:3 |
 
