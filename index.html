@@ -286,6 +286,12 @@ body.locked{overflow:hidden}
 .stats div+div{padding-left:14px;border-left:1px solid color-mix(in srgb,currentColor 28%,transparent)}
 .stats .num{font-size:clamp(32px,3.4vw,54px)}
 .stats small{display:block;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;opacity:.78;line-height:1.35}
+.dsec{margin-top:clamp(44px,8vh,84px);padding-top:clamp(20px,3vh,28px);border-top:1.5px solid currentColor}
+.dsec-head{display:flex;align-items:baseline;gap:clamp(14px,2vw,26px);margin-bottom:14px}
+.dsec-head .num{font-size:clamp(34px,3.6vw,58px);color:var(--burgundy)}
+.dsec-head h3{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.4vw,54px);line-height:.95;text-transform:uppercase}
+.dsec .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dsec .wall{margin-top:clamp(26px,4vh,44px)}
 .wall{margin-top:clamp(34px,6vh,64px);columns:4 200px;column-gap:clamp(18px,2.4vw,34px)}
 .wall .print{break-inside:avoid;margin-bottom:clamp(22px,3vw,38px)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -374,6 +380,8 @@ body.locked{overflow:hidden}
   .stats div:nth-child(3){padding-left:0;border-left:0}
   .stats div:nth-child(n+3){border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
   .wall{columns:2 120px}
+  .dsec .stats{grid-template-columns:1fr 1fr}
+  .dsec-head{gap:12px}
   .tl li{grid-template-columns:1fr;gap:4px}
   .head{flex-direction:column;gap:4px}
   .under{flex-direction:column;align-items:flex-start}
@@ -514,22 +522,35 @@ body.locked{overflow:hidden}
           <p class="lede rv">Campaign graphics, short-form content and brand assets for Seminole Solutions and The Student Foundation at FSU, made in Figma, Photoshop, Lightroom and Canva.</p>
           <div class="tools rv"><span class="tape" style="--r:-1deg">Figma</span><span class="tape" style="--r:.8deg">Photoshop</span><span class="tape" style="--r:-.4deg">Lightroom</span><span class="tape" style="--r:1.2deg">Canva</span></div>
         </div>
-        <div class="stats rv">
-          <div><span class="num" data-count="250" data-suf="K">250K</span><small>impressions · Student Foundation</small></div>
-          <div><span class="num">6,000+</span><small>students reached · Seminole Solutions</small></div>
-          <div><span class="num" data-count="40" data-pre="+" data-suf="%">+40%</span><small>sales lift from promotions</small></div>
-          <div><span class="num">1 yr</span><small>brand + content plan</small></div>
-        </div>
-        <div class="wall">
-          <figure class="print rv" style="--r:-1.6deg;--ar:4/5"><div class="ph" data-src="images/design-1.jpg"><span>Campaign post</span></div><figcaption>Campaign post · Seminole Solutions</figcaption></figure>
-          <figure class="print rv" style="--r:1.2deg;--ar:9/16"><div class="ph" data-src="images/design-2.jpg"><span>Story series</span></div><figcaption>Story series · Student Foundation</figcaption></figure>
-          <figure class="print rv" style="--r:-.6deg;--ar:1/1"><div class="ph" data-src="images/design-3.jpg"><span>Event graphic</span></div><figcaption>Event graphic · Student Foundation</figcaption></figure>
-          <figure class="print rv" style="--r:1.8deg;--ar:4/5"><div class="ph" data-src="images/design-4.jpg"><span>Promotion flyer</span></div><figcaption>Promotion flyer · Seminole Solutions</figcaption></figure>
-          <figure class="print rv" style="--r:-1.1deg;--ar:16/9"><div class="ph" data-src="images/design-5.jpg"><span>Website banner</span></div><figcaption>Website banner · Student Foundation</figcaption></figure>
-          <figure class="print rv" style="--r:.7deg;--ar:1/1"><div class="ph" data-src="images/design-6.jpg"><span>Re-brand asset</span></div><figcaption>Re-brand · College of Business</figcaption></figure>
-          <figure class="print rv" style="--r:-1.9deg;--ar:4/5"><div class="ph" data-src="images/design-7.jpg"><span>Social carousel</span></div><figcaption>Carousel · Seminole Solutions</figcaption></figure>
-          <figure class="print rv" style="--r:1.3deg;--ar:9/16"><div class="ph" data-src="images/design-8.jpg"><span>Donor highlight</span></div><figcaption>Donor highlight · Student Foundation</figcaption></figure>
-        </div>
+        <section class="dsec">
+          <div class="dsec-head rv"><span class="num">01</span><div><h3>Seminole Solutions</h3><p class="who">Senior Account Manager, Co-President · 2025–now</p></div></div>
+          <p class="lede rv">On-campus promotions, campaign graphics and the Herbert Wertheim College of Business re-brand.</p>
+          <div class="stats rv">
+            <div><span class="num">6,000+</span><small>students reached</small></div>
+            <div><span class="num" data-count="40" data-pre="+" data-suf="%">+40%</span><small>sales lift from promotions</small></div>
+            <div><span class="num" data-count="1">1</span><small>college re-brand</small></div>
+          </div>
+          <div class="wall">
+          <figure class="print rv" style="--r:-1.6deg;--ar:4/5"><div class="ph" data-src="images/seminole-design-1.jpg"><span>Campaign post</span></div><figcaption>Campaign post</figcaption></figure>
+          <figure class="print rv" style="--r:1.8deg;--ar:4/5"><div class="ph" data-src="images/seminole-design-2.jpg"><span>Promotion flyer</span></div><figcaption>Promotion flyer</figcaption></figure>
+          <figure class="print rv" style="--r:.7deg;--ar:1/1"><div class="ph" data-src="images/seminole-design-3.jpg"><span>Re-brand asset</span></div><figcaption>College of Business re-brand</figcaption></figure>
+          <figure class="print rv" style="--r:-1.9deg;--ar:4/5"><div class="ph" data-src="images/seminole-design-4.jpg"><span>Social carousel</span></div><figcaption>Social carousel</figcaption></figure>
+          </div>
+        </section>
+        <section class="dsec">
+          <div class="dsec-head rv"><span class="num">02</span><div><h3>The Student Foundation</h3><p class="who">Director of Marketing · 2026–now</p></div></div>
+          <p class="lede rv">A year of digital, short-form and web content, with the site tested on data to lift engagement and conversion.</p>
+          <div class="stats rv">
+            <div><span class="num" data-count="250" data-suf="K">250K</span><small>impressions</small></div>
+            <div><span class="num">1 yr</span><small>brand + content plan</small></div>
+          </div>
+          <div class="wall">
+          <figure class="print rv" style="--r:1.2deg;--ar:9/16"><div class="ph" data-src="images/sf-design-1.jpg"><span>Story series</span></div><figcaption>Story series</figcaption></figure>
+          <figure class="print rv" style="--r:-.6deg;--ar:1/1"><div class="ph" data-src="images/sf-design-2.jpg"><span>Event graphic</span></div><figcaption>Event graphic</figcaption></figure>
+          <figure class="print rv" style="--r:-1.1deg;--ar:16/9"><div class="ph" data-src="images/sf-design-3.jpg"><span>Website banner</span></div><figcaption>Website banner</figcaption></figure>
+          <figure class="print rv" style="--r:1.3deg;--ar:9/16"><div class="ph" data-src="images/sf-design-4.jpg"><span>Donor highlight</span></div><figcaption>Donor highlight</figcaption></figure>
+          </div>
+        </section>
       </div>
       <div class="band"><div class="meta"><span>Graphic Design</span></div><div class="vt">Media &amp; design</div></div>
       <div class="tab"><span>File_02 <b>// Design</b></span></div>
