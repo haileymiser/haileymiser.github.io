@@ -303,6 +303,53 @@ body.locked{overflow:hidden}
 .ama-blocks p{margin-top:8px;font-size:15px;opacity:.9}
 .c-walnut .num{color:var(--cream)}
 
+/* ---------- notebook page with sticky notes (Seminole: what I did) ---------- */
+.notebook{position:relative;margin-top:clamp(40px,7vh,72px);padding:clamp(54px,7vh,76px) clamp(22px,4vw,56px) clamp(44px,6vh,64px) clamp(70px,8vw,112px);
+  background:#fbf8f1;color:var(--ink);border-radius:3px;transform:rotate(-.6deg);
+  box-shadow:0 1px 1px rgba(0,0,0,.12),0 18px 40px -18px rgba(25,12,5,.55),inset 0 0 60px rgba(160,120,70,.08);
+  background-image:linear-gradient(transparent calc(100% - 1px),rgba(110,140,170,.38) calc(100% - 1px)),
+    linear-gradient(90deg,transparent clamp(52px,6vw,90px),rgba(176,60,70,.5) clamp(52px,6vw,90px),rgba(176,60,70,.5) calc(clamp(52px,6vw,90px) + 1.5px),transparent calc(clamp(52px,6vw,90px) + 1.5px));
+  background-size:100% 32px,100% 100%;background-position:0 clamp(40px,6vh,60px),0 0}
+.notebook::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--fibers);mix-blend-mode:multiply;opacity:.35;pointer-events:none}
+.notebook .holes{position:absolute;left:clamp(16px,2vw,28px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around;padding:40px 0}
+.notebook .holes i{display:block;width:18px;height:18px;border-radius:50%;background:var(--manila);box-shadow:inset 1px 2px 3px rgba(60,35,15,.45)}
+.c-manila .notebook .holes i{background:#d9b77f}
+.nb-title{position:relative;font-family:var(--alt);font-size:clamp(26px,2.6vw,40px);line-height:1;color:#2c4a6e;margin-bottom:clamp(20px,3vh,30px)}
+.nb-title small{display:block;margin-top:8px;font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.6}
+.nb-role{position:relative;display:inline-block;margin:clamp(14px,2vh,22px) 0 18px;padding:5px 14px 4px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cream);background:var(--burgundy);transform:rotate(-1.5deg);box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.notes{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(26px,3vw,40px) clamp(22px,2.6vw,34px);margin-bottom:clamp(10px,2vh,20px)}
+.note-card{--bg:#f3df9e;--tilt:-2deg;position:relative;padding:30px 20px 24px;background:var(--bg);color:var(--ink);min-height:180px;
+  font-size:15px;line-height:1.5;font-weight:500;transform:rotate(var(--tilt));
+  box-shadow:0 1px 1px rgba(0,0,0,.1),3px 12px 18px -10px rgba(40,22,8,.55);
+  background-image:linear-gradient(170deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%),linear-gradient(0deg,rgba(0,0,0,.05),rgba(0,0,0,0) 22%)}
+.note-card::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.08) 50%,rgba(255,255,255,.35) 60%,rgba(0,0,0,.06));}
+.note-card b{display:block;margin-bottom:8px;font-family:var(--alt);font-size:clamp(28px,2.6vw,38px);line-height:.95;font-weight:400;color:var(--burgundy)}
+.note-card.c2{--bg:#e8c3bb}.note-card.c3{--bg:#cfdbe2}.note-card.c4{--bg:#e6dcc6}
+/* fasteners */
+.pin{position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#f2a1a1,#a8323d 55%,#6e1622);box-shadow:2px 5px 5px rgba(0,0,0,.35)}
+.pin::after{content:"";position:absolute;left:9px;top:16px;width:2px;height:8px;background:linear-gradient(#999,#666);transform:rotate(18deg);opacity:.7}
+.pin.blue{background:radial-gradient(circle at 35% 30%,#b9d0ee,#3d6aa8 55%,#22406e)}
+.pin.gold{background:radial-gradient(circle at 35% 30%,#fbe7b0,#c99a32 55%,#8a6416)}
+.tape{position:absolute;top:-13px;left:50%;width:96px;height:26px;margin-left:-48px;transform:rotate(-4deg);z-index:2;
+  background:rgba(214,196,160,.68);box-shadow:0 1px 2px rgba(0,0,0,.12);
+  clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
+.tape.stripe{background:repeating-linear-gradient(45deg,rgba(176,60,70,.55) 0 7px,rgba(251,248,241,.6) 7px 14px)}
+.clip{position:absolute;top:-22px;right:18px;width:22px;height:58px;z-index:2;transform:rotate(8deg);
+  border:2.5px solid #8d9196;border-radius:11px;box-shadow:1px 2px 2px rgba(0,0,0,.2)}
+.clip::before{content:"";position:absolute;left:4px;right:4px;top:5px;bottom:12px;border:2.5px solid #8d9196;border-top:0;border-radius:0 0 7px 7px}
+/* scribble underline under the role tag, drawn in */
+.nb-scribble{display:block;width:140px;height:12px;margin-top:-4px}
+.nb-scribble path{stroke:#2c4a6e;stroke-width:2;fill:none;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.1s var(--out) .2s}
+.notebook.in .nb-scribble path{stroke-dashoffset:0}
+/* notes press on one by one */
+.note-card{opacity:0;transform:rotate(calc(var(--tilt) - 6deg)) translateY(-26px) scale(1.04);transition:opacity .45s var(--out),transform .7s cubic-bezier(.2,1.3,.4,1);transition-delay:calc(var(--n,0)*140ms)}
+.notebook.in .note-card{opacity:1;transform:rotate(var(--tilt))}
+.note-card:hover{transform:rotate(0deg) translateY(-4px) scale(1.02);transition-delay:0s;z-index:3}
+@media (max-width:760px){.notebook{padding:56px 18px 36px 52px;transform:none}.notes{grid-template-columns:1fr}.notebook .holes{left:12px}.notebook .holes i{width:14px;height:14px}}
+@media (prefers-reduced-motion:reduce){.note-card{opacity:1;transform:rotate(var(--tilt))}.nb-scribble path{stroke-dashoffset:0}}
+
 /* 05 experience */
 .tl{margin-top:clamp(26px,5vh,52px);border-top:1.5px solid currentColor}
 .tl li{display:grid;grid-template-columns:150px 1.2fr 2fr 70px;gap:20px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);align-items:baseline;transition:background .3s}
@@ -559,14 +606,21 @@ body.locked{overflow:hidden}
           <div><span class="num" data-count="3">3</span><small>leadership positions</small></div>
           <div><span class="num" data-count="200" data-pre="+" data-suf="%">+200%</span><small>increase in client relationships</small></div>
         </div>
-        <div class="ama-blocks">
-          <div class="rv"><figure class="print" style="--r:-1.2deg;--ar:4/3"><div class="ph" data-src="images/seminole-1.jpg"><span>Promotion or event photo</span></div><figcaption>On-campus promotion</figcaption></figure>
-            <h4>Brand activation</h4><h3>Promotions that reached 6,000+ students</h3><p>Planned and ran on-campus promotions that lifted sales 40%.</p></div>
-          <div class="rv"><figure class="print" style="--r:1.1deg;--ar:4/3"><div class="ph" data-src="images/seminole-2.jpg"><span>Re-brand work</span></div><figcaption>College of Business re-brand</figcaption></figure>
-            <h4>Re-brand</h4><h3>Herbert Wertheim College of Business</h3><p>Led the re-brand of the college.</p></div>
-          <div class="rv"><figure class="print" style="--r:-.6deg;--ar:4/3"><div class="ph" data-src="images/seminole-3.jpg"><span>Team photo</span></div><figcaption>The team</figcaption></figure>
-            <h4>Leadership</h4><h3>Account Coordinator to Co-President</h3><p>Grew from Account Coordinator to Senior Account Manager and Co-President.</p></div>
-        </div>
+        <section class="notebook" aria-labelledby="nbTitle">
+          <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 class="nb-title" id="nbTitle">What I did<small>Seminole Solutions · notes</small></h3>
+
+          <span class="nb-role">President</span>
+          <svg class="nb-scribble" viewBox="0 0 140 12" aria-hidden="true"><path d="M2 8 C 30 2, 60 12, 90 5 S 130 6, 138 4"/></svg>
+          <div class="notes">
+            <div class="note-card" style="--tilt:-2.2deg;--n:0"><span class="pin" aria-hidden="true"></span>
+              <b>Clients</b>Focused on client acquisition, bringing on small businesses in Tallahassee and in college towns across the U.S.</div>
+            <div class="note-card c2" style="--tilt:1.8deg;--n:1"><span class="tape" aria-hidden="true"></span>
+              <b>11 contracts</b>Sold our agency and wrote 11 contracts, which led to raising 11 teams of 10+ students each.</div>
+            <div class="note-card c3" style="--tilt:-1deg;--n:2"><span class="clip" aria-hidden="true"></span>
+              <b>$25,000+</b>Raised over $25,000 during my time as President.</div>
+          </div>
+        </section>
       </div>
       <div class="band"><div class="meta"><span>Spotlight</span></div><div class="vt">Seminole Solutions</div></div>
       <div class="tab"><span>File_03 <b>// Spotlight</b></span></div>
@@ -1012,6 +1066,12 @@ body.locked{overflow:hidden}
   layoutDesk(); onScroll();
   document.fonts.ready.then(buildName);
   buildName();
+
+  // notebook notes press on when the page scrolls them into view
+  if ('IntersectionObserver' in window) {
+    const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); nio.unobserve(e.target); } }), { threshold: .2 });
+    $$('.notebook').forEach(n => nio.observe(n));
+  } else $$('.notebook').forEach(n => n.classList.add('in'));
 
   // looping story videos play only while visible
   if (!reduce && 'IntersectionObserver' in window) {
