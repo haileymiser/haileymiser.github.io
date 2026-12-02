@@ -50,8 +50,7 @@ Every photo frame already looks for a file in `images/`. Upload a JPG with the m
 | `case-hormel.jpg` | Case studies, HEMA Hormel | 4:3 |
 | `case-ama-intl.jpg` | Case studies, Deloitte X Adobe | 4:3 |
 | `case-templeton.jpg` | Case studies, Templeton Business Ethics | 4:3 |
-| `seminole-design-1.jpg` … `seminole-design-4.jpg` | Media & design, Seminole Solutions | 4:5, 4:5, 1:1, 4:5 |
-| `sf-design-1.jpg` … `sf-design-4.jpg` | Media & design, Student Foundation | 9:16, 1:1, 16:9, 9:16 |
+| `design-1.jpg` … `design-8.jpg` | Media & design wall | 4:5, 9:16, 1:1, 4:5, 16:9, 1:1, 4:5, 9:16 |
 | `seminole-1.jpg` … `seminole-3.jpg` | Seminole Solutions | 4:3 |
 | `ama-1.jpg` … `ama-3.jpg` | AMA at FSU | 4:3 |
 
