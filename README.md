@@ -54,6 +54,23 @@ Every photo frame already looks for a file in `images/`. Upload a JPG with the m
 | `seminole-1.jpg` … `seminole-3.jpg` | Seminole Solutions | 4:3 |
 | `ama-1.jpg` … `ama-3.jpg` | AMA at FSU | 4:3 |
 
+## Add a presentation to a case study
+
+Each case study's photo frame can open its whole PowerPoint in a small window that visitors flip through.
+
+1. In PowerPoint, choose **File → Save As (or Export) → PDF**.
+2. Upload the PDF to the `decks/` folder with the matching name.
+
+| File name | Case study |
+|---|---|
+| `case-mlb.pdf` | ICC Deloitte X MLB |
+| `case-harvard.pdf` | Harvard Global Case Competition |
+| `case-hormel.pdf` | Hormel Foods HEMA |
+| `case-ama-intl.pdf` | AMA International |
+| `case-ama-internal.pdf` | AMA internal competitions |
+
+Once a deck is there, its frame shows the first slide with a "View deck" label. Clicking it opens the slides with arrows, the keyboard (← →) or a swipe, plus a link to the full PDF. Cases without a PDF keep their photo frame. The slide viewer uses PDF.js (Apache 2.0), kept in `lib/pdfjs/`.
+
 ## Change colors
 
 Every color is sampled from the desk photo and listed at the top of the `<style>` section (`--walnut`, `--burgundy`, `--manila`, `--cream` and so on). Change a value there and it updates everywhere.

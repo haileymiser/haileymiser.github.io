@@ -215,6 +215,45 @@ body.locked{overflow:hidden}
 .print .ph span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(42,28,20,.55)}
 .print figcaption{position:absolute;left:12px;right:12px;bottom:9px;font-size:11.5px;font-style:italic;color:#5a463a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* ---------- case decks: a print that opens the whole presentation ---------- */
+.print.has-deck{cursor:pointer;transition:transform .35s var(--out),box-shadow .35s var(--out)}
+.print.has-deck:hover,.print.has-deck:focus-visible{transform:rotate(0deg) translateY(-5px) scale(1.015);
+  box-shadow:0 1px 1px rgba(0,0,0,.14),8px 18px 30px -10px rgba(15,8,4,.6)}
+.print.has-deck:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.print.has-deck figcaption{right:96px}
+.print .deck-tag{position:absolute;right:12px;bottom:8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);white-space:nowrap}
+.print .deck-tag i{font-style:normal;display:inline-block;transition:transform .35s var(--out)}
+.print.has-deck:hover .deck-tag i{transform:translate(2px,-2px)}
+.case .print{align-self:start}
+.print .ph canvas.deck-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.deck{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.deck[hidden]{display:none}
+.deck-back{position:absolute;inset:0;background:rgba(20,11,6,.72);opacity:0;transition:opacity .35s var(--out)}
+.deck.on .deck-back{opacity:1}
+.deck-win:focus{outline:none}
+.deck-win{position:relative;width:min(1040px,100%);max-height:100%;display:flex;flex-direction:column;background:#f6efe3;color:var(--ink);border-radius:4px;
+  box-shadow:0 2px 2px rgba(0,0,0,.2),0 30px 80px -20px rgba(0,0,0,.7);transform-origin:0 0;overflow:hidden}
+.deck-win::before{content:"";position:absolute;inset:0;background-image:var(--fibers);mix-blend-mode:multiply;opacity:.35;pointer-events:none}
+.deck-head{position:relative;display:flex;align-items:center;gap:16px;padding:14px 18px 12px;border-bottom:1.5px solid var(--ink)}
+.deck-head .t{flex:1;min-width:0;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-head .n{font-family:var(--alt);font-size:15px;white-space:nowrap}
+.deck-x{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border:1.5px solid var(--ink);border-radius:30px;transition:background .25s,color .25s}
+.deck-x:hover{background:var(--ink);color:var(--cream)}
+.deck-stage{position:relative;flex:1;min-height:0;background:#2a1c14;display:flex;align-items:center;justify-content:center;padding:clamp(14px,3vw,34px) clamp(48px,6vw,76px);touch-action:pan-y}
+.deck-stage canvas{display:block;max-width:100%;max-height:100%;background:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.8);transition:opacity .18s linear}
+.deck-stage canvas.fade{opacity:0}
+.deck-load[hidden]{display:none}
+.deck-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.deck-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(242,234,220,.12);color:var(--cream);font-size:22px;line-height:1;transition:background .25s}
+.deck-nav:hover{background:rgba(242,234,220,.25)}
+.deck-nav[disabled]{opacity:.25;pointer-events:none}
+.deck-nav.prev{left:clamp(4px,1.2vw,16px)}.deck-nav.next{right:clamp(4px,1.2vw,16px)}
+.deck-foot{position:relative;display:flex;justify-content:space-between;gap:16px;padding:11px 18px 12px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.deck-foot a{text-decoration:none;border-bottom:1px solid currentColor}
+.deck-foot span{opacity:.6}
+@media (max-width:760px){.deck-foot span{display:none}.deck-stage{padding:12px 40px}.deck-nav{width:32px;height:32px;font-size:18px}}
+
 /* 01 results */
 .ledger{margin-top:clamp(26px,5vh,52px);border-top:1.5px solid currentColor}
 .row{display:grid;grid-template-columns:minmax(120px,1.1fr) 3fr minmax(130px,1.2fr);gap:clamp(16px,2.6vw,40px);padding:clamp(18px,2.6vh,28px) 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);align-items:start}
@@ -432,29 +471,30 @@ body.locked{overflow:hidden}
         <p class="kicker rv">the competition</p>
         <h2 class="big rv">Case<br>studies</h2>
         <div class="cases">
-          <section class="case rv"><div><span class="num">2nd</span><small>of 200+ teams</small></div>
-            <div><h3>Deloitte x MLB: winning a new market for baseball</h3><p class="who">Managing Director, case team · 2024</p>
-              <dl><div><dt>The ask</dt><dd>Bring a new target market to Major League Baseball.</dd></div>
-              <div><dt>What I did</dt><dd><ul><li>Ran research and competitive analysis to size the opportunity.</li><li>Segmented the audience and chose the segment to lead with.</li><li>Wrote a yearlong plan of awareness and engagement initiatives.</li></ul></dd></div></dl></div>
-            <figure class="print" style="--r:1.2deg;--ar:4/3"><div class="ph" data-src="images/case-mlb.jpg"><span>Deck or team photo</span></div><figcaption>Deloitte x MLB finals</figcaption></figure></section>
+          <section class="case rv"><div><span class="num">2nd</span><small>of 200+ teams internationally</small></div>
+            <div><h3>ICC Deloitte X MLB: Expanding the Target Market</h3><p class="who">Managing Director, case team · 2024</p>
+              <dl><div><dt>The ask</dt><dd>Expanding baseball’s reach to Gen Z through multimedia influences.</dd></div>
+              <div><dt>What I did</dt><dd>I worked on both the strategic and creative sides of our project:<ul><li>Helped develop data-driven recommendations.</li><li>Conducted market research.</li><li>Designed the presentation graphics and visual materials that strengthened our final presentation.</li></ul></dd></div>
+              <div><dt>Result</dt><dd>2nd place out of more than 200 teams internationally. I’m so proud of our team.</dd></div></dl></div>
+            <figure class="print" data-deck="decks/case-mlb.pdf" style="--r:1.2deg;--ar:4/3"><div class="ph" data-src="images/case-mlb.jpg"><span>Deck or team photo</span></div><figcaption>Deloitte x MLB finals</figcaption></figure></section>
           <section class="case rv"><div><span class="num">€625M</span><small>recommended target</small></div>
             <div><h3>Harvard Global Case Competition: Ferrari, Pirelli and a better target</h3><p class="who">Garnet &amp; Gold Advisory, team of five · 2025</p>
               <dl><div><dt>The ask</dt><dd>Value Ferrari’s potential acquisition of Pirelli.</dd></div>
               <div><dt>What I did</dt><dd><ul><li>Built the synergy case for each candidate target.</li><li>Ran due diligence on SGL Carbon as the stronger alternative.</li><li>Proposed a 70/30 stock and cash deal structure.</li></ul></dd></div></dl></div>
-            <figure class="print" style="--r:-1deg;--ar:4/3"><div class="ph" data-src="images/case-harvard.jpg"><span>Deck or team photo</span></div><figcaption>Garnet &amp; Gold Advisory</figcaption></figure></section>
+            <figure class="print" data-deck="decks/case-harvard.pdf" style="--r:-1deg;--ar:4/3"><div class="ph" data-src="images/case-harvard.jpg"><span>Deck or team photo</span></div><figcaption>Garnet &amp; Gold Advisory</figcaption></figure></section>
           <section class="case rv"><div><span class="num">25g</span><small>protein per wrap</small></div>
             <div><h3>Hormel Foods HEMA: Sunrise Bites, from a blank page</h3><p class="who">Brand creation · case competition</p>
               <dl><div><dt>The ask</dt><dd>Create a new product brand for Hormel’s Daily Jumpstart line.</dd></div>
               <div><dt>What I did</dt><dd><ul><li>Named a refrigerated high-protein breakfast wrap and wrote its positioning.</li><li>Set the price ladder across four launch flavors.</li><li>Planned the six-month “Mornings Made Real” launch and a five-year roadmap.</li></ul></dd></div></dl></div>
-            <figure class="print" style="--r:1.6deg;--ar:4/3"><div class="ph" data-src="images/case-hormel.jpg"><span>Packaging or deck slide</span></div><figcaption>Sunrise Bites</figcaption></figure></section>
+            <figure class="print" data-deck="decks/case-hormel.pdf" style="--r:1.6deg;--ar:4/3"><div class="ph" data-src="images/case-hormel.jpg"><span>Packaging or deck slide</span></div><figcaption>Sunrise Bites</figcaption></figure></section>
           <section class="case rv"><div><span class="num">2×</span><small>international finalist</small></div>
             <div><h3>AMA International case competition</h3><p class="who">American Marketing Association at FSU</p>
               <dl><div><dt>Result</dt><dd>Finalist at the AMA International case competition two years running.</dd></div></dl></div>
-            <figure class="print" style="--r:-1.4deg;--ar:4/3"><div class="ph" data-src="images/case-ama-intl.jpg"><span>Finals photo</span></div><figcaption>AMA International</figcaption></figure></section>
+            <figure class="print" data-deck="decks/case-ama-intl.pdf" style="--r:-1.4deg;--ar:4/3"><div class="ph" data-src="images/case-ama-intl.jpg"><span>Finals photo</span></div><figcaption>AMA International</figcaption></figure></section>
           <section class="case rv"><div><span class="num">3rd</span><small>twice</small></div>
             <div><h3>AMA internal strategy competitions</h3><p class="who">American Marketing Association at FSU</p>
               <dl><div><dt>Result</dt><dd>Third place in two internal competitions: corporate strategy, and marketing strategy for a travel company.</dd></div></dl></div>
-            <figure class="print" style="--r:.8deg;--ar:4/3"><div class="ph" data-src="images/case-ama-internal.jpg"><span>Team photo</span></div><figcaption>Strategy competitions</figcaption></figure></section>
+            <figure class="print" data-deck="decks/case-ama-internal.pdf" style="--r:.8deg;--ar:4/3"><div class="ph" data-src="images/case-ama-internal.jpg"><span>Team photo</span></div><figcaption>Strategy competitions</figcaption></figure></section>
         </div>
       </div>
       <div class="band"><div class="meta"><span>Business Cases</span></div><div class="vt">Case studies</div></div>
@@ -616,6 +656,21 @@ body.locked{overflow:hidden}
     <span class="pos opn-only" id="pos">01 / 07</span>
     <button type="button" class="opn-only" id="next" aria-label="Next file"><span class="hide-s">Next</span> ›</button>
   </nav>
+</div>
+
+<!-- ====================== DECK VIEWER ====================== -->
+<div class="deck" id="deck" role="dialog" aria-modal="true" aria-labelledby="deckTitle" hidden>
+  <div class="deck-back" data-close></div>
+  <div class="deck-win" id="deckWin" tabindex="-1">
+    <div class="deck-head"><span class="t" id="deckTitle">Presentation</span><span class="n" id="deckCount"></span><button class="deck-x" type="button" data-close>Close</button></div>
+    <div class="deck-stage" id="deckStage">
+      <canvas id="deckCanvas"></canvas>
+      <div class="deck-load" id="deckLoad">Loading slides…</div>
+      <button class="deck-nav prev" type="button" id="deckPrev" aria-label="Previous slide">‹</button>
+      <button class="deck-nav next" type="button" id="deckNext" aria-label="Next slide">›</button>
+    </div>
+    <div class="deck-foot"><a id="deckPdf" href="#" target="_blank" rel="noopener">Open the full PDF ↗</a><span>Use ← → to flip</span></div>
+  </div>
 </div>
 
 <script>
@@ -956,6 +1011,153 @@ body.locked{overflow:hidden}
   if (h === 'files') setTimeout(() => openFiles(), 300);
   else if (ids.includes(h)) setTimeout(() => openFiles(ids.indexOf(h)), 300);
   $$('.inner').forEach(i => i.tabIndex = -1);
+})();
+</script>
+<script>
+/* Case decks. Each case photo frame names a PDF (data-deck). If that file exists,
+   the frame shows its first slide and opens the whole deck in a small window. */
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const deck = $('#deck'), win = $('#deckWin'), canvas = $('#deckCanvas'), load = $('#deckLoad');
+  const prev = $('#deckPrev'), next = $('#deckNext'), count = $('#deckCount'), title = $('#deckTitle'), pdfLink = $('#deckPdf');
+  const docs = {};
+  let lib, cur = null, page = 1, from = null, busy = false, renderTask = null, aspect = 9 / 16;
+  function sizeWin() {
+    const st = getComputedStyle($('#deckStage'));
+    const chrome = win.querySelector('.deck-head').offsetHeight + win.querySelector('.deck-foot').offsetHeight;
+    const innerW = win.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    win.style.height = Math.min(innerHeight - 32, chrome + innerW * aspect + parseFloat(st.paddingTop) + parseFloat(st.paddingBottom)) + 'px';
+  }
+
+  function pdfjs() {
+    if (!lib) lib = new Promise((ok, no) => {
+      const sc = document.createElement('script');
+      sc.src = 'lib/pdfjs/pdf.min.js';
+      sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdfjs/pdf.worker.min.js'; ok(window.pdfjsLib); };
+      sc.onerror = no;
+      document.head.appendChild(sc);
+    });
+    return lib;
+  }
+  const getDoc = url => docs[url] || (docs[url] = pdfjs().then(l => l.getDocument(url).promise));
+
+  async function draw(target, doc, n, boxW, boxH) {
+    const p = await doc.getPage(n), v = p.getViewport({ scale: 1 });
+    const fit = Math.min(boxW / v.width, boxH / v.height), dpr = Math.min(2, devicePixelRatio || 1);
+    const vp = p.getViewport({ scale: fit * dpr });
+    const off = document.createElement('canvas'); off.width = Math.round(vp.width); off.height = Math.round(vp.height);
+    if (target === canvas && renderTask) renderTask.cancel();
+    const task = p.render({ canvasContext: off.getContext('2d'), viewport: vp });
+    if (target === canvas) renderTask = task;
+    await task.promise;
+    target.width = off.width; target.height = off.height;
+    target.getContext('2d').drawImage(off, 0, 0);
+    target.style.width = (off.width / dpr) + 'px'; target.style.height = (off.height / dpr) + 'px';
+    return v;
+  }
+
+  // set up every frame whose deck exists
+  document.querySelectorAll('.print[data-deck]').forEach(async fig => {
+    const url = fig.dataset.deck;
+    try { const r = await fetch(url, { method: 'HEAD' }); if (!r.ok) return; } catch { return; }
+    const caseTitle = fig.closest('.case')?.querySelector('h3')?.textContent || 'Presentation';
+    fig.classList.add('has-deck');
+    fig.tabIndex = 0; fig.setAttribute('role', 'button');
+    fig.setAttribute('aria-label', 'View the deck: ' + caseTitle);
+    fig.insertAdjacentHTML('beforeend', '<span class="deck-tag">View deck <i>↗</i></span>');
+    fig.addEventListener('click', e => { e.stopPropagation(); open(fig, url, caseTitle); });
+    fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open(fig, url, caseTitle); } });
+    // the first slide becomes the photo on the frame
+    try {
+      const doc = await getDoc(url), ph = fig.querySelector('.ph');
+      const v = (await doc.getPage(1)).getViewport({ scale: 1 });
+      fig.style.setProperty('--ar', `${v.width}/${v.height}`);
+      const c = document.createElement('canvas'); c.className = 'deck-cover';
+      await draw(c, doc, 1, 640, 640 * v.height / v.width);
+      c.style.width = c.style.height = '';
+      ph.innerHTML = ''; ph.appendChild(c);
+    } catch (err) { console.warn('Could not read deck', url, err); }
+  });
+
+  async function show(n) {
+    const doc = await getDoc(cur);
+    page = Math.max(1, Math.min(doc.numPages, n));
+    count.textContent = `${page} / ${doc.numPages}`;
+    prev.disabled = page <= 1; next.disabled = page >= doc.numPages;
+    const st = getComputedStyle($('#deckStage'));
+    const w = $('#deckStage').clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    const h = $('#deckStage').clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+    canvas.classList.add('fade');
+    try { await draw(canvas, doc, page, w, h); } catch (err) { if (err && err.name === 'RenderingCancelledException') return; throw err; }
+    load.hidden = true;
+    requestAnimationFrame(() => canvas.classList.remove('fade'));
+  }
+
+  // fly the window out of the frame that was clicked, and back into it on close
+  function flyFrom(el) {
+    const a = el.getBoundingClientRect(), b = win.getBoundingClientRect();
+    return `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`;
+  }
+
+  async function open(fig, url, caseTitle) {
+    if (busy) return; busy = true;
+    from = fig; cur = url;
+    title.textContent = caseTitle; pdfLink.href = url;
+    count.textContent = ''; load.hidden = false; canvas.classList.add('fade');
+    deck.hidden = false;
+    try { const v = (await (await getDoc(url)).getPage(1)).getViewport({ scale: 1 }); aspect = v.height / v.width; } catch {}
+    sizeWin();
+    if (!reduce) {
+      win.style.transition = 'none'; win.style.transform = flyFrom(fig); win.style.opacity = '.4';
+      void win.offsetWidth;
+      win.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease';
+    }
+    win.style.transform = ''; win.style.opacity = '';
+    deck.classList.add('on');
+    try { await show(1); } catch (err) { load.hidden = false; load.textContent = 'Could not load this deck'; console.warn(err); }
+    busy = false;
+    win.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (deck.hidden) return;
+    deck.classList.remove('on');
+    if (!reduce && from) {
+      win.style.transition = 'transform .4s cubic-bezier(.6,0,.4,1), opacity .4s ease';
+      win.style.transform = flyFrom(from); win.style.opacity = '0';
+    }
+    setTimeout(() => {
+      deck.hidden = true; win.style.transition = win.style.transform = win.style.opacity = '';
+      if (renderTask) renderTask.cancel();
+      from && from.focus({ preventScroll: true });
+    }, reduce ? 0 : 400);
+  }
+
+  deck.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+  prev.addEventListener('click', () => show(page - 1));
+  next.addEventListener('click', () => show(page + 1));
+
+  // keys go to the deck while it is open, not to the files behind it
+  addEventListener('keydown', e => {
+    if (deck.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(page + 1);
+    else if (e.key === 'ArrowLeft') show(page - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+
+  let sx = 0, sy = 0;
+  const stage = $('#deckStage');
+  stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) show(page + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  deck.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!deck.hidden) { sizeWin(); show(page); } }, 150); });
 })();
 </script>
 </body>
