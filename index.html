@@ -341,14 +341,13 @@ body.locked{overflow:hidden}
 .role dd{font-size:14.5px;line-height:1.5}
 .rebrand{grid-column:1/-1}
 .rb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:end;margin-top:clamp(18px,2.4vh,26px)}
-.mentor{grid-column:1/-1;display:flex;align-items:center;gap:clamp(14px,2vw,26px);padding:clamp(16px,2vw,22px) clamp(20px,2.6vw,34px)}
-.mentor .num{flex:none;font-size:clamp(30px,2.8vw,44px);color:var(--burgundy)}
-.mentor p{font-size:15px;line-height:1.5}
-.mentor p b{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:3px}
+.sam{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,230px);gap:clamp(20px,3vw,44px);align-items:center}
+.sam .role-top{justify-content:flex-start;gap:18px}
+.sam .focus{margin-bottom:clamp(16px,2.2vh,24px)}
 @media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.rb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.track{grid-template-columns:1fr;gap:18px;text-align:left}.track::before,.track::after{display:none}
   .stop{display:grid;grid-template-columns:20px 1fr;column-gap:14px;text-align:left;padding:0}.stop i{grid-row:span 2;margin:2px 0 0}
-  .role dl div{grid-template-columns:1fr;gap:3px}.mentor{flex-direction:column;align-items:flex-start}}
+  .role dl div{grid-template-columns:1fr;gap:3px}.sam{grid-template-columns:1fr}.sam .print{max-width:220px}}
 @media (prefers-reduced-motion:reduce){.role,.stop i{opacity:1;transform:none}.track::after{transform:none}}
 
 /* 05 experience */
@@ -655,9 +654,17 @@ body.locked{overflow:hidden}
                 <figure class="print" style="--r:1.4deg;--ar:9/16"><div class="ph" data-src="images/seminole-brand-3.jpg"><span>Reel cover</span></div><figcaption>Reel</figcaption></figure>
               </div>
             </article>
-            <article class="role mentor" style="--n:3">
-              <span class="num">Now</span>
-              <p><b>Senior Account Manager</b>Returned to train and mentor the next generation of agency talent.</p>
+            <article class="role sam" style="--n:3">
+              <div class="sam-body">
+                <div class="role-top"><h4>Senior Account<br>Manager</h4><span class="chip">Now</span></div>
+                <p class="focus">Research, brand standards and mentoring for the Herbert Wertheim College of Business</p>
+                <dl>
+                  <div><dt>Research</dt><dd>Researched and collected data on students’ perspectives of the Herbert Wertheim College of Business.</dd></div>
+                  <div><dt>Brand</dt><dd>Created a brand guide.</dd></div>
+                  <div><dt>Mentoring</dt><dd>Returned to train and mentor the next generation of agency talent.</dd></div>
+                </dl>
+              </div>
+              <figure class="print" style="--r:1.2deg;--ar:3/4"><div class="ph" data-src="images/seminole-brand-guide.jpg"><span>Brand guide</span></div><figcaption>Brand guide</figcaption></figure>
             </article>
           </div>
         </section>
