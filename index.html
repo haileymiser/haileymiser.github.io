@@ -340,20 +340,20 @@ body.locked{overflow:hidden}
 .role dt{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
 .role dd{font-size:14.5px;line-height:1.5}
 .rebrand{grid-column:1/-1}
-.rb-cta{align-self:center;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,2vw,24px);border:1.5px dashed color-mix(in srgb,var(--burgundy) 45%,transparent);border-radius:4px}
+.rb-cta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;min-width:0;padding:clamp(16px,2vw,24px);border:1.5px dashed color-mix(in srgb,var(--burgundy) 45%,transparent);border-radius:4px}
 .rb-cta p{font-size:14px;line-height:1.5;opacity:.85}
-.rb-btn{align-self:flex-start;white-space:nowrap;color:var(--burgundy);border-color:var(--burgundy)}
+.rb-btn{flex:none;white-space:nowrap;padding:12px 16px;color:var(--burgundy);border-color:var(--burgundy)}
 .rb-btn:hover{background:var(--burgundy);color:var(--cream)}
 .rb-btn span{display:inline-block;transition:transform .3s var(--out)}
 .rb-btn:hover span{transform:translateX(4px)}
 .results{margin-top:clamp(26px,4vh,40px);padding-top:clamp(18px,2.4vh,24px);border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .results h5{margin:0 0 16px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
 .results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
-.rb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:end;margin-top:clamp(18px,2.4vh,26px)}
+.rb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:end;margin-top:clamp(18px,2.4vh,26px)}
 .sam{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,230px);gap:clamp(20px,3vw,44px);align-items:center}
 .sam .role-top{justify-content:flex-start;gap:18px}
 .sam .focus{margin-bottom:clamp(16px,2.2vh,24px)}
-@media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.rb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-cta{grid-column:1/-1}}
+@media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.rb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-cta{grid-column:1/-1}.rb-btn{white-space:normal;max-width:100%;text-align:left}}
 @media (max-width:760px){.results-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.track{grid-template-columns:1fr;gap:18px;text-align:left}.track::before,.track::after{display:none}
   .stop{display:grid;grid-template-columns:20px 1fr;column-gap:14px;text-align:left;padding:0}.stop i{grid-row:span 2;margin:2px 0 0}
@@ -676,8 +676,8 @@ body.locked{overflow:hidden}
                 <p class="focus">Research, brand standards and mentoring for the Herbert Wertheim College of Business</p>
                 <dl>
                   <div><dt>Research</dt><dd>Researched and collected data on students’ perspectives of the Herbert Wertheim College of Business.</dd></div>
-                  <div><dt>Brand</dt><dd>Created a brand guide.</dd></div>
-                  <div><dt>Mentoring</dt><dd>Returned to train and mentor the next generation of agency talent.</dd></div>
+                  <div><dt>Brand</dt><dd>Built a brand identity and guide shaped by the vision of the college’s students, faculty and alumni.</dd></div>
+                  <div><dt>Mentoring</dt><dd>Returned to help lead a high-stakes client account, coaching the team in branding and data-driven research.</dd></div>
                 </dl>
               </div>
               <figure class="print" style="--r:1.2deg;--ar:3/4"><div class="ph" data-src="images/seminole-brand-guide.jpg"><span>Brand guide</span></div><figcaption>Brand guide</figcaption></figure>
