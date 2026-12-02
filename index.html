@@ -340,11 +340,21 @@ body.locked{overflow:hidden}
 .role dt{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
 .role dd{font-size:14.5px;line-height:1.5}
 .rebrand{grid-column:1/-1}
-.rb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:end;margin-top:clamp(18px,2.4vh,26px)}
+.rb-cta{align-self:center;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,2vw,24px);border:1.5px dashed color-mix(in srgb,var(--burgundy) 45%,transparent);border-radius:4px}
+.rb-cta p{font-size:14px;line-height:1.5;opacity:.85}
+.rb-btn{align-self:flex-start;white-space:nowrap;color:var(--burgundy);border-color:var(--burgundy)}
+.rb-btn:hover{background:var(--burgundy);color:var(--cream)}
+.rb-btn span{display:inline-block;transition:transform .3s var(--out)}
+.rb-btn:hover span{transform:translateX(4px)}
+.results{margin-top:clamp(26px,4vh,40px);padding-top:clamp(18px,2.4vh,24px);border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.results h5{margin:0 0 16px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
+.rb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:end;margin-top:clamp(18px,2.4vh,26px)}
 .sam{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,230px);gap:clamp(20px,3vw,44px);align-items:center}
 .sam .role-top{justify-content:flex-start;gap:18px}
 .sam .focus{margin-bottom:clamp(16px,2.2vh,24px)}
-@media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.rb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.rb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-cta{grid-column:1/-1}}
+@media (max-width:760px){.results-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.track{grid-template-columns:1fr;gap:18px;text-align:left}.track::before,.track::after{display:none}
   .stop{display:grid;grid-template-columns:20px 1fr;column-gap:14px;text-align:left;padding:0}.stop i{grid-row:span 2;margin:2px 0 0}
   .role dl div{grid-template-columns:1fr;gap:3px}.sam{grid-template-columns:1fr}.sam .print{max-width:220px}}
@@ -650,8 +660,14 @@ body.locked{overflow:hidden}
               <div class="rb-grid">
                 <figure class="print" style="--r:-1.2deg;--ar:1/1"><div class="ph" data-src="images/seminole-logo.jpg"><span>New logo</span></div><figcaption>New logo</figcaption></figure>
                 <figure class="print" style="--r:.9deg;--ar:4/5"><div class="ph" data-src="images/seminole-brand-1.jpg"><span>Social brand</span></div><figcaption>Social brand</figcaption></figure>
-                <figure class="print" style="--r:-.5deg;--ar:4/5"><div class="ph" data-src="images/seminole-brand-2.jpg"><span>In-feed post</span></div><figcaption>In-feed post</figcaption></figure>
-                <figure class="print" style="--r:1.4deg;--ar:9/16"><div class="ph" data-src="images/seminole-brand-3.jpg"><span>Reel cover</span></div><figcaption>Reel</figcaption></figure>
+                <div class="rb-cta"><p>Reels and in-feed posts from the weekly content calendar live on the Media &amp; design page.</p><button type="button" class="btn rb-btn" data-go="design">In-feed posts here <span aria-hidden="true">→</span></button></div>
+              </div>
+              <div class="results">
+                <h5>Client results</h5>
+                <div class="results-grid">
+                  <figure class="print" data-deck="decks/seminole-client-results-1.pdf" style="--r:-.8deg;--ar:16/9"><div class="ph"><span>Client results deck 1</span></div><figcaption>Client results · deck 1</figcaption></figure>
+                  <figure class="print" data-deck="decks/seminole-client-results-2.pdf" style="--r:.9deg;--ar:16/9"><div class="ph"><span>Client results deck 2</span></div><figcaption>Client results · deck 2</figcaption></figure>
+                </div>
               </div>
             </article>
             <article class="role sam" style="--n:3">
