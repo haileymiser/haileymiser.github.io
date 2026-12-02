@@ -47,9 +47,9 @@ Every photo frame already looks for a file in `images/`. Upload a JPG with the m
 | `portrait.jpg` | Index, portrait | 3:4 |
 | `case-mlb.jpg` | Case studies, Deloitte x MLB | 4:3 |
 | `case-harvard.jpg` | Case studies, Harvard Global | 4:3 |
-| `case-hormel.jpg` | Case studies, Hormel | 4:3 |
-| `case-ama-intl.jpg` | Case studies, AMA International | 4:3 |
-| `case-ama-internal.jpg` | Case studies, AMA internal | 4:3 |
+| `case-hormel.jpg` | Case studies, HEMA Hormel | 4:3 |
+| `case-ama-intl.jpg` | Case studies, Deloitte X Adobe | 4:3 |
+| `case-templeton.jpg` | Case studies, Templeton Business Ethics | 4:3 |
 | `design-1.jpg` … `design-8.jpg` | Media & design wall | 4:5, 9:16, 1:1, 4:5, 16:9, 1:1, 4:5, 9:16 |
 | `seminole-1.jpg` … `seminole-3.jpg` | Seminole Solutions | 4:3 |
 | `ama-1.jpg` … `ama-3.jpg` | AMA at FSU | 4:3 |
@@ -65,9 +65,9 @@ Each case study's photo frame can open its whole PowerPoint in a small window th
 |---|---|
 | `case-mlb.pdf` | ICC Deloitte X MLB |
 | `case-harvard.pdf` | Harvard Global Case Competition |
-| `case-hormel.pdf` | Hormel Foods HEMA |
-| `case-ama-intl.pdf` | AMA International |
-| `case-ama-internal.pdf` | AMA internal competitions |
+| `case-hormel.pdf` | HEMA Hormel Product Launch |
+| `case-ama-intl.pdf` | ICC Deloitte X Adobe |
+| `case-templeton.pdf` | Templeton Business Ethics |
 
 Once a deck is there, its frame shows the first slide with a "View deck" label. Clicking it opens the slides with arrows, the keyboard (← →) or a swipe, plus a link to the full PDF. Cases without a PDF keep their photo frame. The slide viewer uses PDF.js (Apache 2.0), kept in `lib/pdfjs/`.
 
