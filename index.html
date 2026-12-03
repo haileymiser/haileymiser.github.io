@@ -430,6 +430,64 @@ body.locked{overflow:hidden}
 
 @media (max-width:760px){.rb2{grid-template-columns:1fr 1fr}.rb2 .vid{grid-column:1/-1}.rb2 .vid .cap{display:none}}
 
+/* ---------- AMA travel: a fanned stack of boarding passes ---------- */
+.bps{--dx:18px;--dy:-11px;--cut:66%}
+.bp-stack{display:grid;padding:calc(-5 * var(--dy)) calc(5 * var(--dx)) 0 0;max-width:820px;touch-action:pan-y}
+.bp{grid-area:1/1;position:relative;z-index:calc(10 - var(--k,0));cursor:pointer;
+  transform:translate(calc(var(--k,0) * var(--dx)),calc(var(--k,0) * var(--dy))) rotate(var(--rot)) scale(calc(1 - var(--k,0) * .018));
+  transition:transform .55s cubic-bezier(.3,1.1,.4,1),opacity .4s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)) drop-shadow(0 16px 22px rgba(25,12,5,.35))}
+.bp.front{transform:none}
+.bp.far{opacity:0;pointer-events:none}
+.bp.out{transform:translate(-26%,36px) rotate(-9deg)!important;transition-duration:.38s}
+.bp:not(.front){pointer-events:none}
+.bp>*{background:#fbf7ef;color:var(--ink)}
+.bp{display:grid;grid-template-columns:var(--cut) 1fr;
+  -webkit-mask:radial-gradient(circle 11px at var(--cut) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at var(--cut) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at var(--cut) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at var(--cut) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.bp-main{position:relative;display:flex;flex-direction:column;border-radius:8px 0 0 8px;overflow:hidden}
+.bp-main::after,.bp-stub::after{content:"";position:absolute;inset:0;background-image:var(--fibers);mix-blend-mode:multiply;opacity:.3;pointer-events:none}
+.bp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px clamp(16px,2vw,24px);background:var(--burgundy);color:var(--cream);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.bp-air{font-family:var(--disp);font-size:15px;letter-spacing:.04em;text-transform:none}
+.bp-route{display:flex;align-items:center;gap:14px;padding:clamp(16px,2.2vw,24px) clamp(16px,2vw,24px) 6px}
+.bp-route b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:.9;color:var(--burgundy)}
+.bp-route small{display:block;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.bp-route i{flex:1;height:2px;margin-bottom:20px;background:repeating-linear-gradient(90deg,rgba(42,28,20,.45) 0 7px,transparent 7px 13px);position:relative}
+.bp-route i::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);padding:0 8px;background:#fbf7ef;color:var(--burgundy);font-size:18px;font-style:normal}
+.bp-f{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:12px 16px;margin:10px clamp(16px,2vw,24px) 0;padding:12px 0;border-top:1px dashed rgba(42,28,20,.3);border-bottom:1px dashed rgba(42,28,20,.3)}
+.bp-f dt{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy)}
+.bp-f dd{margin-top:3px;font-size:13.5px;font-weight:600;line-height:1.3}
+.bp-note{padding:12px clamp(16px,2vw,24px) clamp(16px,2vw,22px);font-size:13.5px;line-height:1.5;opacity:.85}
+.bp-stub{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;border-left:2px dashed rgba(42,28,20,.28);border-radius:0 8px 8px 0}
+.bp-ph{position:relative;flex:1;min-height:0;aspect-ratio:4/5;overflow:hidden;background:#d8c7ad}
+.bp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bp-ph>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+.bp-code{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bp-code b{font-family:var(--disp);font-weight:400;font-size:22px;color:var(--burgundy)}
+.bp-bar{flex:1;max-width:110px;height:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
+.bp-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(20px,3vh,30px);max-width:820px}
+.bp-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer;transition:background .25s,color .25s}
+.bp-btn:hover{background:var(--cream);color:var(--ink)}
+.bp-chips{display:flex;gap:6px;flex-wrap:wrap}
+.bp-chip{padding:6px 10px;border-radius:30px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);background:none;color:inherit;font:inherit;font-size:10.5px;font-weight:700;letter-spacing:.12em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.bp-chip:hover{border-color:currentColor}
+.bp-chip.on{background:var(--cream);color:var(--burgundy);border-color:var(--cream)}
+.bp-n{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.14em}
+@media (max-width:700px){
+  .bps{--dx:7px;--dy:-9px;--cut:auto}
+  .bp{grid-template-columns:1fr;grid-template-rows:auto auto;-webkit-mask:none;mask:none}
+  .bp-main{border-radius:8px 8px 0 0}
+  .bp-stub{flex-direction:row;align-items:stretch;border-left:0;border-top:2px dashed rgba(42,28,20,.28);border-radius:0 0 8px 8px}
+  .bp-ph{flex:none;width:48%;aspect-ratio:4/5}
+  .bp-code{flex-direction:column;align-items:flex-start;justify-content:flex-end;flex:1}
+  .bp-code b{font-size:30px}.bp-bar{width:100%;max-width:none}
+  .bp-f{grid-template-columns:1fr 1fr}.bp-flight{grid-column:1/-1}
+  .bp-top>span:nth-child(2){display:none}
+  .bp-route{gap:10px}.bp-route b{font-size:34px}.bp-route small{font-size:9px;letter-spacing:.08em}.bp-route i{margin-bottom:16px}
+  .bp-f dd{font-size:13px}.bp-note{font-size:13px}
+  .bp-n{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.bp{transition:none}}
+
 /* 05 experience */
 .tl{margin-top:clamp(26px,5vh,52px);border-top:1.5px solid currentColor}
 .tl li{display:grid;grid-template-columns:150px 1.2fr 2fr 70px;gap:20px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);align-items:baseline;transition:background .3s}
@@ -816,44 +874,136 @@ body.locked{overflow:hidden}
             </div>
           </section>
           <section class="ama-sec" aria-labelledby="amaTravel">
-            <div class="path-head rv"><h3 id="amaTravel">Traveling With AMA</h3><span class="lbl">Tap a photo to flip it</span></div>
-            <div class="trips">
-              <button class="trip rv" type="button" aria-pressed="false" style="--r:-1.2deg" aria-label="Trip 1, Orlando: flip for details">
-                <span class="flip">
-                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-1.jpg"><span>UCF Regional AMA Conference</span></span><span class="cap">Orlando, FL</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
-                  <span class="face back"><span class="b-lbl">Trip 01</span><span class="b-ttl">Orlando, FL</span><span class="b-when">Fall 2024</span><span class="b-txt">UCF Regional AMA Conference, hosted at the University of Central Florida.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
-                </span>
-              </button>
-              <button class="trip rv" type="button" aria-pressed="false" style="--r:.8deg" aria-label="Trip 2, New Orleans: flip for details">
-                <span class="flip">
-                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-2.jpg"><span>AMA International Collegiate Conference</span></span><span class="cap">New Orleans, LA</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
-                  <span class="face back"><span class="b-lbl">Trip 02</span><span class="b-ttl">New Orleans, LA</span><span class="b-when">Spring 2025</span><span class="b-txt">AMA International Collegiate Conference.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
-                </span>
-              </button>
-              <button class="trip rv" type="button" aria-pressed="false" style="--r:-.4deg" aria-label="Trip 3, Atlanta: flip for details">
-                <span class="flip">
-                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-3.jpg"><span>Corporate tour</span></span><span class="cap">Atlanta, GA</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
-                  <span class="face back"><span class="b-lbl">Trip 03</span><span class="b-ttl">Atlanta, GA</span><span class="b-when">Fall 2025</span><span class="b-txt">Corporate tour with the Atlanta Falcons, Fitzco Agency, the Atlanta Hawks, Trevelino/Keller Agency and Norfolk Southern.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
-                </span>
-              </button>
-              <button class="trip rv" type="button" aria-pressed="false" style="--r:1.1deg" aria-label="Trip 4, Gainesville: flip for details">
-                <span class="flip">
-                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-4.jpg"><span>UF Regional AMA Conference</span></span><span class="cap">Gainesville, FL</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
-                  <span class="face back"><span class="b-lbl">Trip 04</span><span class="b-ttl">Gainesville, FL</span><span class="b-when">Fall 2025</span><span class="b-txt">UF Regional AMA Conference, hosted at the University of Florida.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
-                </span>
-              </button>
-              <button class="trip rv" type="button" aria-pressed="false" style="--r:-.9deg" aria-label="Trip 5, Chicago: flip for details">
-                <span class="flip">
-                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-5.jpg"><span>AMA International Collegiate Conference</span></span><span class="cap">Chicago, IL</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
-                  <span class="face back"><span class="b-lbl">Trip 05</span><span class="b-ttl">Chicago, IL</span><span class="b-when">Spring 2026</span><span class="b-txt">AMA International Collegiate Conference. Case Competition Finalist (MLB × Deloitte), second place.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
-                </span>
-              </button>
-              <button class="trip rv" type="button" aria-pressed="false" style="--r:.5deg" aria-label="Trip 6, New York: flip for details">
-                <span class="flip">
-                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-6.jpg"><span>Corporate tour</span></span><span class="cap">New York City, NY</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
-                  <span class="face back"><span class="b-lbl">Trip 06</span><span class="b-ttl">New York City, NY</span><span class="b-when">Fall 2026</span><span class="b-txt">Corporate tour with Spotify, Madison Square Garden, Ernst &amp; Young (EY) and The New York Times.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
-                </span>
-              </button>
+            <div class="path-head rv"><h3 id="amaTravel">Traveling With AMA</h3><span class="lbl">Tap a pass to flip through</span></div>
+            <div class="bps rv">
+              <div class="bp-stack">
+              <article class="bp" data-i="0" style="--rot:-1.6deg" aria-label="Trip 1 of 6: Orlando, FL, Fall 2024">
+                <div class="bp-main">
+                  <div class="bp-top"><span class="bp-air">AMA Air</span><span>Boarding pass</span><span>AM 101</span></div>
+                  <div class="bp-route">
+                    <div><b>TLH</b><small>Tallahassee, FL</small></div>
+                    <i aria-hidden="true"></i>
+                    <div><b>MCO</b><small>Orlando, FL</small></div>
+                  </div>
+                  <dl class="bp-f">
+                    <div class="bp-flight"><dt>Flight</dt><dd>UCF Regional AMA Conference</dd></div>
+                    <div><dt>Date</dt><dd>Fall 2024</dd></div>
+                    <div><dt>Class</dt><dd>Regional conference</dd></div>
+                  </dl>
+                  <p class="bp-note">Hosted at the University of Central Florida.</p>
+                </div>
+                <div class="bp-stub">
+                  <div class="bp-ph ph" data-src="images/ama-trip-1.jpg"><span>Orlando, FL</span></div>
+                  <div class="bp-code"><b>MCO</b><span class="bp-bar" aria-hidden="true"></span></div>
+                </div>
+              </article>
+              <article class="bp" data-i="1" style="--rot:1.4deg" aria-label="Trip 2 of 6: New Orleans, LA, Spring 2025">
+                <div class="bp-main">
+                  <div class="bp-top"><span class="bp-air">AMA Air</span><span>Boarding pass</span><span>AM 102</span></div>
+                  <div class="bp-route">
+                    <div><b>TLH</b><small>Tallahassee, FL</small></div>
+                    <i aria-hidden="true"></i>
+                    <div><b>MSY</b><small>New Orleans, LA</small></div>
+                  </div>
+                  <dl class="bp-f">
+                    <div class="bp-flight"><dt>Flight</dt><dd>AMA International Collegiate Conference</dd></div>
+                    <div><dt>Date</dt><dd>Spring 2025</dd></div>
+                    <div><dt>Class</dt><dd>International conference</dd></div>
+                  </dl>
+                  <p class="bp-note">Our chapter at AMA’s international conference.</p>
+                </div>
+                <div class="bp-stub">
+                  <div class="bp-ph ph" data-src="images/ama-trip-2.jpg"><span>New Orleans, LA</span></div>
+                  <div class="bp-code"><b>MSY</b><span class="bp-bar" aria-hidden="true"></span></div>
+                </div>
+              </article>
+              <article class="bp" data-i="2" style="--rot:-.8deg" aria-label="Trip 3 of 6: Atlanta, GA, Fall 2025">
+                <div class="bp-main">
+                  <div class="bp-top"><span class="bp-air">AMA Air</span><span>Boarding pass</span><span>AM 103</span></div>
+                  <div class="bp-route">
+                    <div><b>TLH</b><small>Tallahassee, FL</small></div>
+                    <i aria-hidden="true"></i>
+                    <div><b>ATL</b><small>Atlanta, GA</small></div>
+                  </div>
+                  <dl class="bp-f">
+                    <div class="bp-flight"><dt>Flight</dt><dd>Atlanta Corporate Tour</dd></div>
+                    <div><dt>Date</dt><dd>Fall 2025</dd></div>
+                    <div><dt>Class</dt><dd>Corporate tour</dd></div>
+                  </dl>
+                  <p class="bp-note">Atlanta Falcons, Fitzco Agency, Atlanta Hawks, Trevelino/Keller Agency and Norfolk Southern.</p>
+                </div>
+                <div class="bp-stub">
+                  <div class="bp-ph ph" data-src="images/ama-trip-3.jpg"><span>Atlanta, GA</span></div>
+                  <div class="bp-code"><b>ATL</b><span class="bp-bar" aria-hidden="true"></span></div>
+                </div>
+              </article>
+              <article class="bp" data-i="3" style="--rot:2deg" aria-label="Trip 4 of 6: Gainesville, FL, Fall 2025">
+                <div class="bp-main">
+                  <div class="bp-top"><span class="bp-air">AMA Air</span><span>Boarding pass</span><span>AM 104</span></div>
+                  <div class="bp-route">
+                    <div><b>TLH</b><small>Tallahassee, FL</small></div>
+                    <i aria-hidden="true"></i>
+                    <div><b>GNV</b><small>Gainesville, FL</small></div>
+                  </div>
+                  <dl class="bp-f">
+                    <div class="bp-flight"><dt>Flight</dt><dd>UF Regional AMA Conference</dd></div>
+                    <div><dt>Date</dt><dd>Fall 2025</dd></div>
+                    <div><dt>Class</dt><dd>Regional conference</dd></div>
+                  </dl>
+                  <p class="bp-note">Hosted at the University of Florida.</p>
+                </div>
+                <div class="bp-stub">
+                  <div class="bp-ph ph" data-src="images/ama-trip-4.jpg"><span>Gainesville, FL</span></div>
+                  <div class="bp-code"><b>GNV</b><span class="bp-bar" aria-hidden="true"></span></div>
+                </div>
+              </article>
+              <article class="bp" data-i="4" style="--rot:-2.2deg" aria-label="Trip 5 of 6: Chicago, IL, Spring 2026">
+                <div class="bp-main">
+                  <div class="bp-top"><span class="bp-air">AMA Air</span><span>Boarding pass</span><span>AM 105</span></div>
+                  <div class="bp-route">
+                    <div><b>TLH</b><small>Tallahassee, FL</small></div>
+                    <i aria-hidden="true"></i>
+                    <div><b>ORD</b><small>Chicago, IL</small></div>
+                  </div>
+                  <dl class="bp-f">
+                    <div class="bp-flight"><dt>Flight</dt><dd>AMA International Collegiate Conference</dd></div>
+                    <div><dt>Date</dt><dd>Spring 2026</dd></div>
+                    <div><dt>Class</dt><dd>International conference</dd></div>
+                  </dl>
+                  <p class="bp-note">Case Competition Finalist (MLB × Deloitte), second place.</p>
+                </div>
+                <div class="bp-stub">
+                  <div class="bp-ph ph" data-src="images/ama-trip-5.jpg"><span>Chicago, IL</span></div>
+                  <div class="bp-code"><b>ORD</b><span class="bp-bar" aria-hidden="true"></span></div>
+                </div>
+              </article>
+              <article class="bp" data-i="5" style="--rot:1deg" aria-label="Trip 6 of 6: New York City, NY, Fall 2026">
+                <div class="bp-main">
+                  <div class="bp-top"><span class="bp-air">AMA Air</span><span>Boarding pass</span><span>AM 106</span></div>
+                  <div class="bp-route">
+                    <div><b>TLH</b><small>Tallahassee, FL</small></div>
+                    <i aria-hidden="true"></i>
+                    <div><b>JFK</b><small>New York City, NY</small></div>
+                  </div>
+                  <dl class="bp-f">
+                    <div class="bp-flight"><dt>Flight</dt><dd>New York Corporate Tour</dd></div>
+                    <div><dt>Date</dt><dd>Fall 2026</dd></div>
+                    <div><dt>Class</dt><dd>Corporate tour</dd></div>
+                  </dl>
+                  <p class="bp-note">Spotify, Madison Square Garden, Ernst &amp; Young (EY) and The New York Times.</p>
+                </div>
+                <div class="bp-stub">
+                  <div class="bp-ph ph" data-src="images/ama-trip-6.jpg"><span>New York City, NY</span></div>
+                  <div class="bp-code"><b>JFK</b><span class="bp-bar" aria-hidden="true"></span></div>
+                </div>
+              </article>
+              </div>
+              <div class="bp-ctl">
+                <button type="button" class="bp-btn" data-dir="-1" aria-label="Previous trip">‹</button>
+                <div class="bp-chips"><button type="button" class="bp-chip" data-i="0">MCO</button><button type="button" class="bp-chip" data-i="1">MSY</button><button type="button" class="bp-chip" data-i="2">ATL</button><button type="button" class="bp-chip" data-i="3">GNV</button><button type="button" class="bp-chip" data-i="4">ORD</button><button type="button" class="bp-chip" data-i="5">JFK</button></div>
+                <span class="bp-n" aria-live="polite">01 / 06</span>
+                <button type="button" class="bp-btn" data-dir="1" aria-label="Next trip">›</button>
+              </div>
             </div>
           </section>
         </div>
@@ -1233,11 +1383,47 @@ body.locked{overflow:hidden}
     history.replaceState(null, '', '#' + ids[k]);
   }
 
-  // AMA travel cards flip over to show each trip
-  $$('.trip').forEach(b => b.addEventListener('click', () => {
-    if (!b.closest('.page').classList.contains('cur')) return;
-    const on = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', on);
-  }));
+  // AMA travel: flip through the stack of boarding passes
+  $$('.bps').forEach(box => {
+    const ps = $$('.bp', box), chips = $$('.bp-chip', box), n = $('.bp-n', box);
+    let order = ps.map((_, i) => i), moving = false;
+    const pad = v => String(v).padStart(2, '0');
+    function render() {
+      order.forEach((idx, k) => {
+        const p = ps[idx];
+        p.style.setProperty('--k', k);
+        p.classList.toggle('front', k === 0);
+        p.classList.toggle('far', k > 3);
+        p.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
+      });
+      chips.forEach((c, i) => c.classList.toggle('on', i === order[0]));
+      n.textContent = pad(order[0] + 1) + ' / ' + pad(ps.length);
+    }
+    function step(dir) {
+      if (moving) return; moving = true;
+      if (dir > 0) {
+        const f = ps[order[0]]; f.classList.add('out');
+        setTimeout(() => { order.push(order.shift()); f.classList.remove('out'); render(); moving = false; }, reduce ? 0 : 340);
+      } else {
+        const l = ps[order[order.length - 1]]; l.classList.add('out');
+        setTimeout(() => { order.unshift(order.pop()); render(); l.classList.remove('out'); moving = false; }, reduce ? 0 : 300);
+      }
+    }
+    function go(i) { if (i === order[0] || moving) return; while (order[0] !== i) order.push(order.shift()); render(); }
+    ps.forEach(p => p.addEventListener('click', e => { e.stopPropagation(); if (p.classList.contains('front')) step(1); }));
+    $$('.bp-btn', box).forEach(b => b.addEventListener('click', e => { e.stopPropagation(); step(+b.dataset.dir); }));
+    chips.forEach(c => c.addEventListener('click', e => { e.stopPropagation(); go(+c.dataset.i); }));
+    let sx = 0, sy = 0;
+    const stack = $('.bp-stack', box);
+    stack.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stack.addEventListener('touchend', e => {
+      e.stopPropagation();
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    stack.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
+    render();
+  });
 
   /* ---------- wiring ---------- */
   lift.addEventListener('click', () => openFiles());
