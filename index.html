@@ -370,6 +370,39 @@ body.locked{overflow:hidden}
   .role dl div{grid-template-columns:1fr;gap:3px}.sam dl{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.role,.stop i{opacity:1;transform:none}.track::after{transform:none}}
 
+/* ---------- AMA: events, blank section, flip-over travel cards ---------- */
+.ama-sec{margin-top:clamp(48px,8vh,84px)}
+.ama-sec .path-head{margin-bottom:clamp(22px,3.4vh,34px)}
+.ev-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,34px)}
+.ev h4{margin-top:16px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.ev h3{margin-top:5px;font-size:clamp(17px,1.4vw,21px);font-weight:600;line-height:1.2}
+.ev p{margin-top:6px;font-size:14px;line-height:1.5;opacity:.88}
+.ama-empty{min-height:180px;display:flex;align-items:center;justify-content:center;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:4px}
+.ama-empty span{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.trips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
+.trip{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;perspective:1400px}
+.page.shown .trip.rv{transform:rotate(var(--r))}
+.trip .flip{display:grid;transition:transform .8s cubic-bezier(.3,1.25,.4,1);transform-style:preserve-3d}
+.trip:hover .flip{transform:rotateY(-8deg) translateY(-4px)}
+.trip.flipped .flip{transform:rotateY(180deg)}
+.trip.flipped:hover .flip{transform:rotateY(172deg) translateY(-4px)}
+.trip .face{grid-area:1/1;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.trip .front .print,.trip .ph{display:block}
+.trip .cap{position:absolute;left:12px;bottom:9px;font-size:11.5px;font-style:italic;color:#5a463a}
+.trip .turn{position:absolute;right:12px;bottom:8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
+.trip .back{position:relative;transform:rotateY(180deg);background:#fbf7f0;color:var(--ink);padding:clamp(18px,2vw,26px);box-shadow:0 1px 1px rgba(0,0,0,.18),0 16px 30px -16px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.trip .back::before{content:"";position:absolute;inset:0;background-image:var(--fibers);mix-blend-mode:multiply;opacity:.35;pointer-events:none}
+.trip .back::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--burgundy)}
+.trip .b-lbl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
+.trip .b-ttl{margin-top:10px;font-family:var(--disp);font-size:clamp(22px,2vw,30px);line-height:1;text-transform:uppercase}
+.trip .b-when{margin-top:6px;font-size:12px;font-style:italic;opacity:.7}
+.trip .b-txt{margin-top:14px;padding-top:14px;border-top:1px solid rgba(42,28,20,.2);font-size:14.5px;line-height:1.55}
+.trip .back .turn{position:static;margin-top:auto;padding-top:14px}
+.trip:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+@media (max-width:1000px){.ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.trips{gap:18px 14px}.trip .back{padding:12px 11px}.trip .b-ttl{margin-top:6px;font-size:17px}.trip .b-when{font-size:10.5px}.trip .b-txt{margin-top:8px;padding-top:8px;font-size:11.5px;line-height:1.4}.trip .back .turn{padding-top:8px;font-size:9px}.trip .cap{font-size:10px;left:9px}.trip .front .turn{font-size:8.5px;right:9px}}
+@media (prefers-reduced-motion:reduce){.trip .flip{transition:none}}
+
 /* 05 experience */
 .tl{margin-top:clamp(26px,5vh,52px);border-top:1.5px solid currentColor}
 .tl li{display:grid;grid-template-columns:150px 1.2fr 2fr 70px;gap:20px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);align-items:baseline;transition:background .3s}
@@ -722,7 +755,65 @@ body.locked{overflow:hidden}
           <div class="rv"><figure class="print" style="--r:-.6deg;--ar:4/3"><div class="ph" data-src="images/ama-3.jpg"><span>Competition photo</span></div><figcaption>International finals</figcaption></figure>
             <h4>Competitions</h4><h3>On the international stage</h3><p>Two-time AMA International case competition finalist; third place in two internal strategy competitions.</p></div>
         </div>
-      </div>
+                <section class="ama-sec" aria-labelledby="amaEvents">
+            <div class="path-head rv"><h3 id="amaEvents">Events we hosted</h3><span class="lbl">4 highlights</span></div>
+            <div class="ev-grid">
+              <article class="ev rv"><figure class="print" style="--r:-1.1deg;--ar:4/5"><div class="ph" data-src="images/ama-event-1.jpg"><span>Event photo</span></div><figcaption>Event 1</figcaption></figure>
+                <h4>Date · location</h4><h3>Event name</h3><p>One or two lines on what the event was and who came.</p></article>
+              <article class="ev rv"><figure class="print" style="--r:.9deg;--ar:4/5"><div class="ph" data-src="images/ama-event-2.jpg"><span>Event photo</span></div><figcaption>Event 2</figcaption></figure>
+                <h4>Date · location</h4><h3>Event name</h3><p>One or two lines on what the event was and who came.</p></article>
+              <article class="ev rv"><figure class="print" style="--r:-.5deg;--ar:4/5"><div class="ph" data-src="images/ama-event-3.jpg"><span>Event photo</span></div><figcaption>Event 3</figcaption></figure>
+                <h4>Date · location</h4><h3>Event name</h3><p>One or two lines on what the event was and who came.</p></article>
+              <article class="ev rv"><figure class="print" style="--r:1.3deg;--ar:4/5"><div class="ph" data-src="images/ama-event-4.jpg"><span>Event photo</span></div><figcaption>Event 4</figcaption></figure>
+                <h4>Date · location</h4><h3>Event name</h3><p>One or two lines on what the event was and who came.</p></article>
+            </div>
+          </section>
+          <section class="ama-sec" aria-labelledby="amaBlank">
+            <div class="path-head rv"><h3 id="amaBlank">Section title</h3><span class="lbl">Coming soon</span></div>
+            <div class="ama-empty rv"><span>Space for this section</span></div>
+          </section>
+          <section class="ama-sec" aria-labelledby="amaTravel">
+            <div class="path-head rv"><h3 id="amaTravel">Our travel</h3><span class="lbl">Tap a photo to flip it</span></div>
+            <div class="trips">
+              <button class="trip rv" type="button" aria-pressed="false" style="--r:-1.2deg" aria-label="Trip 1: flip for details">
+                <span class="flip">
+                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-1.jpg"><span>Trip photo</span></span><span class="cap">City, State</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
+                  <span class="face back"><span class="b-lbl">Trip 01</span><span class="b-ttl">City, State</span><span class="b-when">Month Year</span><span class="b-txt">What the trip was for, what the team did, and the highlight or result.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
+                </span>
+              </button>
+              <button class="trip rv" type="button" aria-pressed="false" style="--r:.8deg" aria-label="Trip 2: flip for details">
+                <span class="flip">
+                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-2.jpg"><span>Trip photo</span></span><span class="cap">City, State</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
+                  <span class="face back"><span class="b-lbl">Trip 02</span><span class="b-ttl">City, State</span><span class="b-when">Month Year</span><span class="b-txt">What the trip was for, what the team did, and the highlight or result.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
+                </span>
+              </button>
+              <button class="trip rv" type="button" aria-pressed="false" style="--r:-.4deg" aria-label="Trip 3: flip for details">
+                <span class="flip">
+                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-3.jpg"><span>Trip photo</span></span><span class="cap">City, State</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
+                  <span class="face back"><span class="b-lbl">Trip 03</span><span class="b-ttl">City, State</span><span class="b-when">Month Year</span><span class="b-txt">What the trip was for, what the team did, and the highlight or result.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
+                </span>
+              </button>
+              <button class="trip rv" type="button" aria-pressed="false" style="--r:1.1deg" aria-label="Trip 4: flip for details">
+                <span class="flip">
+                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-4.jpg"><span>Trip photo</span></span><span class="cap">City, State</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
+                  <span class="face back"><span class="b-lbl">Trip 04</span><span class="b-ttl">City, State</span><span class="b-when">Month Year</span><span class="b-txt">What the trip was for, what the team did, and the highlight or result.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
+                </span>
+              </button>
+              <button class="trip rv" type="button" aria-pressed="false" style="--r:-.9deg" aria-label="Trip 5: flip for details">
+                <span class="flip">
+                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-5.jpg"><span>Trip photo</span></span><span class="cap">City, State</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
+                  <span class="face back"><span class="b-lbl">Trip 05</span><span class="b-ttl">City, State</span><span class="b-when">Month Year</span><span class="b-txt">What the trip was for, what the team did, and the highlight or result.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
+                </span>
+              </button>
+              <button class="trip rv" type="button" aria-pressed="false" style="--r:.5deg" aria-label="Trip 6: flip for details">
+                <span class="flip">
+                  <span class="face front"><span class="print" style="--r:0deg;--ar:4/5"><span class="ph" data-src="images/ama-trip-6.jpg"><span>Trip photo</span></span><span class="cap">City, State</span><span class="turn" aria-hidden="true">Flip &#8635;</span></span></span>
+                  <span class="face back"><span class="b-lbl">Trip 06</span><span class="b-ttl">City, State</span><span class="b-when">Month Year</span><span class="b-txt">What the trip was for, what the team did, and the highlight or result.</span><span class="turn" aria-hidden="true">&#8634; Flip back</span></span>
+                </span>
+              </button>
+            </div>
+          </section>
+        </div>
       <div class="band"><div class="meta"><span>Leadership</span></div><div class="vt">AMA at FSU</div></div>
       <div class="tab"><span>File_04 <b>// Leadership</b></span></div>
     </article>
@@ -1098,6 +1189,12 @@ body.locked{overflow:hidden}
     state = 'open'; cur = k; place('open', k); setBar(); showPage(k);
     history.replaceState(null, '', '#' + ids[k]);
   }
+
+  // AMA travel cards flip over to show each trip
+  $$('.trip').forEach(b => b.addEventListener('click', () => {
+    if (!b.closest('.page').classList.contains('cur')) return;
+    const on = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', on);
+  }));
 
   /* ---------- wiring ---------- */
   lift.addEventListener('click', () => openFiles());
