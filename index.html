@@ -413,6 +413,8 @@ body.locked{overflow:hidden}
 .rb2 .play{position:absolute;left:50%;top:calc(50% - 12px);width:clamp(56px,6vw,78px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(122,30,40,.9);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s var(--out)}
 .rb2 .play::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--cream)}
 .rb2 .vid:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.rb2 figure.print{padding-bottom:11px}
+.rb2 figure.print figcaption{position:static;margin:9px 3px 0;white-space:normal;line-height:1.35}
 .rb2 .vid .cap{position:absolute;left:12px;bottom:9px;font-size:11.5px;font-style:italic;color:#5a463a}
 
 @media (max-width:760px){.rb2{grid-template-columns:1fr 1fr}.rb2 .vid{grid-column:1/-1}.rb2 .vid .cap{display:none}}
@@ -779,10 +781,10 @@ body.locked{overflow:hidden}
             <div class="ama-empty rv"><span>Space for Marketing Week</span></div>
           </section>
           <section class="ama-sec" aria-labelledby="amaRebrand">
-            <div class="path-head rv"><h3 id="amaRebrand">The Re-Brand</h3><span class="lbl">Coming soon</span></div>
+            <div class="path-head rv"><h3 id="amaRebrand">The Re-Brand</h3></div>
             <div class="rb2">
-              <figure class="print rv" style="--r:-1deg;--ar:4/5"><div class="ph" data-src="images/ama-rebrand-1.jpg"><span>Re-brand photo 1</span></div><figcaption>The re-brand</figcaption></figure>
-              <figure class="print rv" style="--r:1.1deg;--ar:4/5"><div class="ph" data-src="images/ama-rebrand-2.jpg"><span>Re-brand photo 2</span></div><figcaption>The re-brand</figcaption></figure>
+              <figure class="print rv" style="--r:-1deg;--ar:4/5"><div class="ph" data-src="images/ama-rebrand-1.jpg"><span>Re-brand photo 1</span></div><figcaption>Captured our exec board passing the torch</figcaption></figure>
+              <figure class="print rv" style="--r:1.1deg;--ar:4/5"><div class="ph" data-src="images/ama-rebrand-2.jpg"><span>Re-brand photo 2</span></div><figcaption>Re-branded AMA to be a #fAMAly</figcaption></figure>
               <a class="print vid rv" id="amaVideo" href="https://www.youtube.com/watch?v=ZpmLQqA3R3I" target="_blank" rel="noopener" style="--r:-.4deg;--ar:16/9" aria-label="Watch our recruitment video on YouTube">
                 <span class="ph" data-src="images/ama-recruitment.jpg"><span>Recruitment video</span></span>
                 <span class="play" aria-hidden="true"></span>
