@@ -8,10 +8,10 @@
 <meta property="og:title" content="Hailey Miser · Portfolio">
 <meta property="og:description" content="Market research, brand strategy and data analysis. Marketing and Management Information Systems at Florida State.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="images/desk-landscape.jpg?v=5">
+<meta property="og:image" content="images/desk-landscape.jpg?v=6">
 <meta name="theme-color" content="#2a1c14">
-<link rel="preload" href="images/desk-landscape.jpg?v=5" as="image" media="(min-aspect-ratio: 4/5)">
-<link rel="preload" href="images/desk-portrait.jpg?v=5" as="image" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" href="images/desk-landscape.jpg?v=6" as="image" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" href="images/desk-portrait.jpg?v=6" as="image" media="(max-aspect-ratio: 4/5)">
 <link rel="preload" href="fonts/MalloBold-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -471,13 +471,13 @@ body.locked{overflow:hidden}
 <div class="desk" id="desk" aria-hidden="false">
   <div class="stage" id="stage">
     <div class="breathe">
-      <img class="photo" id="photo" alt="Hailey's desk from above: a keyboard, a cup of tea, a lit candle, notebooks and a stack of burgundy file folders." src="images/desk-landscape.jpg?v=5">
+      <img class="photo" id="photo" alt="Hailey's desk from above: a keyboard, a cup of tea, a lit candle, notebooks and a stack of burgundy file folders." src="images/desk-landscape.jpg?v=6">
       <div class="glow" id="glow"></div>
       <div class="glow b" id="glow2"></div>
-      <button class="lift" id="lift" type="button" aria-label="Open Hailey's files"><img id="liftImg" alt="" src="images/desk-landscape.jpg?v=5"></button>
+      <button class="lift" id="lift" type="button" aria-label="Open Hailey's files"><img id="liftImg" alt="" src="images/desk-landscape.jpg?v=6"></button>
       <div class="lift-shadow" id="liftShadow"></div>
       <div class="note" id="note"><div class="card"><span class="k">Take a look!</span><span class="ar" id="noteAr">→</span><span class="s">Click here</span></div></div>
-      <button class="lift" id="ccLift" type="button" aria-label="Contact Hailey"><img id="ccImg" alt="" src="images/desk-landscape.jpg?v=5"></button>
+      <button class="lift" id="ccLift" type="button" aria-label="Contact Hailey"><img id="ccImg" alt="" src="images/desk-landscape.jpg?v=6"></button>
       <div class="lift-shadow" id="ccShadow"></div>
       <div class="note cc" id="ccNote" role="button" tabindex="0" aria-label="Contact Hailey"><div class="card"><span class="k">Get in touch</span><span class="ar">↑</span><span class="s">Click here</span></div></div>
     </div>
@@ -845,8 +845,8 @@ body.locked{overflow:hidden}
 
   /* ---------- the desk photo and the spots that matter in it ---------- */
   const SCENES = {
-    land: { src: 'images/desk-landscape.jpg?v=5', w: 1672, h: 941, folders: [1308, 550, 186, 240], candle: [322, 296, 150], note: { x: 1040, y: 820, rot: -2.5, arrow: '→', anchor: 'right' }, cards: [308, 400, 76, 100], ccRot: 2, focus: [.5, .5] },
-    port: { src: 'images/desk-portrait.jpg?v=5', w: 941, h: 1672, folders: [550, 178, 240, 186], candle: [300, 1342, 150], note: { x: 548, y: 400, rot: 2, arrow: '↑', anchor: 'left' }, cards: [405, 1286, 100, 74], ccRot: -2, focus: [.55, .45] }
+    land: { src: 'images/desk-landscape.jpg?v=6', w: 1672, h: 941, folders: [1308, 550, 186, 240], candle: [322, 296, 150], note: { x: 1040, y: 820, rot: -2.5, arrow: '→', anchor: 'right' }, cards: [308, 365, 76, 100], ccRot: 2, focus: [.5, .5] },
+    port: { src: 'images/desk-portrait.jpg?v=6', w: 941, h: 1672, folders: [550, 178, 240, 186], candle: [300, 1342, 150], note: { x: 548, y: 400, rot: 2, arrow: '↑', anchor: 'left' }, cards: [405, 1286, 100, 74], ccRot: -2, focus: [.55, .45] }
   };
   const desk = $('#desk'), stage = $('#stage'), photo = $('#photo'), lift = $('#lift'), liftImg = $('#liftImg'), liftShadow = $('#liftShadow'), note = $('#note'), noteAr = $('#noteAr');
   const ccLift = $('#ccLift'), ccImg = $('#ccImg'), ccShadow = $('#ccShadow'), ccNote = $('#ccNote');
@@ -875,7 +875,7 @@ body.locked{overflow:hidden}
     for (const el of [ccLift, ccShadow]) Object.assign(el.style, { left: pct(kx, scene.w), top: pct(ky, scene.h), width: pct(kw, scene.w), height: pct(kh, scene.h) });
     Object.assign(ccImg.style, { width: (scene.w / kw * 100) + '%', left: (-kx / kw * 100) + '%', top: (-ky / kh * 100) + '%' });
     ccNote.style.setProperty('--rot', scene.ccRot + 'deg');
-    ccNote.style.left = pct(kx + kw / 2, scene.w); ccNote.style.top = pct(ky + kh + 16, scene.h);
+    ccNote.style.left = pct(kx + kw / 2, scene.w); ccNote.style.top = pct(ky + kh + 10, scene.h);
   }
 
   /* ---------- the name, sized to run edge to edge ---------- */
