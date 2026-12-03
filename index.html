@@ -404,10 +404,16 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.trip .flip{transition:none}}
 
 .mw-stats{margin-top:0;border-top:0}
+.mw-stats div{display:flex;flex-direction:column}
+.mw-stats .num{font-size:clamp(28px,2.6vw,42px);white-space:nowrap}
+.mw-stats small{margin-top:6px}
+.mw-stats p{margin-top:10px;font-size:13px;line-height:1.5;opacity:.85}
+.mw-quote{font-style:italic;font-weight:500;font-size:clamp(16px,1.3vw,19px);line-height:1.55;margin:0 0 clamp(22px,3vh,32px);padding-left:18px;border-left:3px solid currentColor}
+.mw-copy p{margin-top:6px}
 .mw-report{margin-top:clamp(26px,4vh,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,3vw,44px);align-items:center}
 .mw-copy h4{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .mw-copy p{margin-top:8px;font-size:15px;line-height:1.55;opacity:.9;max-width:34ch}
-@media (max-width:760px){.mw-stats{grid-template-columns:1fr 1fr}.mw-stats div:nth-child(3){padding-left:0;border-left:0}.mw-stats div:nth-child(n+3){border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.mw-report{grid-template-columns:1fr}.mw-report .print{width:72%;justify-self:center}}
+@media (max-width:760px){.mw-stats{grid-template-columns:1fr}.mw-stats div+div{padding-left:0;border-left:0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.mw-stats p{font-size:14px}.mw-report{grid-template-columns:1fr}.mw-report .print{width:72%;justify-self:center}}
 .rb2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);align-items:center}
 .rb2 .vid .ph>span{display:none}
 .rb2 .vid{grid-column:span 2;display:block;color:inherit;text-decoration:none;transition:transform .35s var(--out),box-shadow .35s var(--out)}
@@ -497,6 +503,9 @@ body.locked{overflow:hidden}
   .stats{grid-template-columns:1fr 1fr}
   .stats div:nth-child(3){padding-left:0;border-left:0}
   .stats div:nth-child(n+3){border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+  .stats.mw-stats{grid-template-columns:1fr}
+  .stats.mw-stats div{padding-left:0;border-left:0}
+  .stats.mw-stats div+div{border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
   .wall{columns:2 120px}
   .tl li{grid-template-columns:1fr;gap:4px}
   .head{flex-direction:column;gap:4px}
@@ -782,16 +791,16 @@ body.locked{overflow:hidden}
             </div>
           </section>
           <section class="ama-sec" aria-labelledby="amaWeek">
-            <div class="path-head rv"><h3 id="amaWeek">Marketing Week</h3></div>
+            <div class="path-head rv"><h3 id="amaWeek">Marketing Week</h3><span class="lbl">By the numbers</span></div>
             <div class="stats mw-stats rv">
-              <div><span class="num">00</span><small>Stat one</small></div>
-              <div><span class="num">00</span><small>Stat two</small></div>
-              <div><span class="num">00</span><small>Stat three</small></div>
-              <div><span class="num">00</span><small>Stat four</small></div>
+              <div><span class="num">26,622</span><small>Social media views</small><p>Generated through an integrated digital marketing campaign spanning eight Instagram posts and Reels.</p></div>
+              <div><span class="num" data-count="6">6</span><small>Corporate collaborations</small><p>Engaged industry professionals from Coca-Cola, Johnson &amp; Johnson, Medline, TTI, TQL, and the Moore Agency.</p></div>
+              <div><span class="num" data-count="200">200</span><small>Event attendances</small><p>Drove student participation through strategic promotion, experiential marketing, and attendance incentives.</p></div>
+              <div><span class="num">6<span class="unit"> events</span> / 5<span class="unit"> days</span></span><small>Experiential programming</small><p>Executed a weeklong campaign spanning corporate workshops, networking, competitions, community service, and an awards banquet.</p></div>
             </div>
             <div class="mw-report rv">
               <figure class="print" data-deck="decks/ama-marketing-week-report.pdf" data-deck-label="Read the report" style="--r:-.6deg;--ar:8.5/11"><div class="ph"><span>Marketing Week Report (PDF)</span></div><figcaption>Marketing Week Report</figcaption></figure>
-              <div class="mw-copy"><h4>The full report</h4><p>Everything from Marketing Week in one place. Click the report to read it page by page.</p></div>
+              <div class="mw-copy"><blockquote class="mw-quote">“Leading Beyond the Brand strengthened my ability to manage corporate relationships, lead teams, and turn creative marketing strategies into measurable results. It taught me to balance strategic planning, campaign execution, and data-driven decision-making.”</blockquote><h4>The full report</h4><p>Click the report to read it page by page.</p></div>
             </div>
           </section>
           <section class="ama-sec" aria-labelledby="amaRebrand">
